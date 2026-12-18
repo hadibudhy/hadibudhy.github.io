@@ -32,6 +32,8 @@
       "raw_session_ids_linked_to_multiple_users": 214,
       "view_sessions": 488586,
       "view_then_cart_sessions": 41232,
+      "any_purchase_sessions": 24348,
+      "same_product_sequence_sessions": 20658,
       "view_cart_purchase_sessions": 20699,
       "full_sequence_share_of_user_session_pairs": 0.0422,
       "purchase_event_share_of_view_then_cart_pairs": 0.5020,
@@ -55,9 +57,9 @@
   ],
   "artifactHashes": {
     "/images/rees46-event-mix.svg": "5eb22755de3e02ccb67108b035665ee5c4d9078b56443ceec90efb924119d2c6",
-    "/images/rees46-quality-checks.svg": "bc3a72868274cb761e2d4d67a30c6f90fb33c6192897fa28a64279a56de6731e",
+    "/images/rees46-quality-checks.svg": "7192bb5589545b5fff72b0280fcc37400e535d191481c05f6332a55e61ff5e2c",
     "/images/rees46-model-grain.svg": "640acfbac56d16f2c905a23b4fbe84dd6e505299c9f2d40edae18b0eef597d55",
-    "/images/rees46-session-funnel.svg": "f69ae37e8a88562b148d4aca9f6d760ce76c6e828c9ff836c89b4a76dfeb6f34"
+    "/images/rees46-session-funnel.svg": "91b485cffd6dac7921430c0b52fec7d164719c4529ad21ea68341efbaf5cb542"
   },
   "evidenceBoundary": "The ordered public event sequence is not verified purchase conversion. Event counts, identified-session measures, and missing-session rows are supported. Live activation or retention claims require internal telemetry and an approved tracking plan."
 }

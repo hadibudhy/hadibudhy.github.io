@@ -15,6 +15,7 @@
     "mutableSource": true
   },
   "validation": {
+    "matchedFields": {"fields": 338, "publicHigher": 264, "publicCoverage": 0.367278326, "nonprofitCoverage": 0.170187781},
     "checks": [
       "source ZIP SHA-256 verified against the checked June 10, 2026 snapshot",
       "227,980 source rows reduced to 217,369 OPEID6, field, and credential records",

@@ -4,7 +4,7 @@
   "status": "published",
   "source": {
     "name": "SEC Company Facts API",
-    "url": "https://www.sec.gov/edgar/sec-api-documentation",
+    "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
     "publisher": "U.S. Securities and Exchange Commission",
     "accessed": "2026-09-05",
     "issuerScope": "Microsoft Corporation",
@@ -21,12 +21,14 @@
       "source lineage retained",
       "FY2024 revenue and net income tie out across FY2024, FY2025, and FY2026 10-K filings"
     ],
+    "stagedFacts": 32671,
+    "form8KWithoutFiscalYear": 1173,
     "metrics": [
       "revenue",
       "net income",
       "net margin"
     ],
-    "periodRule": "Use documented annual facts from the selected issuer context; do not mix quarterly and annual frames."
+    "periodRule": "Pair annual USD facts by period start, end and accession. Select the latest complete filing for each period. Label the year by period end."
   },
   "workedExample": {
     "period": "FY2024",

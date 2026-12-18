@@ -1,3 +1,4 @@
+import math
 import time
 from pathlib import Path
 
@@ -27,21 +28,33 @@ class TriageService:
         safe_complaint = Complaint(complaint.complaint_id, text, complaint.product, complaint.issue)
         baseline = classify(safe_complaint)
         books = self.playbooks.retrieve(baseline.queue, text)
+        provider_name = self.provider.name
         try:
             queue, summary, confidence = self.provider.triage(safe_complaint, books)
             if queue not in {"credit_reporting", "card_payments", "mortgages", "banking", "other"}:
                 raise ProviderError("provider returned an unsupported queue")
-            confidence = max(0.0, min(1.0, float(confidence)))
-            summary = str(summary).strip() or "No supported summary returned."
+            if not isinstance(confidence, (int, float)) or not math.isfinite(confidence) or not 0 <= confidence <= 1:
+                raise ProviderError("The provider returned an invalid confidence score.")
+            if not isinstance(summary, str) or not summary.strip():
+                raise ProviderError("The provider returned an empty summary.")
+            if queue != baseline.queue:
+                # The provider has not seen guidance for the new queue.
+                books = []
+            summary = redact(summary.strip())
         except (ProviderError, TimeoutError):
+            provider_name = "baseline-fallback"
             queue, confidence = baseline.queue, baseline.confidence
             summary = "Provider unavailable; returned transparent baseline routing."
-        escalated = confidence < self.min_confidence or queue == "other"
-        reason = "low_confidence_or_unknown_queue" if escalated else None
+        reason = None
+        if confidence < self.min_confidence or queue == "other":
+            reason = "low_confidence_or_unknown_queue"
+        elif not books:
+            reason = "no_matching_playbook"
+        escalated = reason is not None
         decision = TriageDecision(
             complaint.complaint_id, queue, confidence, summary,
             books[0].playbook_id if books else None,
-            [book.source for book in books], escalated, reason, self.provider.name,
+            [book.source for book in books], escalated, reason, provider_name,
             (time.perf_counter() - started) * 1000,
         )
         self.store.save(decision)

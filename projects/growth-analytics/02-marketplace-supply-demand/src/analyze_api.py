@@ -217,8 +217,10 @@ def main() -> None:
         rows = json.load(response)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(rows, indent=2), encoding="utf-8")
-    render_hourly_chart(rows)
     CHART.parent.mkdir(parents=True, exist_ok=True)
+    render_hourly_chart(rows)
+    trips = [int(row["trips"]) for row in rows]
+    hours = [int(row["hour"]) for row in rows]
     monthly = pd.read_csv(MONTHLY)
     monthly = monthly[monthly["License Class"].eq("FHV - High Volume")].copy()
     numeric = ["Trips Per Day", "Unique Drivers", "Unique Vehicles", "Vehicles Per Day", "Avg Hours Per Day Per Vehicle", "Avg Hours Per Day Per Driver", "Avg Minutes Per Trip"]

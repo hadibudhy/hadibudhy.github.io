@@ -19,7 +19,8 @@ export interface ProjectMeta {
   featured?: boolean;
   published?: boolean;
   kind: ProjectKind;
-  artifactLabel?: string;
+  artifactLabel: string;
+  codePath: string;
   evidenceVisuals: string[];
   caseId: string;
   primaryTrack: ProjectTrack;
@@ -53,6 +54,9 @@ function normalizeMeta(data: Record<string, unknown>): ProjectMeta | null {
   const validKind = kind === "flagship" || kind === "methods" || kind === "completed";
   const primaryTrack = data.primaryTrack;
   const validTrack = primaryTrack === "analytics-engineering" || primaryTrack === "product-analytics" || primaryTrack === "experimentation-growth";
+  if (published && [data.artifactLabel, data.codePath, data.problem, data.result].some(field => typeof field !== "string" || !field.trim())) {
+    throw new Error("Each published case needs a discipline, code path, problem and result.");
+  }
   if (published && !validKind) {
     throw new Error(`Published project is missing a valid kind. Use flagship, completed, or methods.`);
   }
@@ -77,7 +81,8 @@ function normalizeMeta(data: Record<string, unknown>): ProjectMeta | null {
     featured: data.featured === true,
     published,
     kind: validKind ? kind : "methods",
-    artifactLabel: typeof data.artifactLabel === 'string' ? data.artifactLabel : undefined,
+    artifactLabel: String(data.artifactLabel),
+    codePath: String(data.codePath),
     evidenceVisuals: toStringArray(data.evidenceVisuals),
     caseId: typeof data.caseId === "string" ? data.caseId : "",
     primaryTrack: validTrack ? primaryTrack : "product-analytics",

@@ -24,6 +24,10 @@
   ],
   "metrics": {
     "rows": 13979592,
+    "control_conversions": 4063,
+    "treatment_conversions": 36711,
+    "exposed_users": 428212,
+    "exposed_conversions": 23031,
     "absolute_conversion_lift_pp": 0.1152,
     "ci95_pp": [
       0.108,
@@ -48,7 +52,7 @@
   "artifactHashes": {
     "/images/growth-criteo-itt.png": "35251843ee1a3af06dd87f457a42a8c9d96952bf671ee0db2a1cf35de16f8604",
     "/images/portfolio-campaign-economics.svg": "86d4a50ee793a7e2532db5d8c059e35ea47e1c295f52787bf4af5d23d94f89b3",
-    "/images/portfolio-campaign-f0.svg": "a4a250c6e32c5dc2a7fa31caefaa585cffe0c01996940435dde40b4005ccd6fb"
+    "/images/portfolio-campaign-f0.svg": "2374842a09eec566aa9d16f4ce3cc713b392b1db5986a03d71d564e9d7dfb94d"
   },
   "evidenceBoundary": "The randomized benchmark supports intention-to-treat lift. Current campaign economics and transportability are not observed."
 }

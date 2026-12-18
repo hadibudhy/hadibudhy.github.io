@@ -2,7 +2,7 @@
 
 ComplaintFlow is a production-oriented reference service for routing financial consumer complaints to the right support queue and retrieving an approved response playbook.
 
-It is deliberately bounded. It does not decide refunds, credit, legal outcomes, regulatory violations, or customer eligibility. Low-confidence or sensitive cases are escalated to a human.
+It is deliberately bounded. It does not decide refunds, credit, legal outcomes, regulatory violations, or customer eligibility. The service escalates unknown queues, low confidence and missing or mismatched playbooks. It cannot recognize every sensitive case.
 
 ## Run locally
 
@@ -27,9 +27,9 @@ curl -X POST http://127.0.0.1:8000/triage \
 2. Run a transparent keyword baseline.
 3. Run the structured triage policy and retrieve only approved playbooks.
 4. Validate the response schema, retry transient provider failures, and fall back to the baseline.
-5. Persist the request, decision, confidence, citations, and escalation reason in SQLite.
+5. Store the latest decision per complaint ID, including its summary, confidence, citations and escalation reason, in SQLite.
 
-The provider interface can be connected to an approved LLM gateway later. The default local provider is deterministic, so tests and evaluation do not depend on network access or a paid API.
+The provider interface can be connected to an approved LLM gateway later. The default local provider calls the same keyword classifier as the baseline. The fixture checks the workflow. It does not benchmark a hosted model.
 
 ## Evaluation
 

@@ -22,6 +22,11 @@
     "repeat-order customer means at least two distinct eligible invoice numbers"
   ],
   "metrics": {
+    "monthlyFile": "/data/retail-monthly.json",
+    "monthlySha256LF": "baabccfe8b105ccbfe5821fbbd61105ec4bf3f68443826fca288e0773d0368be",
+    "eligible_lines": 397884,
+    "first_six_months": {"customers": 2718, "leaders": 272, "sales_share": 0.5705283555},
+    "next_six_months": {"customers": 3471, "returning_leaders": 256, "fixed_group_sales_share": 0.4564050948},
     "raw_rows": 541909,
     "identifiable_customers": 4338,
     "eligible_sales_value_gbp": 8911407.904,
@@ -51,7 +56,7 @@
     "/images/retail-growth-patterns.png": "e06576abc924a3f263e5b2e80816627f7c25cbc03350841f70a48b497f394c76",
     "/images/retail-customer-concentration.png": "85db0bd207161c8cc1e9f1e70b4803595e4a63a7272e73f85c8823a59c65c7bf",
     "/images/retail-market-opportunity.png": "ae095a97931ece8b6d7f7aefe95963a2e23717d01ab3f57ba5d2b78c93d07696",
-    "/images/portfolio-retail-cleaning.svg": "acda5109372753be63f5057587bb0f55bbb76772fcfc80bdb242f8ef3d35edfa"
+    "/images/portfolio-retail-cleaning.svg": "39be28db545553c0363ed91c410d85162d4460fd4e5baba5ee6a00310ec098f8"
   },
   "evidenceBoundary": "Eligible sales value is quantity times unit price after excluding cancelled, non-positive, and unidentified invoice lines. It is not net realized sales or profit. Repeat-order status is descriptive and does not establish customer retention or causal effects."
 }

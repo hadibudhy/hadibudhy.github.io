@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from complaintflow.baseline import classify
 from complaintflow.schemas import Complaint
 from complaintflow.service import TriageService
@@ -90,3 +92,35 @@ def test_provider_failure_uses_baseline_without_losing_audit_record():
     assert result.queue == "banking"
     assert result.summary == "Provider unavailable; returned transparent baseline routing."
     assert store.get("8") == result
+
+
+def test_changed_queue_cannot_inherit_an_unrelated_citation():
+    class DifferentQueue:
+        name = "different"
+
+        def triage(self, complaint, playbooks):
+            return "mortgages", "Review mortgage.", 0.9
+
+    service = TriageService(PlaybookStore(ROOT / "data/playbooks.json"), DecisionStore(), DifferentQueue())
+    result = service.triage(Complaint("9", "My bank account is frozen."))
+    assert result.escalated and result.escalation_reason == "no_matching_playbook"
+    assert result.playbook_id is None and not result.citations
+
+
+@pytest.mark.parametrize("score", [float("nan"), -0.1, 1.1, None])
+def test_invalid_confidence_records_fallback(score):
+    class BadScore:
+        name = "bad-score"
+
+        def triage(self, complaint, playbooks):
+            return "banking", "Unverified", score
+
+    service = TriageService(PlaybookStore(ROOT / "data/playbooks.json"), DecisionStore(), BadScore())
+    result = service.triage(Complaint("10", "Check my bank account."))
+    assert result.provider == "baseline-fallback"
+    assert service.store.get("10") == result
+
+
+def test_summary_redacts_common_identifiers():
+    result = make_service().triage(Complaint("11", "Email name@example.com about account 123456."))
+    assert "name@example.com" not in result.summary and "123456" not in result.summary

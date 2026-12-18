@@ -38,6 +38,7 @@ def main() -> None:
     elapsed = (time.perf_counter() - started) * 1000
     predicted = [item.queue for item in results]
     escalated = sum(item.escalated for item in results)
+    routed = [item for item in results if not item.escalated]
     labels = sorted(set(actual))
     slice_results: dict[str, dict[str, float]] = {}
     for row, result in zip(fixture, results):
@@ -53,6 +54,8 @@ def main() -> None:
         "recall_by_label": {label: round(recall_for(actual, predicted, label), 3) for label in labels},
         "escalation_recall_for_other": round(sum(a == "other" and p.escalated for a, p in zip(actual, results)) / max(1, actual.count("other")), 3),
         "citation_coverage": round(sum(bool(item.citations) for item in results) / len(results), 3),
+        "routed_cases": len(routed),
+        "routed_with_citations": sum(bool(item.citations) for item in routed),
         "mean_latency_ms": round(elapsed / len(results), 3),
         "escalated_cases": escalated,
         "fallback_or_local_provider": all(item.provider == "local" for item in results),

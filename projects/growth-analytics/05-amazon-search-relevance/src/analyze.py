@@ -53,6 +53,7 @@ from scripts.chart_theme import (  # noqa: E402
     ACCENT,
     BORDER,
     HIGHLIGHT,
+    INK,
     MUTED,
     SECONDARY,
     WARNING,
@@ -309,29 +310,27 @@ def plot_label_distribution(distribution: dict) -> str:
     return "/images/amazon-esci-label-distribution.png"
 
 
-def plot_ndcg(results: dict) -> str:
+def plot_ndcg(deltas: dict) -> str:
     path = ROOT / "public" / "images" / "amazon-search-ranking-ndcg.png"
-    models = list(results)
-    metric_keys = ("official_full_ndcg", "local_ndcg_at_10")
-    metric_labels = ("Full nDCG (official gains)", "nDCG@10 (local view)")
-    x = np.arange(len(metric_keys))
-    width = 0.34
-    colors = [ACCENT, SECONDARY]
     figure, axis = plt.subplots(figsize=(10, 5.6))
     style_figure(figure)
-    style_axis(axis)
-    for index, model in enumerate(models):
-        values = [results[model][key] for key in metric_keys]
-        bars = axis.bar(x + (index - 0.5) * width, values, width, label=model, color=colors[index])
-        axis.bar_label(bars, labels=[f"{value:.3f}" for value in values], padding=3, fontsize=9)
-    axis.set_xticks(x, metric_labels)
-    axis.set_ylabel("Mean query nDCG")
-    maximum = max(value for model in models for value in (results[model][key] for key in metric_keys))
-    axis.set_ylim(0, max(0.1, min(1.08, maximum * 1.2)))
-    axis.legend(frameon=False, loc="upper left")
-    add_header(figure, "Lexical ranking quality on held-out queries", "Field weights selected using training queries only")
-    add_source(figure, "Amazon ESCI Task 1, US locale; official gain mapping")
-    figure.subplots_adjust(top=0.78, bottom=0.18, left=0.11, right=0.97)
+    style_axis(axis, grid_axis="x")
+    axis.axvline(0, color=MUTED, linestyle="--", linewidth=1)
+    for i, key in enumerate(("official_full_ndcg", "local_ndcg_at_10")):
+        mean = deltas[key]["mean_delta"]
+        low, high = deltas[key]["confidence_interval_95"]
+        axis.errorbar(mean, 1-i, xerr=[[mean-low], [high-mean]], fmt="o", capsize=6,
+                      color=ACCENT, markersize=8, linewidth=2)
+        axis.annotate(f"+{mean:.4f}  [{low:.4f}, {high:.4f}]", (mean, 1-i),
+                      xytext=(0, 17), textcoords="offset points", ha="center", color=INK)
+    axis.set_yticks([1, 0], ["Full list", "Top ten"])
+    axis.set_ylim(-0.55, 1.6)
+    axis.set_xlim(-0.0004, 0.006)
+    axis.set_xlabel("Change in mean nDCG vs. title alone")
+    add_header(figure, "Brand and color produced a small ranking gain",
+               "8,956 held-out US queries · 95% paired bootstrap intervals · 2,000 resamples")
+    add_source(figure, "Amazon ESCI Task 1, US locale. The top-ten score is a local diagnostic.")
+    figure.subplots_adjust(top=0.78, bottom=0.2, left=0.14, right=0.94)
     figure.savefig(path, dpi=160)
     plt.close(figure)
     return "/images/amazon-search-ranking-ndcg.png"
@@ -367,7 +366,7 @@ def plot_top10_labels(top10: dict) -> str:
 def write_outputs(rows: pl.DataFrame, query_split: dict, hashes: dict, product_coverage: dict,
                   calibration_qids: set, tune_qids: set, test_qids: set, tuning: dict,
                   results: dict, top10: dict, distribution: dict, paired_delta: dict) -> None:
-    artifacts = [plot_label_distribution(distribution), plot_ndcg(results), plot_top10_labels(top10)]
+    artifacts = [plot_label_distribution(distribution), plot_ndcg(paired_delta), plot_top10_labels(top10)]
     data = {
         "caseId": "amazon-search-relevance",
         "source": {

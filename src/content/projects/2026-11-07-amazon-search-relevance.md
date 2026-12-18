@@ -1,19 +1,20 @@
 ---
-title: "Amazon Product Search: Can More Fields Improve Relevance Ranking?"
+title: "Do brand and color improve search?"
 date: 2026-11-07
 categories: [product analytics, search relevance]
-tags: [Amazon, ESCI, product search, ranking, text matching]
-excerpt: "A query-held-out reranking study tests whether product brand and color add value beyond title matching."
-problem: "Amazon's public search benchmark asks how to rank a fixed list of candidate products so exact and useful matches appear before irrelevant results."
-result: "On 8,956 held-out US queries, a train-tuned lexical score raised full nDCG from 0.7965 to 0.7982; the paired-query 95% interval for the gain is 0.0006 to 0.0030."
+tags: ["Python","Polars","Ranking","Bootstrap"]
+excerpt: "On 8,956 held-out US queries, brand and color raised full-list nDCG by 0.0017. The top ten gained 264 exact matches and 14 irrelevant results."
+problem: "A search team can add catalog fields to its ranking score, but each field adds processing and maintenance. I tested whether metadata helps beyond title matching."
+result: "On 8,956 held-out US queries, brand and color raised full-list nDCG by 0.0017. The top ten gained 264 exact matches and 14 irrelevant results."
 featured: false
 published: true
 kind: completed
-artifactLabel: Product search relevance
+artifactLabel: Product analytics
+codePath: tree/master/projects/growth-analytics/05-amazon-search-relevance
 caseId: amazon-search-relevance
 primaryTrack: product-analytics
 secondaryTracks: []
-displayOrder: 96
+displayOrder: 8
 evidenceManifest: /data/evidence/amazon-search-ranking.json
 evidenceVisuals:
   - /images/amazon-esci-label-distribution.png
@@ -23,71 +24,39 @@ header:
   teaser: /images/amazon-search-ranking-ndcg.png
 ---
 
-## Project snapshot
+## Test the simplest ranker first
 
-- **Built:** Compared title-only lexical ranking with a train-tuned score that adds product text fields on query-held-out test data.
-- **Stack:** Python, Polars, PyArrow, NumPy, Matplotlib
-- **Result:** Full nDCG rose from 0.7965 to 0.7982 on 8,956 held-out queries; the paired-query 95% interval for the gain was 0.0006 to 0.0030.
-- **Recommendation:** Keep title matching as the main signal and test small brand and color weights in a controlled search experiment.
-- **Code:** [Analysis script and reproduction steps](https://github.com/hadibudhy/hadibudhy.github.io/tree/master/projects/growth-analytics/05-amazon-search-relevance)
+The [Amazon Shopping Queries benchmark](https://github.com/amazon-science/esci-data) supplies preselected products for each query. I compared title matching with a weighted combination of title, brand, color, bullets and description. The first question was whether a shopper would see better items near the top.
 
-## Project brief
+I joined 601,354 US judgments to product metadata using locale and product ID. All 482,105 candidate products matched. Descriptions were blank for 47.8%, color for 32.2%, bullets for 13.2% and brand for 5.6%. Missing fields contribute no matching terms.
 
-- **Project:** Rerank Amazon's public candidate products for each shopping query.
-- **Question:** Do brand, color, bullets, and descriptions improve on title-only lexical matching?
-- **Built:** Two text-matching baselines, with field weights selected on train queries and scored on held-out queries.
-- **Result:** Field-weighted full nDCG improved by 0.0017 (95% paired-query bootstrap interval: 0.0006–0.0030). nDCG@10 improved by 0.0038 (0.0024–0.0055). These are small offline ranking gains.
+![The US slice contains 20,888 training queries and 8,956 test queries. Both include exact matches, substitutes, complements and irrelevant items.](/images/amazon-esci-label-distribution.png)
 
-## Business question
+## The ranking score improved slightly
 
-Amazon released the Shopping Queries dataset to support research on matching shopping queries with useful product results. The labels distinguish an **Exact** match, a **Substitute**, a **Complement**, or an **Irrelevant** product. The benchmark asks systems to rank a fixed candidate list for each query; it does not ask us to retrieve products from Amazon's full catalog. [Amazon's dataset description](https://www.amazon.science/code-and-datasets/shopping-queries-dataset-a-large-scale-esci-benchmark-for-improving-product-search) frames ranking and substitute discovery as ways to improve product search.
+Normalized discounted cumulative gain (nDCG) gives more credit to relevant items near the top. I averaged the score across queries, then resampled the same queries for both methods to estimate the uncertainty in their difference.
 
-The project asks whether product text fields beyond the title help reorder those candidates. It studies query-level ranking, not session recommendations or next-basket suggestions.
+| Measure | Title | Added fields | Gain and 95% interval |
+|---|---:|---:|---:|
+| Full list | 0.7965 | 0.7982 | +0.0017 [0.0006, 0.0030] |
+| Top ten | 0.6670 | 0.6709 | +0.0038 [0.0024, 0.0055] |
 
-## Data and preparation
+![Brand and color improved both scores on the held-out split. Differences use unrounded scores.](/images/amazon-search-ranking-ndcg.png)
 
-I used Task 1's reduced `small_version` and the **US** marketplace. The slice contains **601,354 query–product judgments** across **29,844 queries**: 20,888 training queries and 8,956 held-out test queries. Each query has a preselected list of judged candidate products. The examples and product metadata are from Amazon Science's 2022 release, which is licensed under [Apache-2.0](https://github.com/amazon-science/esci-data/blob/main/LICENSE).
+### Did irrelevant items disappear?
 
-The examples and product records are joined on both `product_locale` and `product_id`. All **482,105** candidate products had metadata rows. Several text fields were blank: descriptions were missing for **47.8%** of these products, colors for **32.2%**, bullet points for **13.2%**, and brands for **5.6%**.
+Across 89,468 top-ten positions, exact matches rose from 43,604 to 43,868. Irrelevant items also rose, from 12,292 to 12,306. The aggregate improvement can come from better ordering even if the list still contains irrelevant items.
 
-## Method
-
-The title-only baseline ranks candidates by IDF-weighted query-token coverage in the product title. The second score adds coverage in the product's bullet points, description, brand, and color.
-
-To select field weights without looking at test labels, I split the provided training queries into **16,710 calibration queries** and **4,178 tuning queries** using seed 42. I estimated query-token IDF on the calibration subset, then selected a small field-weight grid on the tuning subset. The selected score used title weight **1.0**, brand **0.5**, color **0.5**, and zero weight for bullets and descriptions. Product ID breaks score ties in a stable order.
-
-The official metric is query-macro nDCG using Amazon's published gains: Exact **1**, Complement **0.1**, Substitute **0.01**, and Irrelevant **0**. I also report nDCG@10 as a local top-ten view, not the official full-list metric.
-
-## Findings
-
-### The added fields make a small difference
-
-On the held-out queries, title-only matching scored **0.7965 full nDCG** and **0.6670 nDCG@10**. The train-tuned field score reached **0.7982** and **0.6709**. A paired bootstrap over the 8,956 test queries put the full-nDCG change at **+0.0017** (95% interval **+0.0006 to +0.0030**) and the nDCG@10 change at **+0.0038** (**+0.0024 to +0.0055**).
-
-The gains are consistent but modest. The selected weights retained the title signal, added small contributions from brand and color, and gave no weight to bullet or description text.
-
-![Official full nDCG and local nDCG@10 for title-only and train-tuned field-weighted lexical ranking on the held-out US queries](/images/amazon-search-ranking-ndcg.png)
-
-### Exact matches occupy about half of the top ten
-
-In the title-only top tens, **48.7%** of ranked candidates were Exact and **13.7%** were Irrelevant. The field-weighted top tens were **49.0% Exact** and **13.8% Irrelevant**. The similar mix reinforces that adding metadata fields changed ranking quality only slightly.
-
-![ESCI relevance labels among the top ten candidate products for each ranking baseline on test queries](/images/amazon-search-top10-labels.png)
-
-### Train and test queries have similar label mixes
-
-The Task 1 split includes Exact, Substitute, Complement, and Irrelevant judgments in both the training and test queries. Keeping these classes visible matters: a substitute can help a shopper, while an irrelevant result should fall below a useful result.
-
-![Share of Exact, Substitute, Complement, and Irrelevant judgments in the US small-version train and test splits](/images/amazon-esci-label-distribution.png)
+![Exact matches moved from 48.7% to 49.0% of positions. Irrelevant results moved from 13.7% to 13.8%.](/images/amazon-search-top10-labels.png)
 
 ## Recommendation
 
-Keep title matching as the main lexical signal, then test small brand and color boosts in a controlled search experiment. This benchmark supports a modest offline ranking gain; it cannot tell whether shoppers see the candidates or whether the rank change improves clicks, purchases, or sales.
+Keep title matching as the baseline. First inspect queries with missing attributes and queries where irrelevant items moved up. If the errors are acceptable, randomize a small share of search users to the new score. At a preplanned sample size, compare purchases per search user, reformulation and latency. Retain the baseline unless the gain justifies the added cost.
 
-## What this can't tell you
-
-> This 2022 benchmark reranks preselected candidates; it does not test full-catalog retrieval. It has no live impressions, clicks, purchases, sales, or margin, so the offline gain cannot establish shopper or business impact.
+The benchmark measures reranking within fixed lists. It cannot test catalog retrieval, click behavior or revenue.
 
 ## Technical notes
 
-The analysis uses the provided query-disjoint split. Field weights are selected on train queries; test labels are used only for the final scores. The official Amazon scorer maps qrel grades E=4, C=3, S=2, I=1 to gains 1, 0.1, 0.01, and 0, respectively. nDCG@10 is an additional local metric. Source-file hashes, pair counts, evaluation results, and chart hashes are recorded in the [evidence manifest](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/public/data/evidence/amazon-search-ranking.json). Reproduction instructions are in the [project README](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/projects/growth-analytics/05-amazon-search-relevance/README.md).
+I estimated inverse document frequency on 16,710 calibration queries and selected field weights on 4,178 tuning queries. The winning weights were 1 for title, 0.5 each for brand and color, and zero for bullets and descriptions. Product ID breaks ties. The test split stayed separate.
+
+The [scoring code](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/projects/growth-analytics/05-amazon-search-relevance/src/analyze.py) uses gains of 1 for Exact, 0.1 for Complement, 0.01 for Substitute and 0 for Irrelevant. The top-ten measure is a local diagnostic. The [saved metrics](/data/amazon-search-ranking-metrics.json) include the weight grid and intervals from 2,000 paired bootstrap resamples with seed 42.

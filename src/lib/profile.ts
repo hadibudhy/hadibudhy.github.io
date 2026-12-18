@@ -1,1 +1,3 @@
-export const howIveWorked = "5+ years across business intelligence, customer analytics and data automation: warehouse pipelines and alerting, KPI definitions shared across teams, churn and cohort analysis, and turning messy survey and campaign data into reusable models. The case studies here are independent projects on public data, so every step can be inspected.";
+export const codeBase = "https://github.com/hadibudhy/hadibudhy.github.io";
+
+export const howIveWorked = "I have 5+ years of experience in business intelligence, customer analytics and data automation. I’ve built warehouse pipelines and alerts, defined KPIs across teams, and analyzed churn and customer cohorts. I’ve also turned survey and campaign data into reusable models.";

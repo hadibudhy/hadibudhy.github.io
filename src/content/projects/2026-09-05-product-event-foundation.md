@@ -1,19 +1,20 @@
 ---
-title: "Product Event Model: dbt Funnel and Quality Marts on 885K Events"
+title: "Building a reliable product funnel"
 date: 2026-09-05
 categories: [analytics engineering]
-tags: [event tracking, dbt, DuckDB, product analytics]
-excerpt: "A small event warehouse that makes product-journey metrics reproducible, testable, and clear about what the source can actually measure."
-problem: "Product teams cannot improve a funnel when event names, user identity, and session grain are unclear. The first decision is whether the data is safe to use before anyone ranks conversion opportunities."
-result: "The published REES46 Electronics export supports event-level and identified-session metrics, while missing session identifiers on a small set of rows remain visible in the quality mart instead of being silently dropped."
+tags: ["SQL","dbt","DuckDB","Python"]
+excerpt: "Of 490,633 sessions, 24,348 contained a purchase event. Requiring a view and a cart first reduced that count to 20,699."
+problem: "Which purchase events belong in a conversion funnel? I built two dbt marts to distinguish a customer journey from a collection of event counts."
+result: "Of 490,633 sessions, 24,348 contained a purchase event. Requiring a view and a cart first reduced that count to 20,699."
 featured: true
 kind: flagship
-artifactLabel: Engineering
+artifactLabel: Data engineering
+codePath: tree/master/analytics
 published: true
 caseId: product-event-foundation
 primaryTrack: analytics-engineering
 secondaryTracks: [product-analytics]
-displayOrder: 10
+displayOrder: 1
 evidenceManifest: /data/evidence/product-event-foundation.json
 evidenceVisuals:
   - /images/rees46-event-mix.svg
@@ -23,113 +24,47 @@ evidenceVisuals:
 header:
   teaser: /images/rees46-event-mix.svg
 ---
-## Project snapshot
 
-- **Built:** Built staged event models with a composite user-session key, deterministic event ordering, and separate funnel and quality marts.
-- **Stack:** Python, DuckDB, dbt, SQL, pytest
-- **Result:** 20,699 of 490,633 user-session pairs (4.2%) contained view-cart-purchase events; 165 of 885,129 events had no session ID.
-- **Recommendation:** Use the user-session pair as the session grain, keep missing-session rows visible, and agree on event names, identity, and activation definitions before a live funnel.
-- **Code:** [dbt models](https://github.com/hadibudhy/hadibudhy.github.io/tree/master/analytics/models) and [REES46 loader](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/analytics/load_rees46.py)
+## Which definition changes the answer?
 
-## Business question
+The [REES46 electronics export](https://data.rees46.com/datasets/electronics-events/electronics-events.csv.gz) contains **885,129 events** from 24 September 2020 through 28 February 2021. A product team could count purchases, purchasing sessions or completed journeys. Each answers a different question.
 
-Product teams cannot improve a customer journey if event names, identity, and session grain are unclear. A funnel can look precise while counting repeated events as people or silently excluding activity that cannot be tied to a session.
+I tested the sequence requirement first. Counting any purchase includes 3,649 sessions without a recorded view followed by a cart before purchase. Returning customers, missing events and journeys that cross session boundaries could all explain the gap.
 
-The decision is whether this public event model is reliable enough to demonstrate a safe measurement foundation. It is not a claim about a live product’s conversion.
+| Rule | Sessions | Share of identified sessions |
+|---|---:|---:|
+| Any purchase event | 24,348 | 4.96% |
+| View → cart → purchase | 20,699 | 4.22% |
+| All three on the same product | 20,658 | 4.21% |
 
-## Data and preparation
+Requiring the same item removed only **41 more sessions**. Sequence matters much more than product matching in this export. For product-level reporting I would still require a common product ID.
 
-The [REES46 Electronics behaviour export](https://data.rees46.com/datasets/electronics-events/electronics-events.csv.gz) covers 24 September 2020 to 28 February 2021 in the loaded file. Each row is one recorded event. Event types are view, cart, and purchase.
+![Of 488,586 sessions with a view, 41,232 reached a later cart. Of those sessions, 50.2% included a later purchase.](/images/rees46-session-funnel.svg)
 
-The model checks event keys, event types, timestamps, and session coverage. It preserves the 165 rows with missing session IDs in the quality output and excludes them from session metrics.
+## Counting without merging shoppers
 
-## Findings
+![The source records 793,748 views, 54,035 carts and 37,346 purchases. A session can contain several of each.](/images/rees46-event-mix.svg)
 
-### Only 4.2% of user-session pairs contain a full recorded event sequence
+I found 214 session IDs shared by multiple users. Grouping by ID alone gives 490,398 sessions. Pairing it with the user ID gives 490,633. The difference is small in aggregate, but a shared key can join one person’s view to another person’s purchase.
 
-The model finds **490,633 user-session pairs**. Of these, **488,586** include a view, **41,232** include a cart event after a view, and **20,699** include a purchase event after that cart. That is **4.2%** of pairs for the full sequence, and **50.2%** from view-cart to purchase-event. These counts use the composite user-session grain, not raw event rows.
+![The quality mart retains all events, including 165 without a session ID. The funnel excludes those 165.](/images/rees46-quality-checks.svg)
 
-![REES46 ordered user-session funnel: 20,699 of 490,633 user-session pairs contain view, then cart, then purchase events; the sequence is not verified order conversion](/images/rees46-session-funnel.svg)
+## Recommendation
 
-The event mix supplies context. It counts records, not unique users or sessions.
+Use the ordered session measure to diagnose navigation. Keep the any-purchase count alongside it so the product team can investigate missing steps. A purchase event alone cannot confirm payment.
 
-![REES46 electronics export: 793,748 views, 54,035 cart events, and 37,346 purchase events; counts are event rows, not people](/images/rees46-event-mix.svg)
+Before a dashboard launch, have engineering reconcile purchase events to order IDs for a complete reporting week. Block release on mixed-user keys, unexplained order mismatches or impossible step counts. Monitor the missing-session share against the historical 165 of 885,129 and investigate changes before interpreting conversion.
 
-Views dominate the recorded activity, with fewer cart and purchase events. These counts describe events only; a user conversion rate needs a session or user denominator.
+## Technical notes
 
-### Session coverage is a visible quality check
+![Python loads raw events into DuckDB. dbt separates typed events, ordered sessions, the daily funnel and source quality.](/images/rees46-model-grain.svg)
 
-![REES46 event-quality checks: 165 of 885,129 events have no session identifier and stay outside session-level metrics](/images/rees46-quality-checks.svg)
-
-The 165 rows without session IDs can still support event-volume reporting, but should not be silently included in a session funnel. Keeping them visible shows the size of that boundary.
-
-### The model keeps each measure at its proper grain
-
-![Event-model flow: recorded events are typed and ordered before separate funnel and quality marts are created](/images/rees46-model-grain.svg)
-
-This separation reduces the risk of duplicating events when a downstream analysis joins event, user, or session summaries.
-
-## Result
-
-The checks support event-level counts and an ordered funnel at the user-session pair grain: 20,699 of 490,633 pairs contain view, then cart, then purchase events. Another 165 event rows have no session ID and remain visible outside session measures. The export does not verify that a purchase event represents a completed order. No live activation or retention effect was measured.
-
-**Recommendation:** use the user-session pair as the session grain, document the order of view, cart, and purchase events, and keep the 165 unassigned event rows visible. Before publishing a live funnel, product, engineering, and analytics should agree on event names, required properties, session identity, and what counts as an activated user. Add source-freshness, accepted-value, uniqueness, and session-coverage checks.
-
-
-## Data lineage and model checks
-
-```text
-REES46 CSV
-  ↓ analytics/load_rees46.py
-DuckDB raw.events
-  ↓ dbt staging
-stg_rees46_events
-  ├→ int_rees46_ordered_events → fct_product_funnel
-  └→ mart_event_quality
-```
-
-The intermediate model orders events by event time, source row number, then event ID. The staging model forms the session key from user ID and session ID; the funnel and quality marts keep their outputs separate.
-
-This excerpt from `analytics/models/marts/fct_product_funnel.sql` only counts a cart after a view in the same identified session:
+The order is event time, source row, then event ID. Source order breaks ties reproducibly but cannot establish the true sequence of simultaneous actions. Sessions use their first view date, or their first event date if no view exists.
 
 ```sql
-with first_view as (
-    select
-        user_session_key,
-        min(event_number) as view_event_number,
-        min(event_time) as viewed_at
-    from {{ ref('int_rees46_ordered_events') }}
-    where event_type = 'view'
-    group by 1
-), first_cart as (
-    select
-        ordered.user_session_key,
-        min(ordered.event_number) as cart_event_number,
-        min(ordered.event_time) as carted_at
-    from {{ ref('int_rees46_ordered_events') }} as ordered
-    inner join first_view using (user_session_key)
-    where ordered.event_type = 'cart'
-      and ordered.event_number > first_view.view_event_number
-    group by 1
-)
+select sum(identified_sessions), sum(view_sessions),
+       sum(cart_sessions), sum(purchase_sessions)
+from fct_product_funnel
 ```
 
-| Test | Protection |
-|---|---|
-| `stg_rees46_events.event_id` schema tests | Event IDs are present and unique. |
-| `stg_rees46_events.event_type` schema tests | Values are present and limited to view, cart, or purchase. |
-| `assert_event_dates_are_valid.sql` | Event timestamps stay within the accepted range. |
-| `assert_purchase_events_have_prices.sql` | Purchase events have a nonnegative price. |
-| `assert_rees46_session_key_is_pair_grain.sql` | A composite session key maps to one user and one raw session ID. |
-| `fct_product_funnel` schema tests | Event date, event count, and purchase-session rate are present. |
-| `test_rees46_loader_persists_a_stable_source_row_number` | The loader keeps a stable row number for source ordering. |
-
-[View the dbt models](https://github.com/hadibudhy/hadibudhy.github.io/tree/master/analytics/models).
-
-## What this can't tell you
-
-> This historical public browsing export is not current product telemetry or verified orders. It cannot establish live funnel conversion, activation, or retention effects.
-
-## Technical appendix
-
-The pipeline keeps each layer focused: raw events → typed staging → ordered user-session pairs → separate funnel and quality marts. The composite key combines user ID and session ID because 214 raw session IDs map to multiple users. Sequence order is event time, then source row for timestamp ties. A test checks that each composite key maps to one user and one raw session ID.
+The [loader and full build](https://github.com/hadibudhy/hadibudhy.github.io#reproduce-the-product-event-model) use the source snapshot. The [SQL tests](https://github.com/hadibudhy/hadibudhy.github.io/tree/master/analytics/tests) check keys, dates, prices and step order. The [sensitivity check](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/scripts/recheck_sources.py) recalculates each rule from the CSV.

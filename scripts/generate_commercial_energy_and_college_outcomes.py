@@ -120,7 +120,8 @@ def save_chart(figure: plt.Figure, filename: str) -> Path:
     return path
 
 
-def write_manifest(case_id: str, source: dict, checks: list[str], boundary: str, artifacts: list[Path]) -> None:
+def write_manifest(case_id: str, source: dict, checks: list[str], boundary: str, artifacts: list[Path],
+                   *, matched_fields: dict | None = None) -> None:
     manifest = {
         "schemaVersion": 2,
         "caseId": case_id,
@@ -131,6 +132,8 @@ def write_manifest(case_id: str, source: dict, checks: list[str], boundary: str,
         "artifactHashes": {f"/images/{path.name}": sha256(path) for path in artifacts},
         "evidenceBoundary": boundary,
     }
+    if matched_fields is not None:
+        manifest["validation"]["matchedFields"] = matched_fields
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     output = EVIDENCE / f"{case_id}.json"
     output.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
@@ -403,6 +406,19 @@ def load_scorecard() -> tuple[pd.DataFrame, dict[str, int | float]]:
     return data, stats
 
 
+def shared_field_coverage(data: pd.DataFrame) -> dict:
+    """Give each field represented in both bachelor’s groups the same weight."""
+    controls = ["Public", "Private, nonprofit"]
+    bachelor = data[data.CREDLEV.eq(3) & data.CONTROL.isin(controls)]
+    rates = bachelor.groupby(["CIPCODE", "CONTROL"]).earnings_reported.mean().unstack()[controls].dropna()
+    return {
+        "fields": len(rates),
+        "publicHigher": int((rates["Public"] > rates["Private, nonprofit"]).sum()),
+        "publicCoverage": round(float(rates["Public"].mean()), 9),
+        "nonprofitCoverage": round(float(rates["Private, nonprofit"].mean()), 9),
+    }
+
+
 def college_charts() -> tuple[list[Path], dict[str, int | float]]:
     data, metrics = load_scorecard()
     domestic = data[data["CONTROL"].isin(["Public", "Private, nonprofit", "Private, for-profit"])].copy()
@@ -513,6 +529,7 @@ def college_charts() -> tuple[list[Path], dict[str, int | float]]:
         ],
         "College Scorecard earnings cover Title IV aid recipients who worked and were not enrolled in the measurement year. Program-level medians are descriptive, privacy-suppressed cells are not zero, and different coverage rates make unqualified rankings unsafe.",
         artifacts,
+        matched_fields=shared_field_coverage(data),
     )
     return artifacts, metrics
 

@@ -7,6 +7,7 @@ explicitly labelled conceptual designs rather than observed business outcomes.
 
 from html import escape
 import json
+import re
 from pathlib import Path
 import sys
 
@@ -59,7 +60,12 @@ def shell(title, subtitle, source, body, footnote=""):
 </svg>'''
 
 
+published_images: set[str] | None = None
+
+
 def write(name, svg):
+    if published_images is not None and name not in published_images:
+        return
     (OUT / name).write_text(svg, encoding="utf-8")
 
 
@@ -192,10 +198,10 @@ def generate():
     )
     observability(
         "rees46-quality-checks.svg",
-        "Keep 165 events without a session ID out of session conversion",
-        "The event model validates keys and categories while preserving the missing-session boundary.",
-        ["885,129 recorded events across view, cart, and purchase", "unique event_id and accepted event types", "timestamps parsed at the event grain"],
-        [f"{missing_session_rows} rows have no user_session", "event totals alone do not measure unique users", "session conversion needs identified sessions"],
+        "165 events have no session ID",
+        "The quality mart includes every event. The funnel requires a user ID and a session ID.",
+        ["885,129 events across three types", "Unique event IDs and valid types", "165 events without a session ID"],
+        ["Verified order completion", "User counts from event totals", "Session paths for unassigned events"],
         "REES46 Electronics behaviour export and quality mart",
         observed_label="Validated or directly observed",
     )
@@ -215,21 +221,22 @@ def generate():
         ["Identified sessions", "Sessions with view", "View then cart", "View, cart, purchase"],
         [funnel["user_session_pairs"], funnel["view_sessions"], funnel["view_then_cart_sessions"], funnel["view_cart_purchase_sessions"]],
         "User-session pairs in the 24 Sep 2020 to 28 Feb 2021 file",
-        "REES46 Electronics behaviour export; local DuckDB sequence by event time and source row",
-        "Session grain combines user_id and user_session; event sequence is not verified order conversion",
+        "REES46 Electronics · ordered by time and source row",
+        "Purchase events do not verify completed orders.",
     )
 
-    shopper_metrics = json.loads((OUT.parent / "data" / "online-shoppers-metrics.json").read_text(encoding="utf-8"))
-    visitor = shopper_metrics["visitor_conversion"]
-    raw_visitor = shopper_metrics["raw_visitor_conversion"]
-    page_values = shopper_metrics["mean_page_values"]
-    new_rate = 100 * visitor["New_Visitor"]["rate"]
-    returning_rate = 100 * visitor["Returning_Visitor"]["rate"]
-    conversions = sum(item["conversions"] for item in visitor.values())
-    bars("portfolio-online-shoppers-visitor.svg", f"New visitors converted {new_rate - returning_rate:.1f} points more often than returning visitors", f"Revenue=True share after exact-row deduplication; n={shopper_metrics['deduplicated_sessions']:,} sessions across ten months of 2018.", [f"New visitor (n={visitor['New_Visitor']['sessions']:,})", f"Other (n={visitor['Other']['sessions']:,})", f"Returning visitor (n={visitor['Returning_Visitor']['sessions']:,})"], [round(new_rate, 1), round(100 * visitor["Other"]["rate"], 1), round(returning_rate, 1)], "Session conversion rate (%)", "UCI Online Shoppers Purchasing Intention dataset", "Descriptive, not causal")
-    bars("portfolio-online-shoppers-pagevalue.svg", "PageValues strongly separates outcomes-but its timing is unverified", f"Mean PageValues by Revenue outcome after exact-row deduplication; n={shopper_metrics['deduplicated_sessions']:,} sessions.", [f"Revenue=True (n={conversions:,})", f"Revenue=False (n={shopper_metrics['deduplicated_sessions'] - conversions:,})"], [round(page_values["true"], 1), round(page_values["false"], 1)], "Mean PageValues", "UCI Online Shoppers Purchasing Intention dataset", "Unsafe until timing is verified")
-    bars("portfolio-online-shoppers-sensitivity.svg", "The visitor contrast survives the exact-row deduplication choice", "Revenue=True share before and after removing 125 exact-identical rows; raw n=12,330, deduplicated n=12,205.", ["New: raw", "New: deduplicated", "Returning: raw", "Returning: deduplicated"], [round(100 * raw_visitor["New_Visitor"]["rate"], 1), round(new_rate, 1), round(100 * raw_visitor["Returning_Visitor"]["rate"], 1), round(returning_rate, 1)], "Session conversion rate (%)", "UCI Online Shoppers Purchasing Intention dataset", "Sensitivity to row treatment")
-    flow("portfolio-online-shoppers-experiment.svg", "Test the observed visitor gap instead of treating it as lift", "The completed analysis identifies a segment contrast; a randomized prompt is still required to estimate incremental conversion.", [("Eligibility", "Visitor type and early browsing only"), ("Randomize", "Prompt versus no prompt"), ("Measure", "Conversion, bounce, seven-day return")], "UCI session analysis and proposed experiment")
+    if (OUT.parent / "data" / "online-shoppers-metrics.json").is_file():
+        shopper_metrics = json.loads((OUT.parent / "data" / "online-shoppers-metrics.json").read_text(encoding="utf-8"))
+        visitor = shopper_metrics["visitor_conversion"]
+        raw_visitor = shopper_metrics["raw_visitor_conversion"]
+        page_values = shopper_metrics["mean_page_values"]
+        new_rate = 100 * visitor["New_Visitor"]["rate"]
+        returning_rate = 100 * visitor["Returning_Visitor"]["rate"]
+        conversions = sum(item["conversions"] for item in visitor.values())
+        bars("portfolio-online-shoppers-visitor.svg", f"New visitors converted {new_rate - returning_rate:.1f} points more often than returning visitors", f"Revenue=True share after exact-row deduplication; n={shopper_metrics['deduplicated_sessions']:,} sessions across ten months of 2018.", [f"New visitor (n={visitor['New_Visitor']['sessions']:,})", f"Other (n={visitor['Other']['sessions']:,})", f"Returning visitor (n={visitor['Returning_Visitor']['sessions']:,})"], [round(new_rate, 1), round(100 * visitor["Other"]["rate"], 1), round(returning_rate, 1)], "Session conversion rate (%)", "UCI Online Shoppers Purchasing Intention dataset", "Descriptive, not causal")
+        bars("portfolio-online-shoppers-pagevalue.svg", "PageValues strongly separates outcomes-but its timing is unverified", f"Mean PageValues by Revenue outcome after exact-row deduplication; n={shopper_metrics['deduplicated_sessions']:,} sessions.", [f"Revenue=True (n={conversions:,})", f"Revenue=False (n={shopper_metrics['deduplicated_sessions'] - conversions:,})"], [round(page_values["true"], 1), round(page_values["false"], 1)], "Mean PageValues", "UCI Online Shoppers Purchasing Intention dataset", "Unsafe until timing is verified")
+        bars("portfolio-online-shoppers-sensitivity.svg", "The visitor contrast survives the exact-row deduplication choice", "Revenue=True share before and after removing 125 exact-identical rows; raw n=12,330, deduplicated n=12,205.", ["New: raw", "New: deduplicated", "Returning: raw", "Returning: deduplicated"], [round(100 * raw_visitor["New_Visitor"]["rate"], 1), round(new_rate, 1), round(100 * raw_visitor["Returning_Visitor"]["rate"], 1), round(returning_rate, 1)], "Session conversion rate (%)", "UCI Online Shoppers Purchasing Intention dataset", "Sensitivity to row treatment")
+        flow("portfolio-online-shoppers-experiment.svg", "Test the observed visitor gap instead of treating it as lift", "The completed analysis identifies a segment contrast; a randomized prompt is still required to estimate incremental conversion.", [("Eligibility", "Visitor type and early browsing only"), ("Randomize", "Prompt versus no prompt"), ("Measure", "Conversion, bounce, seven-day return")], "UCI session analysis and proposed experiment")
 
     event_manifest = json.loads((OUT.parent / "data" / "evidence" / "product-event-foundation.json").read_text(encoding="utf-8"))
     event_counts = event_manifest["validation"]["eventCounts"]
@@ -291,22 +298,31 @@ def generate():
 
     # Existing published projects: add only the missing visuals needed to reach three.
     facts("portfolio-restaurant-triage.svg", "Restaurant inspection work needs an inspection-level quality queue", "The validated 2022–2025 rollup contains 73,211 inspections, including 30,037 without a recorded grade.", [("73,211", "inspection records", "One inspection grain"), ("30,037", "without grade", "Follow-up uncertainty"), ("2022–2025", "analysis window", "Comparable period"), ("1", "inspection", "Not one row per violation")], "NYC Restaurant Inspection Results")
-    bars("portfolio-retail-cleaning.svg", "Cleaning customer identity changes the growth denominator", "The UCI Online Retail release contains missing customer IDs and transaction rows that must be handled before retention analysis.", ["Raw rows", "Missing CustomerID", "Identifiable customers"], [541909, 135080, 4338], "Records / customers (different units)", "UCI Online Retail validation record", "Do not compare unlike units as a rate")
+    facts("portfolio-retail-cleaning.svg", "Which sales enter the customer analysis?",
+          "Filters apply to invoice lines before aggregation. The exclusion counts can overlap.",
+          [("541,909", "Source lines", "All invoices"), ("135,080", "Missing ID", "Source lines"),
+           ("397,884", "Eligible lines", "Positive sales with known IDs"), ("4,338", "Customers", "Distinct IDs")],
+          "UCI Online Retail", "Dec 2010 to 9 Dec 2011")
     flow("portfolio-complaintflow-log.svg", "ComplaintFlow turns every AI decision into an auditable workflow record", "The reference design keeps input validation, redaction, retrieval, escalation, and logging distinct.", [("Validate", "Schema and PII"), ("Retrieve", "Approved playbook"), ("Escalate", "Uncertainty"), ("Log", "Evidence and outcome")], "ComplaintFlow reference implementation")
     flow("complaintflow-architecture.svg", "ComplaintFlow routes uncertain cases to a human before release", "The conceptual workflow validates and redacts input, retrieves approved guidance, checks output, escalates uncertainty, and records each decision.", [("Validate", "Complaint API and PII"), ("Retrieve", "Approved playbook or baseline"), ("Check", "Provider response and evidence"), ("Decide", "Answer or human escalation"), ("Log", "Audit trail and outcome")], "ComplaintFlow reference architecture")
     observability("portfolio-complaintflow-boundary.svg", "A synthetic fixture validates software behavior, not real-world model quality", "The system contract is testable; production performance needs privacy-reviewed labeled complaints.", ["routing schema and fallbacks", "provider retries and audit log", "evaluation slices in fixture"], ["representative complaint prevalence", "hosted-model production accuracy", "real customer resolution impact"], "ComplaintFlow project documentation", observed_label="Implemented / tested in the repository")
-    facts("portfolio-complaintflow-fixture.svg", "The 20-case fixture passes the routing contract-not a production benchmark", "Checked local evaluation output on hand-written standard, unknown, PII, paraphrase, and short cases.", [("20", "fixture cases", "Small synthetic contract test"), ("1.00", "macro-F1", "Baseline and service"), ("100%", "routed citation coverage", "17 of 17 routed cases"), ("3", "human escalations", "All unknown cases")], "ComplaintFlow checked evaluation fixture", "Synthetic validation evidence")
+    facts("portfolio-complaintflow-fixture.svg", "Both routing methods match all 20 synthetic labels", "Checked local evaluation output on hand-written standard, unknown, PII, paraphrase, and short cases.", [("20", "fixture cases", "Small synthetic contract test"), ("1.00", "macro-F1", "Baseline and service"), ("100%", "routed citation coverage", "17 of 17 routed cases"), ("3", "human escalations", "All unknown cases")], "ComplaintFlow checked evaluation fixture", "Synthetic validation evidence")
     campaign_metrics = json.loads((OUT.parent / "data" / "evidence" / "experiment-metrics.json").read_text(encoding="utf-8"))["metrics"]["visit_itt"]
     visit_lift = campaign_metrics["absolute_lift_pp"]
     bars("portfolio-campaign-economics.svg", f"Advertising assignment increased visits by {visit_lift:.3f} percentage points", f"Intention-to-treat visit rates: control n={campaign_metrics['control_users']:,} and assigned advertising n={campaign_metrics['treatment_users']:,}. 95% CI for lift: +{campaign_metrics['ci95_pp'][0]:.3f} to +{campaign_metrics['ci95_pp'][1]:.3f}pp.", ["Assigned control", "Assigned advertising"], [100 * campaign_metrics["control_rate"], 100 * campaign_metrics["treatment_rate"]], "Users with a visit (%)", "Criteo Uplift Modeling Dataset", "Visits are not purchases or profit")
-    bars("portfolio-campaign-f0.svg", "One anonymized feature band contains most of the exploratory lift", "Intention-to-treat conversion difference across complete f0 quartiles; n=13,979,592 benchmark rows. Bands are not customer personas.", ["f0 Q1", "f0 Q2", "f0 Q3", "f0 Q4"], [0.038, 0.386, 0.019, 0.010], "Absolute conversion lift (percentage points)", "Criteo Uplift Modeling Dataset", "Exploratory; retest before targeting", highlight_index=1)
+    bars("portfolio-campaign-f0.svg", "The second feature band has the largest observed difference", "Conversion rate by assignment across f0 bands. Tied values stay together at quartile boundaries.", ["f0 Q1", "f0 Q2", "f0 Q3", "f0 Q4"], [0.038, 0.386, 0.019, 0.010], "Absolute conversion lift (percentage points)", "Criteo Uplift Modeling Dataset", "Exploratory; retest before targeting", highlight_index=1)
     flow("portfolio-campaign-holdout.svg", "The next campaign decision is a randomized holdout with an economic stop rule", "Assignment remains the treatment definition; exposure, CPA, and contribution are measured after launch.", [("Assign", "Treatment or holdout"), ("Measure", "Incremental conversion"), ("Scale", "CPA below contribution")], "Criteo Uplift Modeling Dataset")
-    observability("portfolio-marketplace-measurement.svg", "Recorded trips show activity, not the complete marketplace demand funnel", "The public TLC data is useful context for a pilot, not evidence for a citywide incentive rollout.", ["recorded trips by hour and zone", "monthly driver and vehicle proxies", "official source aggregation"], ["all requests and lost matches", "true wait and cancellations", "incentive ROI and contribution"], "NYC TLC public data")
+    observability("portfolio-marketplace-measurement.svg", "Recorded trips show activity, not the complete marketplace demand funnel", "TLC records show when trips occurred. A supply decision also needs requests and driver availability.", ["trip counts by hour and weekday", "monthly driver and vehicle proxies", "official source aggregation"], ["all requests and lost matches", "true wait and cancellations", "incentive ROI and contribution"], "NYC TLC public data")
     facts("portfolio-mta-panel-scope.svg", "Panel size does not validate the comparator", "The panel covers 10 facilities and 388 weeks; the pre-policy gap still needs formal review.", [("27,080", "facility-day rows", "10 facilities"), ("3,880", "facility-week rows", "388 weeks"), ("10", "facilities", "Crossing locations"), ("−26 to +26", "event weeks", "Diagnostic window")], "MTA Bridges and Tunnels Hourly Crossings")
     observability("portfolio-mta-causal-boundary.svg", "An unstable pre-policy gap is a warning, not a policy effect", "The selected comparison changes before the policy; this descriptive screen is not a formal parallel-trends test.", ["facility-day car crossings", "policy event date", "weekly comparison-gap diagnostic"], ["ride-hailing fee exposure", "validated untreated comparison", "causal effect from this comparator"], "MTA Bridges and Tunnels Hourly Crossings")
 
 
 if __name__ == "__main__":
+    if "--published" in sys.argv:
+        published_images = {
+            name for page in (ROOT / "src/content/projects").glob("*.md")
+            for name in re.findall(r"/images/([\w-]+\.svg)", page.read_text(encoding="utf-8"))
+        }
     OUT.mkdir(parents=True, exist_ok=True)
     generate()
     print("generated portfolio visuals in", OUT)

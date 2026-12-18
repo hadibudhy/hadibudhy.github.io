@@ -1,19 +1,20 @@
 ---
-title: "OTTO's 2022 Recommender Challenge: Clicks, Carts, and Orders"
+title: "Which products belong in the next 20?"
 date: 2026-11-07
 categories: [product analytics, recommenders]
-tags: [session-based recommendation, e-commerce, Recall@20, OTTO]
-excerpt: "An offline session-recommendation study compares recent item context with action-specific popularity across clicks, carts, and orders."
-problem: "OTTO's public challenge asked how to recommend products for a customer's next click, cart, or order instead of optimizing clicks alone."
-result: "On 515,702 eligible known-item sessions, a recent-session baseline scored 0.473 OTTO-weighted Recall@20 on my local holdout versus 0.0057 for popularity alone."
-featured: true
+tags: ["Python","NumPy","Recommender evaluation"]
+excerpt: "Recent items plus popularity scored 0.4727 on weighted Recall@20 against 0.0057 for popularity alone. Order retrieval accounted for about 74% of that offline gain."
+problem: "Should a recommender start with popular products or items the shopper just viewed? I tested candidate retrieval separately for future clicks, carts and orders."
+result: "Recent items plus popularity scored 0.4727 on weighted Recall@20 against 0.0057 for popularity alone. Order retrieval accounted for about 74% of that offline gain."
+featured: false
 published: true
 kind: flagship
-artifactLabel: Applied data science
+artifactLabel: Product analytics
+codePath: tree/master/projects/growth-analytics/04-otto-session-recommendations
 caseId: otto-session-recommendations
 primaryTrack: product-analytics
 secondaryTracks: []
-displayOrder: 95
+displayOrder: 9
 evidenceManifest: /data/evidence/otto-session-recommendations.json
 evidenceVisuals:
   - /images/otto-session-event-mix.png
@@ -23,80 +24,42 @@ header:
   teaser: /images/otto-baseline-recall.png
 ---
 
-## Project snapshot
+## Keep later actions out of the inputs
 
-- **Built:** Compared action-specific item popularity with recent items from a visible session prefix on a time-based holdout.
-- **Stack:** Python, NumPy, Matplotlib
-- **Result:** The recent-session baseline scored 0.4727 weighted Recall@20 versus 0.0057 for popularity on 515,702 eligible sessions.
-- **Recommendation:** Use recent session items as a retrieval baseline, fill remaining slots with action-specific popularity, then test ranking changes in a controlled experiment.
-- **Code:** [Analysis script and reproduction steps](https://github.com/hadibudhy/hadibudhy.github.io/tree/master/projects/growth-analytics/04-otto-session-recommendations)
+The [OTTO training file](https://github.com/otto-de/recsys-dataset) spans 31 July to 28 August 2022 UTC. It contains 12,899,779 sessions and 216,716,096 events. A session represents a visit, with no persistent customer identity or item descriptions.
 
-## Project brief
+![Clicks account for 194.7 million events, compared with 16.9 million carts and 5.1 million orders. A click-only evaluation would miss downstream actions.](/images/otto-session-event-mix.png)
 
-- **Project:** Evaluate simple candidate-retrieval strategies for OTTO's multi-objective recommendation problem.
-- **Question:** Does the visible session history improve Recall@20 over global item popularity for clicks, carts, and orders?
-- **Built:** A time-based offline holdout, action-specific popularity baseline, and recent-session-items baseline.
-- **Result:** The session-history baseline improved OTTO-weighted Recall@20 from 0.0057 to 0.4727 on my local holdout of 515,702 eligible known-item sessions. This is not a live impact estimate.
+I held out sessions starting in the final two days and truncated earlier sessions at the cutoff. After removing unknown items and sessions with fewer than two remaining events, 515,702 of 516,346 holdout sessions remained. I split each into a visible prefix and later targets.
 
-## Business question
+## Test retrieval before adding a model
 
-OTTO's 2022 challenge asked recommenders to predict products a shopper would click, add to cart, or order. Optimizing for clicks alone can overlook downstream actions, while the company's public challenge weights orders more heavily than clicks. [OTTO described the challenge and its multi-objective goal](https://www.otto.de/jobs/en/blogs/techblog/otto-machine-learning-competition/).
+I compared the 20 most popular training items for each action with up to 20 distinct recent items from the prefix, filling empty positions with popularity. Recall measures how many later targets the list contains. It gives no credit for showing one hit earlier than another.
 
-The question here is narrower: **does the current session provide useful candidate items beyond items that are popular for each action?** The study compares two transparent baselines before attempting a more complex ranking model.
+| Action | Popularity | Recent + popular | Weight |
+|---|---:|---:|---:|
+| Next click | 0.0083 | 0.3180 | 10% |
+| Cart | 0.0051 | 0.3080 | 30% |
+| Order | 0.0055 | 0.5809 | 60% |
 
-## Data and preparation
+![Recent items plus popularity retrieved 56,830 of 97,828 pooled order targets, compared with 539 for popularity.](/images/otto-baseline-recall.png)
 
-The [OTTO Recommender Systems Dataset](https://github.com/otto-de/recsys-dataset) contains anonymized webshop and app events. The released training file includes **12.9 million sessions** and **216.7 million events** across about **1.8 million item IDs**, from **31 July to 28 August 2022 UTC**. Events are clicks, cart additions, and orders. Item IDs have no product text, category, or price metadata. OTTO publishes the data under a [CC BY 4.0 license](https://github.com/otto-de/recsys-dataset#license).
+The order component adds **0.3452** to a total score gain of **0.4671**. The weights explain part of its importance. A shopper who already selected an item may naturally return to it, even if a recommendation never appears.
 
-The data is historical, and a session is not a unique person across visits. This project measures within-session candidate retrieval; it does not model customer-level purchase history.
+### More context helps some actions more than others
 
-## Validation design
+![Weighted recall rose from 0.416 for one to three visible events to 0.499 for nine or more.](/images/otto-prefix-context-recall.png)
 
-The offline holdout follows OTTO's [published split and evaluation rules](https://github.com/otto-de/recsys-dataset/blob/main/KAGGLE.md). Of the **516,346** sessions starting in the final two days, **515,702** remained after filtering items not seen in training and sessions with fewer than two events. The remaining **644 sessions** are excluded from the score. Earlier sessions are truncated at the time boundary; **189,024** sessions with fewer than two pre-cutoff events are also dropped, leaving **12,194,409** training sessions.
-
-For each heldout session, items not observed before the cutoff are filtered, sessions with fewer than two remaining events are dropped, and a seeded split (`42`) creates a visible prefix and future labels. Click labels use the next future click; cart and order labels use the distinct future item IDs for each action.
-
-The official metric is **weighted Recall@20**: 0.10 for clicks, 0.30 for carts, and 0.60 for orders. Recall uses pooled hits and denominators across the validation sessions.
-
-## Baselines
-
-1. **Action-specific popularity:** rank items by their click, cart, or order event frequency in the training period.
-2. **Recent session items plus popularity:** rank up to 20 distinct items from the visible session prefix by recency, then fill any remaining slots with the matching action's popularity list.
-
-The second baseline is a candidate-retrieval rule. It uses no product metadata, model training, or validation suffix events.
-
-## Findings
-
-### The training file is dominated by clicks
-
-The source contained **194.7 million click events**, **16.9 million cart events**, and **5.1 million order events**. Each action has a different base rate, so the study reports action-level recall and the challenge's weighted score separately.
-
-![OTTO's 2022 training file contains 194.7 million clicks, 16.9 million cart events, and 5.1 million orders](/images/otto-session-event-mix.png)
-
-### Recent session items beat global popularity on this holdout
-
-The recent-session baseline reached **0.318 Recall@20 for next clicks**, **0.308 for cart items**, and **0.581 for ordered items**. The popularity baseline scored **0.008**, **0.005**, and **0.006**, respectively. Using OTTO's official weights, the local-holdout scores were **0.4727** and **0.0057**.
-
-![Action-specific Recall@20 on 515,702 eligible sessions: recent session items plus popularity compared with popularity alone](/images/otto-baseline-recall.png)
-
-This large gap shows that items already present in the visible session are strong candidates for its future actions in this offline split. It does not show that placing those items in a recommendation module causes more clicks or orders.
-
-### Longer prefixes had higher weighted recall in this split
-
-The recent-session baseline's weighted Recall@20 was **0.416** for prefixes of 1–3 events, **0.482** for 4–8 events, and **0.499** for 9 or more events. These groups are descriptive, not randomized; session length may reflect intent, product type, or other differences.
-
-![Weighted Recall@20 by visible session-prefix length: short n=373,031, medium n=88,075, and long n=54,596](/images/otto-prefix-context-recall.png)
+Order recall rose from 0.466 to 0.638 across these groups, but cart recall fell from 0.355 to 0.255. Longer sessions can reflect different shopping goals. The aggregate score hides that reversal.
 
 ## Recommendation
 
-Use recent, distinct session items as a simple retrieval baseline and fill remaining candidate slots with action-specific popularity. The offline result supports evaluating this strategy further before investing in a more complex ranker.
+Use the recent-item rule as a baseline. Before testing a complex ranker, split future targets into previously seen and new items. A repeat-heavy result may support a “recently viewed” module while saying little about discovery.
 
-The next business test needs recommendation impressions, item positions, random assignment, product availability, and order value or margin. Measure clicks, carts, and orders separately, and assess whether the ranking changes downstream purchases rather than only offline recall.
-
-## What this can't tell you
-
-> This 2022 offline benchmark filters out unknown items and has no impressions, assignments, prices, margins, or production logs. Recall@20 cannot establish exposure, conversion lift, revenue, or profit.
+For a product test, randomize eligible visitors and record impressions, positions and availability. Judge the result after a fixed window on orders per visitor, contribution and discovery of new items. Stop if the module merely displaces organic orders. The offline data has no exposure or revenue measures.
 
 ## Technical notes
 
-The analysis reads the official training JSONL from its Kaggle archive and pins the JSONL content hash in the [evidence manifest](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/public/data/evidence/otto-session-recommendations.json). It generates the holdout in a streaming pass, keeps raw and temporary validation data under ignored `analysis_data/`, and writes the charts and metrics through [the project script](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/projects/growth-analytics/04-otto-session-recommendations/src/analyze.py). Reproduction commands and split details are in the [project README](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/projects/growth-analytics/04-otto-session-recommendations/README.md).
+The [split and scoring script](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/projects/growth-analytics/04-otto-session-recommendations/src/analyze.py) uses seed 42. Removing 189,024 short training sessions leaves 12,194,409. Click targets use the next click. Cart and order denominators sum the distinct future targets per session, capped at 20 for each action.
+
+I recomputed the weighted score from pooled hits and denominators in the [saved evaluation](/data/otto-session-recommendations-metrics.json). The holdout excludes cold-start items. Prefix groups are descriptive, so they cannot tell us whether waiting for more events would improve the experience. The [OTTO data](https://github.com/otto-de/recsys-dataset#license) is licensed under CC BY 4.0.

@@ -1,42 +1,24 @@
 # Portfolio design system
 
-## Direction
+The homepage pairs the candidate’s role and experience with a working example. The project library leads with the business question, measured result and tools. Each study makes the decision and its evidence accessible on the same page.
 
-An editorial data portfolio: clear type, restrained forest-green accents, and real charts and workflow diagrams. The evidence carries the visual interest. Layout stays compact and readable on phones.
+## Type and color
 
-## Tokens
+| Element | Treatment |
+|---|---|
+| Page and cards | Warm white `#f9f9f4` and white surfaces with `#d6ded6` borders |
+| Headings | Georgia with a system serif fallback, dark green `#102f2a` |
+| Body | Locally hosted IBM Plex Sans, default 16px, case copy up to 17.6px |
+| Labels and axes | Locally hosted IBM Plex Mono, with mixed-case text for chart data |
+| Actions and links | `#096353` with visible keyboard focus and text labels |
+| Interactive graph | `#103f39` background, mint line and an outlined yellow selection with a dashed guide |
 
-| Token | Value | Use |
-|---|---|---|
-| Background | `#f6f8f4` | Page canvas |
-| Surface | `#fffefa` | Cards and readable content blocks |
-| Foreground | `#17251e` | Headings and primary text |
-| Muted text | `#52635a` | Explanations and metadata |
-| Border | `#d8e2da` | Dividers and card boundaries |
-| Accent | `#155b49` | Links, buttons, and focus |
-| Accent wash | `#e5efe8` | Small evidence and process panels |
-| Card radius | `0.75rem` | Cards and image frames |
-| Control radius | `0.375rem` | Buttons, menus, and inputs |
+## Layout and interaction
 
-Typography uses self-hosted IBM Plex Sans. Body copy is 16px with 1.5–1.75 line-height. Headings use medium or semibold weight, balanced wrapping, and tight tracking. Labels stay at 14px or larger.
+- The main shell has a maximum width of 72rem. The case layout has a reading column and a sticky rail for links.
+- On small screens, the rail moves before the content. Charts stay visible with captions and direct links to the original graphics.
+- The retail chart reads 12 complete months of invoice data. Select sales, orders or customers and use touch, the pointer or arrow keys to inspect one month.
+- The project library reads the same published Markdown as the sitemap. The homepage selects projects with `featured: true`.
+- The site uses native disclosure controls for technical notes and local scrolling for tables. Reduced motion disables smooth scrolling.
 
-## Layout
-
-- The homepage and project index use a centered shell up to `72rem` wide.
-- Case studies stay at a centered reading width of `48rem`.
-- Gutters are 1rem on narrow screens and 1.5rem from 640px upward.
-- Project grids use one column on phones and two or three columns on larger screens.
-- Content height follows the text. Nothing is clipped to force a screen-sized section.
-- Charts have a readable text takeaway and a full-chart link on narrow screens.
-
-## Components
-
-- `Navbar`: sticky, opaque, compact, and keyboard-focusable.
-- `ProjectCard`: evidence image, work area, title, short summary, finding, and text link.
-- `Button`: forest-green primary action, bordered secondary action, and visible focus ring.
-- Diagrams: real project and portfolio workflows with accessible names and descriptions.
-- `Footer`: short identity statement, external links, privacy, and terms.
-
-## Motion and states
-
-Motion is limited to a small card lift, image zoom, and link or button feedback. Reduced-motion preferences remove movement. Focus remains visible, and content does not rely on hover.
+See [responsive checks](RESPONSIVE_BEHAVIOR.md) and the [chart guide](CHART_STYLE_GUIDE.md).

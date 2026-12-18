@@ -43,6 +43,13 @@
       -0.04693174881039219,
       0.10135473930768946
     ],
+    "recent_pretrend": {
+      "pre_policy_weeks": 104,
+      "slope_log_points_per_year": -0.0044972275,
+      "ci95_log_points_per_year": [-0.0303261987, 0.0213317437],
+      "p_value": 0.7329075902,
+      "hac_lags": 26
+    },
     "pretrend_slope_test": {
       "pre_policy_weeks": 314,
       "slope_log_points_per_year": 0.0155100594,

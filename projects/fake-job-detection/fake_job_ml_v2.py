@@ -167,34 +167,18 @@ print(f"Test F1: {f1_score(y_te, test_pred_tuned):.4f}")
 print("\n-- Suspicious Keyword Extraction --")
 
 development_df = df.iloc[development_idx]
-fake_text = " ".join(development_df.loc[development_df.fraudulent == 1, "text_all"].tolist())
-real_text = " ".join(development_df.loc[development_df.fraudulent == 0, "text_all"].tolist())
-
-cv_kw = CountVectorizer(max_features=5000, ngram_range=(1,2),
-                         stop_words="english", min_df=3)
-cv_kw.fit(development_df["text_all"])
-vocab = cv_kw.get_feature_names_out()
-
-fake_counts = np.asarray(cv_kw.transform([fake_text]).todense()).flatten()
-real_counts = np.asarray(cv_kw.transform([real_text]).todense()).flatten()
-
-# Normalize by total words in each class
-fake_freq = fake_counts / max(fake_counts.sum(), 1)
-real_freq = real_counts / max(real_counts.sum(), 1)
-
-# Log-odds: positive = more common in fake
-eps = 1e-9
-log_odds = np.log((fake_freq + eps) / (real_freq + eps))
-
-kw_df = pd.DataFrame({"term": vocab, "log_odds": log_odds,
-                        "fake_freq": fake_freq, "real_freq": real_freq})
-top_fake = kw_df.nlargest(20, "log_odds")
-top_real = kw_df.nsmallest(20, "log_odds")
-
-print("\nTop 20 terms more common in FAKE postings:")
-print(top_fake[["term", "log_odds"]].to_string(index=False))
-print("\nTop 20 terms more common in REAL postings:")
-print(top_real[["term", "log_odds"]].to_string(index=False))
+# Count a term once per posting, without creating bigrams across document boundaries.
+cv_kw = CountVectorizer(max_features=5000, ngram_range=(1, 2), binary=True,
+                        stop_words="english", min_df=20)
+matrix = cv_kw.fit_transform(development_df["text_all"])
+fraud = development_df.fraudulent.to_numpy() == 1
+fake_rate = np.asarray(matrix[fraud].mean(axis=0)).ravel()
+real_rate = np.asarray(matrix[~fraud].mean(axis=0)).ravel()
+kw_df = pd.DataFrame({"term": cv_kw.get_feature_names_out(),
+                      "gap_pp": 100 * (fake_rate - real_rate)})
+top_fake = kw_df.nlargest(10, "gap_pp")
+top_real = kw_df.nsmallest(10, "gap_pp")
+print(top_fake.to_string(index=False), top_real.to_string(index=False))
 
 # =============================================================================
 # 7. TABULAR FEATURE IMPORTANCE (LightGBM model)
@@ -234,6 +218,7 @@ ax.set_title("Select threshold on validation data", loc="left", color=INK, fonts
 
 ax = axes[1]
 test_cm = confusion_matrix(y_te, test_pred_tuned, labels=[0, 1])
+ax.grid(False)
 ax.imshow(test_cm, cmap="Blues")
 ax.set_xticks([0, 1], ["Predicted real", "Predicted fake"])
 ax.set_yticks([0, 1], ["Actual real", "Actual fake"])
@@ -256,23 +241,23 @@ print("Validated and saved fake-job-threshold-cv.png")
 # --- Fig 2: Keyword signals ---
 fig, axes = plt.subplots(1, 2, figsize=WIDE_SIZE, facecolor=CANVAS)
 style_figure(fig)
-fig.subplots_adjust(left=0.15, right=0.97, top=0.79, bottom=0.17, wspace=0.30)
+fig.subplots_adjust(left=0.15, right=0.97, top=0.79, bottom=0.17, wspace=0.63)
 for axis in axes:
     style_axis(axis, grid_axis="x")
-fake_sorted = top_fake.sort_values("log_odds")
-real_sorted = top_real.sort_values("log_odds", ascending=False)
-axes[0].barh(fake_sorted["term"], fake_sorted["log_odds"], color=HIGHLIGHT, height=0.72)
+fake_sorted = top_fake.sort_values("gap_pp")
+real_sorted = top_real.sort_values("gap_pp", ascending=False)
+axes[0].barh(fake_sorted["term"], fake_sorted["gap_pp"], color=HIGHLIGHT, height=0.72)
 axes[0].set_title("More common in fake posts", loc="left", color=INK, fontsize=11, fontweight="bold")
-axes[0].set_xlabel("Log-odds (higher means more common)")
+axes[0].set_xlabel("Share of posts, fake minus legitimate (pp)")
 axes[0].axvline(0, color=BORDER, linewidth=0.9)
-axes[1].barh(real_sorted["term"], real_sorted["log_odds"], color=ACCENT, height=0.72)
+axes[1].barh(real_sorted["term"], real_sorted["gap_pp"], color=ACCENT, height=0.72)
 axes[1].set_title("More common in legitimate posts", loc="left", color=INK, fontsize=11, fontweight="bold")
-axes[1].set_xlabel("Log-odds (negative means more common in legitimate posts)")
+axes[1].set_xlabel("Share of posts, fake minus legitimate (pp)")
 axes[1].axvline(0, color=BORDER, linewidth=0.9)
 for axis in axes:
-    axis.tick_params(axis="y", labelsize=7.5)
+    axis.tick_params(axis="y", labelsize=9)
 add_header(fig, "Posting language differs in the development sample",
-           "Relative keyword frequency; association does not prove intent or predict future scams")
+           "Each term counts once per post. Gaps describe the development sample.")
 add_source(fig, "Employment Scam Aegean Dataset; train and validation posts only")
 fig.savefig(OUT / "fake-job-keywords.png", dpi=DPI, facecolor=fig.get_facecolor())
 plt.close(fig)
@@ -308,14 +293,15 @@ summary_rows = []
 for name, prob, thresh in all_models:
     t = thresh
     pred = (prob >= t).astype(int)
+    print(name, "test matrix", confusion_matrix(y_te, pred).tolist())
     summary_rows.append({
         "Model": name,
         "F1":      f1_score(y_te, pred),
         "Recall":  recall_score(y_te, pred),
-        "PR-AUC":  average_precision_score(y_te, prob),
+        "Average precision":  average_precision_score(y_te, prob),
     })
 sum_df = pd.DataFrame(summary_rows)
-assert len(sum_df) == 3 and np.isfinite(sum_df[["F1", "Recall", "PR-AUC"]].to_numpy()).all()
+assert len(sum_df) == 3 and np.isfinite(sum_df[["F1", "Recall", "Average precision"]].to_numpy()).all()
 
 fig, ax = plt.subplots(figsize=WIDE_SIZE, facecolor=CANVAS)
 style_figure(fig)
@@ -324,7 +310,7 @@ fig.subplots_adjust(left=0.08, right=0.97, top=0.80, bottom=0.21)
 labels = ["Text model\nLogistic regression", "Combined\ndefault", "Combined\nvalidation tuned"]
 x = np.arange(len(sum_df))
 w = 0.23
-metric_colors = [("F1", ACCENT), ("Recall", SECONDARY), ("PR-AUC", HIGHLIGHT)]
+metric_colors = [("F1", ACCENT), ("Recall", SECONDARY), ("Average precision", HIGHLIGHT)]
 for offset, (metric, color) in enumerate(metric_colors):
     bars = ax.bar(x + (offset - 1) * w, sum_df[metric], w, label=metric, color=color)
     for bar in bars:
@@ -332,8 +318,9 @@ for offset, (metric, color) in enumerate(metric_colors):
                 f"{bar.get_height():.3f}", ha="center", va="bottom", color=INK, fontsize=7.5)
 ax.set_xticks(x, labels)
 ax.tick_params(axis="x", labelsize=8)
-ax.set_ylim(0.65, 1.02)
+ax.set_ylim(0, 1.1)
 ax.set_ylabel("Held-out test score")
+assert test_cm.tolist() == [[3399, 4], [47, 126]]
 ax.legend(frameon=False, ncols=3, loc="upper left", labelcolor=INK, fontsize=9)
 add_header(fig, "Text-only and combined models show different test trade-offs",
            f"Combined threshold {best_thresh:.2f} selected on validation data; all bars use the untouched test set")
@@ -350,7 +337,7 @@ print("\n" + "="*60)
 print("FINAL RESULTS")
 print("="*60)
 for row in summary_rows:
-    print(f"  {row['Model']:30s}  F1={row['F1']:.4f}  Recall={row['Recall']:.4f}  PR-AUC={row['PR-AUC']:.4f}")
+    print(f"  {row['Model']:30s}  F1={row['F1']:.4f}  Recall={row['Recall']:.4f}  Average precision={row['Average precision']:.4f}")
 
 print(f"\nValidation-selected threshold (F1-optimized): {best_thresh:.2f}")
 print("\nDone. Fake Job charts saved to public/images/")

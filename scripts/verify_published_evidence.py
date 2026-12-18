@@ -51,6 +51,14 @@ def main() -> None:
         if value(metadata, "published") != "true":
             continue
         published += 1
+        for field in ("problem", "result", "artifactLabel", "codePath"):
+            if not value(metadata, field):
+                errors.append(f"{path.name} is missing {field}.")
+        if text.count("\n## Recommendation\n") != 1 or "## Technical notes" not in text:
+            errors.append(f"{path.name} needs a recommendation and technical notes.")
+        code_path = value(metadata, "codePath").split("/", 2)
+        if len(code_path) != 3 or code_path[0] not in {"tree", "blob"} or not (ROOT / code_path[2]).exists():
+            errors.append(f"{path.name} has an invalid code link.")
         case_id = value(metadata, "caseId")
         manifest = value(metadata, "evidenceManifest").lstrip("/")
         if not case_id or case_id in seen:

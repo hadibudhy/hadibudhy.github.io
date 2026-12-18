@@ -60,9 +60,9 @@ The funnel uses the user ID and session ID pair as its session key. The CI seed 
 
 ## What CI verifies
 
-The workflow in `.github/workflows/nextjs.yml` installs the analytics dependencies, runs `analytics/tests/test_contracts.py` with temporary fixtures, builds dbt models and tests from committed CI seeds, verifies published evidence, lints the site, and builds the static export.
+The workflow in `.github/workflows/nextjs.yml` installs the analytics dependencies, tests the loaders, published arithmetic and ComplaintFlow service, builds dbt models and tests from committed CI seeds, verifies published evidence, lints the site, and builds the static export.
 
-`scripts/verify_published_evidence.py` checks that published studies have valid manifests, required source/provenance fields, matching artifact lists, present chart files, and matching chart hashes. It also checks selected values for the Online Shoppers case. CI does not redownload every raw source or recalculate every published case-study result. The manifests retain source hashes and evidence boundaries so readers can see the source snapshot and limits behind each result.
+`scripts/verify_published_evidence.py` checks that published studies have valid manifests, required source/provenance fields, matching artifact lists, present chart files, and matching chart hashes. The [published-result tests](analytics/tests/test_published_results.py) check the arithmetic for all 13 live studies. CI does not redownload every raw source or recalculate every published case-study result. The manifests retain source hashes and evidence boundaries so readers can see the source snapshot and limits behind each result.
 
 ## Develop locally
 
@@ -74,7 +74,8 @@ npm run dev
 Run the checks used by the workflow:
 
 ```bash
-python -m pytest analytics/tests/test_contracts.py -q
+python -m pytest analytics/tests -q
+(cd ai_engineering/complaintflow && python -m pytest -q)
 python scripts/verify_published_evidence.py
 npm run lint
 npx tsc --noEmit --incremental false
@@ -82,3 +83,25 @@ npm run build
 ```
 
 The production build writes the static site to `out/`. GitHub Actions uploads that directory to GitHub Pages after the checks pass.
+
+## Review the published results
+
+The [audit report](docs/portfolio-audit.md) maps each study to its added analysis, validation and remaining uncertainty. The site uses Markdown under `src/content/projects`. A published project supplies a unique `caseId`, an evidence manifest, at least three verified visuals, a problem, a result, a discipline, a code path, a recommendation and technical notes.
+
+For local checks with full snapshots, use Python 3.11 and the analytics requirements. Additional analysis dependencies include Matplotlib, openpyxl, requests and statsmodels. The project directories document the model-specific packages. The raw files stay outside Git.
+
+```bash
+python scripts/recheck_sources.py retail events coverage mobility finance
+python scripts/recheck_sources.py retail --write-retail
+python scripts/generate_portfolio_visuals.py --published
+```
+
+The first command checks existing local sources. The second regenerates the homepage JSON. The third regenerates SVGs referenced in case files. Review any changed numbers or graphics before updating their recorded hashes.
+
+To exercise the exported site after a production build, install Python Playwright and its Chromium browser. The test loads axe-core from the npm installation.
+
+```bash
+python -m pip install playwright
+python -m playwright install chromium
+python scripts/test_export.py
+```

@@ -13,11 +13,11 @@
   },
   "models": [
     "Transparent keyword baseline",
-    "Structured local triage service",
+    "Local workflow using the same keyword classifier",
     "Approved playbook retrieval"
   ],
   "checks": [
-    "8 service contract tests passed",
+    "14 service contract tests passed, including provider disagreement and invalid scores",
     "20 hand-written fixture cases evaluated",
     "all 3 unknown cases escalated",
     "all 17 routed cases included an approved-playbook citation",
@@ -55,7 +55,7 @@
   ],
   "artifactHashes": {
     "/images/portfolio-complaintflow-boundary.svg": "402afa10fe3e05018e67af08221708941a27beadc099e92002ca0ec167f4dd29",
-    "/images/portfolio-complaintflow-fixture.svg": "79321d4a684371fbc1619b663fd7142ecb8d65331dfe9a4209fe62ed564e2766",
+    "/images/portfolio-complaintflow-fixture.svg": "9921f222bfcbc842bc785cd6a52b8cc46dcc57f01360d4a9bd4984614cf9d3de",
     "/images/complaintflow-evaluation-slices.svg": "b4de8f9a659c080bdf46cedc2ba4c00fca1e545823c1aa69cc9ef830173c8afe"
   },
   "evidenceBoundary": "A small, synthetic, hand-written fixture verifies the reference service contract. It does not establish real-world complaint-routing accuracy, production performance, customer outcomes, latency, or cost."

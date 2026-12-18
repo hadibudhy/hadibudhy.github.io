@@ -55,7 +55,11 @@ models:
       - name: fact_id
         tests: [not_null, unique]
       - name: fiscal_year
-        tests: [not_null]
+        description: Some 8-K facts lack a fiscal year. Keep them in staging.
+        tests:
+          - not_null:
+              config:
+                where: "form in ('10-K', '10-K/A')"
       - name: value
         tests: [not_null]
       - name: accession

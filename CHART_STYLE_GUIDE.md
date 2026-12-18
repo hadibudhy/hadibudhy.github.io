@@ -1,6 +1,6 @@
 # Chart style guide
 
-This guide covers charts and evidence diagrams in the seven case studies currently published by the site. The common style sets the visual identity; each chart keeps the form that best answers its question.
+This guide covers charts and evidence diagrams in the published case studies. The common style sets the visual identity; each chart keeps the form that best answers its question.
 
 ## Editorial principles
 
@@ -17,7 +17,7 @@ These principles are informed by Chartosaur's [takeaway-title analysis](https://
 
 | Token | Value | Use |
 |---|---|---|
-| Canvas | `#FAFAF8` | Chart background, matched to the site |
+| Canvas | `#FAFAF8` | Chart background |
 | Paper | `#FFFFFF` | High-contrast table or annotation surface |
 | Ink | `#202B30` | Titles, values, and primary labels |
 | Muted | `#52636B` | Axis labels, subtitles, and source notes |

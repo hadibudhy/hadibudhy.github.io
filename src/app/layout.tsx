@@ -4,13 +4,15 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { cn } from "@/lib/utils";
 
+const summary = "Hadi Budhy’s portfolio of business intelligence, product analytics, data engineering and applied AI projects with SQL, Python, dbt and reproducible results.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://hadibudhy.github.io"),
-    title: {
-    default: "Hadi Budhy | End-to-End Data: Engineering, Analytics, Science and Automation",
+  title: {
+    default: "Hadi Budhy | Data Analyst & Analytics Engineer",
     template: "%s | Hadi Budhy"
   },
-  description: "I build the path from raw data to decisions with tested pipelines, useful analysis, evaluated models, and automated checks.",
+  description: summary,
   keywords: ["Data engineering", "Data analytics", "Data science", "Data automation", "Analytics engineering", "Product analytics", "SQL", "Python", "dbt", "DuckDB"],
   authors: [{ name: "Hadi Budhy" }],
   creator: "Hadi Budhy",
@@ -20,16 +22,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "https://hadibudhy.github.io",
-    title: "Hadi Budhy | End-to-End Data: Engineering, Analytics, Science and Automation",
-    description: "I build the path from raw data to decisions with tested pipelines, useful analysis, evaluated models, and automated checks.",
+    title: "Hadi Budhy | Data Analyst & Analytics Engineer",
+    description: summary,
     siteName: "Hadi Budhy",
     locale: "en_US",
     images: [{ url: "/images/profile-illustration.jpg", alt: "Illustrated profile portrait of Hadi Budhy" }],
   },
   twitter: {
     card: "summary",
-    title: "Hadi Budhy | End-to-End Data: Engineering, Analytics, Science and Automation",
-    description: "I build the path from raw data to decisions with tested pipelines, useful analysis, evaluated models, and automated checks.",
+    title: "Hadi Budhy | Data Analyst & Analytics Engineer",
+    description: summary,
     images: ["/images/profile-illustration.jpg"],
   },
 };
@@ -59,7 +61,7 @@ export default function RootLayout({
               "@type": "Person",
               name: "Hadi Budhy",
               url: "https://hadibudhy.github.io",
-              jobTitle: "End-to-end data professional across engineering, analytics, science, and automation",
+              jobTitle: "Data analyst and analytics engineer",
               knowsAbout: ["Data engineering", "Analytics engineering", "Product analytics", "Applied data science", "Data automation", "Experimentation", "Data reliability"],
               sameAs: ["https://github.com/hadibudhy"],
             })}

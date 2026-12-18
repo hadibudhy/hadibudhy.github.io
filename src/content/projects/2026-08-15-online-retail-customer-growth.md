@@ -1,23 +1,20 @@
 ---
-title: "Online Retail: Customer Sales Are Highly Concentrated"
+title: "How concentrated are retail sales?"
 date: 2026-08-15
 categories: [customer growth]
-tags:
-  - customer value
-  - customer concentration
-  - sales analysis
-  - python
-excerpt: "A transaction analysis showing how positive, identifiable sales value is distributed across customers and existing markets."
-problem: "The retailer had many invoice lines, but lacked a clear view of how much recorded sales value depended on a small set of identifiable customers or markets."
-result: "After documented transaction filters, the top 10% of identifiable customers generated 61.4% of eligible sales value; the top 20% generated 74.6%. These are sales-value shares, not profit or causal effects."
-featured: true
+tags: ["Python","pandas","Customer segmentation"]
+excerpt: "The top 10% of identified buyers generated 61.4% of eligible sales. Buyers ranked in the first six months accounted for 45.6% of sales in the next six."
+problem: "Should an account team focus on the biggest buyers? A ranking based on the whole year can exaggerate how useful that list would have been six months earlier."
+result: "The top 10% of identified buyers generated 61.4% of eligible sales. Buyers ranked in the first six months accounted for 45.6% of sales in the next six."
+featured: false
 kind: completed
-artifactLabel: Analytics
+artifactLabel: Business intelligence
+codePath: blob/master/scripts/generate_chart_replacements.py
 published: true
 caseId: customer-retention
 primaryTrack: product-analytics
 secondaryTracks: [analytics-engineering]
-displayOrder: 30
+displayOrder: 5
 evidenceManifest: /data/evidence/customer-retention.json
 evidenceVisuals:
   - /images/retail-growth-patterns.png
@@ -27,64 +24,40 @@ evidenceVisuals:
 header:
   teaser: /images/retail-growth-patterns.png
 ---
-## Project snapshot
 
-- **Built:** Cleaned invoice-line data and measured customer sales concentration, monthly totals, and recorded market mix.
-- **Stack:** Python, pandas, Matplotlib
-- **Result:** The top 10% of 4,338 identifiable customers generated 61.4% of eligible sales value; the top 20% generated 74.6%.
-- **Recommendation:** Prioritize a contribution and service-dependency review for top-value customer groups, then validate the concentration on a later period before changing retention investment.
-- **Code:** [Metric validation and chart script](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/scripts/generate_chart_replacements.py)
+## Can the first six months identify future buyers?
 
-## Business question
+I ranked 2,718 customers by eligible sales from December 2010 through May 2011. I froze the top 272 before examining June through November. That puts the account team in the position it would have faced at the end of May.
 
-More than half a million invoice lines show activity, but not how concentrated their eligible sales value is. The decision is which customer and market segments deserve a closer contribution review before allocating retention or expansion budget.
+| Window | Buyers in the fixed group who purchased | Share of window sales |
+|---|---:|---:|
+| Dec 2010 – May 2011 | 272 | 57.1% |
+| Jun – Nov 2011 | 256 | 45.6% |
 
-## Data and preparation
+The same group still accounted for nearly half of later sales. The **11.4 percentage point decline**, calculated before rounding, could reflect new buyers, seasonality or unusually large initial orders. The later denominator includes all 3,471 eligible buyers, even those absent from the first period. This is a historical check on targeting, not the effect of contacting anyone.
 
-The [UCI Online Retail dataset](https://archive.ics.uci.edu/dataset/352/online%2Bretail) covers 1 December 2010 to 9 December 2011. Each row is an invoice line. The 541,909-row file includes 135,080 rows without customer IDs.
+## Where the money was recorded
 
-The analysis removes cancelled invoices, non-positive quantities and prices, and rows without customer IDs. It groups line items by invoice number, then invoices by customer. A **repeat-order customer** has at least two distinct eligible invoice numbers. The 65.6% customer share and 93.1% sales-value share use that definition; neither is a cohort-retention measure. The measures describe positive sales lines from identifiable customers, not net realized sales or profit. The source snapshot and checks are recorded in the evidence manifest.
+The [UCI Online Retail workbook](https://archive.ics.uci.edu/dataset/352/online%2Bretail) covers 1 December 2010 through 9 December 2011. Across the entire file, 4,338 identified buyers placed 18,532 eligible orders worth **£8.91 million**.
 
-## Findings
+![Ranked on the full period, the top 1%, 5%, 10% and 20% of buyers generated 32.0%, 50.4%, 61.4% and 74.6% of sales.](/images/retail-customer-concentration.png)
 
-### The top 20% of customers generated 74.6% of eligible sales value
+Of these customers, 2,845 had at least two distinct invoices. They generated 93.1% of eligible sales. Repeat ordering within one window gives no fixed follow-up time for measuring retention.
 
-The cleaned data contains **4,338 identifiable customers**, **18,532 orders**, and **£8.91 million in eligible sales value**. Ranked by customer sales value, the top **1% generated 32.0%**, top **5% 50.4%**, top **10% 61.4%**, and top **20% 74.6%**. Repeat-order customers were **65.6%** of customers and generated **93.1%** of eligible sales value.
+![Sales peaked at £1.16 million in November 2011. The following December contains only nine days.](/images/retail-growth-patterns.png)
 
-![UCI Online Retail customer concentration profile: top 10% of identifiable customers generated 61.4% of eligible sales value and top 20% generated 74.6%, above the equal-share reference](/images/retail-customer-concentration.png)
+The [interactive chart on the homepage](/) uses the 12 complete months. November had 2,657 eligible orders from 1,664 buyers. The [monthly data](/data/retail-monthly.json) counts each customer once per month.
 
-This is concentration in recorded sales value, not contribution or profit. Use it to prioritize a margin and service-dependency review; do not infer that a retention offer would change customer behavior.
+![The UK accounted for £7.31 million, or 82% of eligible sales. The next largest markets were the Netherlands, Ireland, Germany and France.](/images/retail-market-opportunity.png)
 
-### Monthly sales provide historical context
+## Recommendation
 
-Eligible sales value varied across the observed months and peaked in November. December contains only nine days, so it is not a full-month comparison.
+Review margin, support cost and service dependencies for the first-period leaders before offering discounts. If their contribution warrants outreach, randomize eligible accounts into outreach and holdout groups. After a full buying cycle, compare contribution per assigned account after discount and service costs. Stop if margin erodes or complaints rise.
 
-![UCI Online Retail monthly eligible sales value peaked at £1.16 million in November 2011; December includes only nine days](/images/retail-growth-patterns.png)
+## Technical notes
 
-### The UK is the main recorded market
+![Of 541,909 invoice lines, 135,080 lacked customer IDs. After all filters, 397,884 lines remained for 4,338 customers.](/images/portfolio-retail-cleaning.svg)
 
-The UK generated **£7.31 million**, about **82%** of eligible sales value. The Netherlands, Ireland, Germany, and France were the next largest markets, each far smaller than the UK.
+I excluded cancellation invoices, nonpositive prices and quantities, and missing IDs. These flags overlap. I multiplied quantity by unit price on each remaining line. The result excludes returns and cannot measure net receipts or profit. I kept repeated lines because there is no reliable line identifier.
 
-![UCI Online Retail eligible sales value by country: the UK generated £7.31 million, while smaller historical markets are research candidates rather than proven expansion opportunities](/images/retail-market-opportunity.png)
-
-Historical sales identify where the retailer already sold products. They do not measure reachable demand, competition, acquisition cost, shipping cost, or contribution in those countries.
-
-### Customer identity limits the concentration denominator
-
-![UCI Online Retail cleaning boundary: 541,909 raw rows include 135,080 rows without a customer ID; 4,338 customers remain identifiable after cleaning](/images/portfolio-retail-cleaning.svg)
-
-The raw file also contains **9,288 cancellation rows**. The filters keep the sales-value and repeat-order calculations on positive, identifiable transactions. The analysis does not include customers without an ID.
-
-## Result
-
-The historical data supports a customer-concentration, repeat-order-customer, and country-mix assessment. It does not measure profit, current demand, or causal retention effects. December is observed only through 9 December and should not be compared with a complete month.
-
-**Recommendation:** prioritize a contribution and service-dependency review for the top-value customer groups, then validate the concentration on a later period. Require margin, order cadence, support cost, and customer-level exposure before changing retention investment. Treat non-UK markets as historical sales locations; evaluate any expansion opportunity only after demand, margin, acquisition and shipping costs, competition, and regulation are assessed.
-
-## What this can't tell you
-
-> The source lacks margin, shipping cost, marketing exposure, inventory, and complete customer identity. It shows historical sales value, not current demand, profit, or causal retention effects; December data ends on the 9th.
-
-## Technical appendix
-
-Eligible sales value is quantity multiplied by unit price after the stated filters. Customer sales values are summed across eligible invoice lines, ranked, and cumulatively compared with an equal-share reference. The analysis uses a locally validated workbook snapshot retrieved on 20 August 2026. Its evidence manifest records the file hash and data boundary. The source is licensed CC BY 4.0. [Validation workflow](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/docs/supporting-case-validation.md) · [Metric validation and chart code](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/scripts/generate_chart_replacements.py)
+The [full-period checks](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/docs/supporting-case-validation.md) verify the workbook hash and totals. Run [the time split](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/scripts/recheck_sources.py) with `python scripts/recheck_sources.py retail`. Each top group rounds its size up to a whole customer.

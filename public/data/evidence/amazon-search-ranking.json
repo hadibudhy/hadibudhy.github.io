@@ -89,7 +89,7 @@
   ],
   "artifactHashes": {
     "/images/amazon-esci-label-distribution.png": "ff5164a3a186da765669f3b2f474aab0b183082a682d1b689f637c2df9767f67",
-    "/images/amazon-search-ranking-ndcg.png": "3905a96bf8e9107aab11d7864766eff1281c38b8e823e89ce12b071bebec0050",
+    "/images/amazon-search-ranking-ndcg.png": "225e86b1f22cc353dfcc1660b209ce91699d214e274965d995d6e9917eb89548",
     "/images/amazon-search-top10-labels.png": "7d1bdd5586aa80a8058a9b815ff00ba08909e7e92abedc37feeacdb8473fccaf"
   },
   "evidenceBoundary": "Offline reranking of preselected, human-judged candidates does not evaluate full-catalog retrieval, user exposure, CTR, purchases, or sales impact."

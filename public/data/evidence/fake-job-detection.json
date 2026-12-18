@@ -23,7 +23,7 @@
       "categorical encoders and TF-IDF/SVD transformations fit on training data only",
       "threshold selected by validation F1 before test evaluation",
       "test confusion matrix contains 3,399 true negatives, 4 false positives, 47 false negatives, and 126 true positives",
-      "keyword frequencies use development data and feature split counts use the training-fitted model",
+      "keyword gaps compare the share of development posts that contain each term and feature split counts use the training-fitted model",
       "four charts regenerated from the fixed source and random seeds"
     ],
     "evaluation": "random stratified split, not a time-based holdout",
@@ -45,19 +45,23 @@
         "precision": 0.9692,
         "recall": 0.7283,
         "f1": 0.8317,
-        "pr_auc": 0.9005
+        "average_precision": 0.9005
       },
       "text_only_model": {
         "threshold": 0.5,
+        "true_positives": 152,
+        "false_positives": 62,
         "recall": 0.8786,
         "f1": 0.7855,
-        "pr_auc": 0.9063
+        "average_precision": 0.9063
       },
       "combined_default_threshold": {
         "threshold": 0.5,
         "f1": 0.8148,
+        "true_positives": 121,
+        "false_positives": 3,
         "recall": 0.6994,
-        "pr_auc": 0.9005
+        "average_precision": 0.9005
       }
     }
   },
@@ -68,10 +72,10 @@
     "/images/fake-job-feature-importance.png"
   ],
   "artifactHashes": {
-    "/images/fake-job-all-models.png": "48fed2c505ed0f431d5ce446ec361c52f6ed63d3d0bfb180531342b889d14b43",
-    "/images/fake-job-threshold-cv.png": "8a1fbecb54e03811cdbb71c14f8d2e2c1e68a67cfeb81892d291cd21f526cfb7",
-    "/images/fake-job-keywords.png": "28058d0448f3e536e4f0b65dbfbeb51bbc30de8415037558570509030e174345",
-    "/images/fake-job-feature-importance.png": "05135dc64def09f57d475c8d8f63b076701417fbac02a97e6cb90753c9959003"
+    "/images/fake-job-all-models.png": "77df22c660f47d551d4d3e2c15e71f7c693d7afb88f4247c1a8c8ce1103bc87c",
+    "/images/fake-job-threshold-cv.png": "48cb3f77fda35c633a4f0bd56d6efc21cff22c9085d946adaa74e504118ffc0e",
+    "/images/fake-job-keywords.png": "bce1d17817631b18113af6bb7e6d17229497c5dc89df1733ecb45521b2d2b3a1",
+    "/images/fake-job-feature-importance.png": "789e6e2e08bb1ff8b0bd379041ed72fb84f9c3a27e9b0b91269ce87c3aeffcfb"
   },
   "evidenceBoundary": "Historical labeled postings support offline model comparison only. They do not establish current scam prevalence, production precision/recall, fairness, job seeker outcomes, or performance on future scam language."
 }
