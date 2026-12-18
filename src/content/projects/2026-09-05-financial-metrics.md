@@ -1,20 +1,21 @@
 ---
-title: "Reconciling revenue across SEC filings"
+title: "Preventing triple-counted revenue"
 date: 2026-09-05
 categories: [analytics engineering]
 tags: ["SQL","dbt","DuckDB","Python"]
-excerpt: "Three Microsoft 10-Ks reported the same $245.122 billion of FY2024 revenue. Counting the period once and matching net income gives a 35.96% margin."
+excerpt: "Three filings repeated the same $245.122 billion revenue figure. Summing them would count one year three times."
 problem: "How can a finance team chart annual performance when several filings report the same year? I built a model that keeps the reporting period and filing identity together."
-result: "Three Microsoft 10-Ks reported the same $245.122 billion of FY2024 revenue. Counting the period once and matching net income gives a 35.96% margin."
-featured: false
-kind: completed
+result: "Three filings repeated the same $245.122 billion revenue figure. Summing them would count one year three times."
+decision: "Pair income and revenue within one filing and review amendments before publishing."
+featured: true
+kind: flagship
 artifactLabel: Data engineering
 codePath: blob/master/analytics/models/marts/mart_financial_metrics.sql
 published: true
 caseId: financial-metrics
 primaryTrack: analytics-engineering
 secondaryTracks: [product-analytics]
-displayOrder: 6
+displayOrder: 4
 evidenceManifest: /data/evidence/financial-metrics.json
 evidenceVisuals:
   - /images/sec-revenue-net-income.png

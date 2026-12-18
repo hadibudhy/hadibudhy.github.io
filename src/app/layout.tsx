@@ -4,12 +4,12 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { cn } from "@/lib/utils";
 
-const summary = "Hadi Budhy’s portfolio of business intelligence, product analytics, data engineering and applied AI projects with SQL, Python, dbt and reproducible results.";
+const summary = "Data analyst with 5+ years in BI and customer analytics. Explore Hadi Budhy’s work in customer segmentation, funnel measurement and campaign experiments.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hadibudhy.github.io"),
   title: {
-    default: "Hadi Budhy | Data Analyst & Analytics Engineer",
+    default: "Hadi Budhy | Product & Customer Analytics",
     template: "%s | Hadi Budhy"
   },
   description: summary,
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "https://hadibudhy.github.io",
-    title: "Hadi Budhy | Data Analyst & Analytics Engineer",
+    title: "Hadi Budhy | Product & Customer Analytics",
     description: summary,
     siteName: "Hadi Budhy",
     locale: "en_US",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Hadi Budhy | Data Analyst & Analytics Engineer",
+    title: "Hadi Budhy | Product & Customer Analytics",
     description: summary,
     images: ["/images/profile-illustration.jpg"],
   },
@@ -61,7 +61,7 @@ export default function RootLayout({
               "@type": "Person",
               name: "Hadi Budhy",
               url: "https://hadibudhy.github.io",
-              jobTitle: "Data analyst and analytics engineer",
+              jobTitle: "Data Analyst",
               knowsAbout: ["Data engineering", "Analytics engineering", "Product analytics", "Applied data science", "Data automation", "Experimentation", "Data reliability"],
               sameAs: ["https://github.com/hadibudhy"],
             })}

@@ -3,9 +3,10 @@ title: "Did ad assignment increase conversion?"
 date: 2026-08-29
 categories: [growth analytics]
 tags: ["Python","SQL","Experiment design"]
-excerpt: "In the Criteo benchmark, ad assignment added an estimated 115 conversions per 100,000 users. The 95% interval runs from 108 to 122."
+excerpt: "The Criteo benchmark showed an estimated 115 extra conversions per 100,000 assignments. The 95% interval was 108 to 122."
 problem: "Should a growth team expand paid advertising? I compared users assigned to advertising with a randomized holdout, then tested what the result could justify spending."
-result: "In the Criteo benchmark, ad assignment added an estimated 115 conversions per 100,000 users. The 95% interval runs from 108 to 122."
+result: "The Criteo benchmark showed an estimated 115 extra conversions per 100,000 assignments. The 95% interval was 108 to 122."
+decision: "Set a break-even threshold before expanding the campaign."
 featured: true
 kind: flagship
 artifactLabel: Product analytics
@@ -14,7 +15,7 @@ published: true
 caseId: experiment-metrics
 primaryTrack: experimentation-growth
 secondaryTracks: [analytics-engineering, product-analytics]
-displayOrder: 2
+displayOrder: 3
 evidenceManifest: /data/evidence/experiment-metrics.json
 evidenceVisuals:
   - /images/growth-criteo-itt.png
@@ -49,11 +50,24 @@ I used quartile cutoffs. The groups range from 3.28 to 3.71 million records beca
 
 ## Recommendation
 
-Run a new randomized holdout before increasing spend. If contribution per additional conversion is **M**, the benchmark break-even spend per 100,000 assignments is roughly **115 × M**. The lower interval endpoint gives **108 × M**. The file contains neither contribution nor spend, and sampling limits transfer to a new campaign.
+Run a fresh holdout before increasing spend. A conservative planning check values about 108 additional conversions per 100,000 assignments at the lower interval endpoint. The released sample cannot establish today’s campaign economics.
 
 Growth and finance should agree on a conversion window, minimum useful lift, sample size and stopping rule before launch. At the planned review, expand only if the lower bound on incremental contribution covers extra spend. Check frequency, complaints and downstream retention. Retest any interpretable segment on fresh data.
 
+### How many users would the next test need?
+
+The benchmark control rate was about 0.194%. Using that rate for planning, I compared two hypothetical effect sizes for a new 50/50 test. Each calculation assumes independent users, one fixed analysis, 80% power and a two-sided 5% significance level.
+
+| Difference to detect | Users per arm | Users in total |
+|---|---:|---:|
+| Full benchmark difference, 0.1152 points | 29,663 | 59,326 |
+| Half the difference, 0.0576 points | 105,089 | 210,178 |
+
+Detecting half the difference takes over three times as many users. These sizes test against zero lift. Proving a return above a positive break-even threshold requires a separate calculation. Use recent control data and a commercially meaningful threshold before committing traffic.
+
 ## Technical notes
+
+I used the [two-proportion normal approximation](https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.samplesize_proportions_2indep_onetail.html) with equal allocation. The [calculation check](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/analytics/tests/test_published_results.py) uses unrounded rates, a pooled variance under the null and separate variances under the alternative. I rounded each arm up to a whole user. Repeated exposure within households, attrition and early stopping would require a revised design.
 
 I used the difference in two proportions and an independent-user normal approximation. The standard error is the square root of the sum of each arm’s `p × (1 − p) / n`. The interval measures sampling uncertainty under that model. It excludes campaign heterogeneity and uncertainty about transfer to another audience.
 

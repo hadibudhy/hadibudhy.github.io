@@ -5,7 +5,9 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2 } from "lucide-react";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { getProjectBySlug, getAllProjects } from "@/lib/mdx";
-import { codeBase } from "@/lib/profile";
+import { codeBase, interviewLink } from "@/lib/profile";
+import { CampaignScenario } from "@/components/ui/CampaignScenario";
+import { AccountComparison } from "@/components/ui/AccountComparison";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -70,6 +72,8 @@ export default async function ProjectPage({ params }: Props) {
         <nav aria-label="Case study" className="case-nav">
           <a href="#finding">Key finding</a>
           <a href="#decision">Recommendation</a>
+          {meta.caseId === "customer-retention" && <a href="#comparison-title">Compare account lists</a>}
+          {meta.caseId === "experiment-metrics" && <a href="#scenario-title">Check break-even spend</a>}
           <a href={`${codeBase}/${meta.codePath}`} className="text-link">View code <ArrowUpRight size={16} aria-hidden="true" /></a>
           <a href={meta.evidenceManifest} className="text-link">Evidence (JSON) <ArrowUpRight size={16} aria-hidden="true" /></a>
           <p>{meta.tags.join(" · ")}</p>
@@ -78,13 +82,19 @@ export default async function ProjectPage({ params }: Props) {
           <div id="finding" className="case-result scroll-mt-28">
             <span className="section-kicker">Key finding</span>
             <p>{meta.result}</p>
+            <p><strong>My recommendation</strong> · {meta.decision}</p>
           </div>
+          {meta.caseId === "customer-retention" && <AccountComparison />}
           <Body source={body} />
+          {meta.caseId === "experiment-metrics" && <CampaignScenario />}
           {appendix && <details>
             <summary>Technical notes and reproduction</summary>
             <div><Body source={appendix} /></div>
           </details>}
-          <Link prefetch={false} className="text-link mt-9" href="/projects/">Browse all studies <ArrowRight size={17} aria-hidden="true" /></Link>
+          <div className="case-actions print:hidden">
+            <Link prefetch={false} className="text-link" href="/projects/">Browse all studies <ArrowRight size={17} aria-hidden="true" /></Link>
+            <a className="text-link" href={interviewLink}>Discuss an interview <ArrowUpRight size={17} aria-hidden="true" /></a>
+          </div>
         </div>
       </div>
     </article>

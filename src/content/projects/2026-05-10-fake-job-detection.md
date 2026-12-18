@@ -3,17 +3,18 @@ title: "Choosing a fraud review threshold"
 date: 2026-05-10
 categories: machine learning
 tags: ["Python","scikit-learn","LightGBM"]
-excerpt: "The combined model caught 126 scams in 130 reviews. The text model caught 26 more scams but required 84 more reviews on the same 3,576 posts."
+excerpt: "The combined model flagged 130 posts and caught 126 scams. The text model caught 26 more but flagged 84 more posts."
 problem: "A job platform must catch scams without overwhelming reviewers or delaying legitimate posts. I compared two screening policies against the same historical labels."
-result: "The combined model caught 126 scams in 130 reviews. The text model caught 26 more scams but required 84 more reviews on the same 3,576 posts."
-featured: true
+result: "The combined model flagged 130 posts and caught 126 scams. The text model caught 26 more but flagged 84 more posts."
+decision: "Choose the threshold against review capacity and audit unflagged posts."
+featured: false
 published: true
 caseId: fake-job-detection
-kind: flagship
+kind: completed
 artifactLabel: AI & machine learning
 codePath: tree/master/projects/fake-job-detection
 primaryTrack: product-analytics
-displayOrder: 3
+displayOrder: 8
 evidenceManifest: /data/evidence/fake-job-detection.json
 evidenceVisuals:
   - /images/fake-job-all-models.png

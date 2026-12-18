@@ -3,18 +3,19 @@ title: "Which products belong in the next 20?"
 date: 2026-11-07
 categories: [product analytics, recommenders]
 tags: ["Python","NumPy","Recommender evaluation"]
-excerpt: "Recent items plus popularity scored 0.4727 on weighted Recall@20 against 0.0057 for popularity alone. Order retrieval accounted for about 74% of that offline gain."
+excerpt: "Recent items improved weighted Recall@20 from 0.0057 to 0.4727 over popularity alone. Orders accounted for 74% of the gain."
 problem: "Should a recommender start with popular products or items the shopper just viewed? I tested candidate retrieval separately for future clicks, carts and orders."
-result: "Recent items plus popularity scored 0.4727 on weighted Recall@20 against 0.0057 for popularity alone. Order retrieval accounted for about 74% of that offline gain."
+result: "Recent items improved weighted Recall@20 from 0.0057 to 0.4727 over popularity alone. Orders accounted for 74% of the gain."
+decision: "Measure repeat purchases and discovery separately in a controlled trial."
 featured: false
 published: true
-kind: flagship
+kind: completed
 artifactLabel: Product analytics
 codePath: tree/master/projects/growth-analytics/04-otto-session-recommendations
 caseId: otto-session-recommendations
 primaryTrack: product-analytics
 secondaryTracks: []
-displayOrder: 9
+displayOrder: 7
 evidenceManifest: /data/evidence/otto-session-recommendations.json
 evidenceVisuals:
   - /images/otto-session-event-mix.png

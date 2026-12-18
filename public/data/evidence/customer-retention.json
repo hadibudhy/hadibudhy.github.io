@@ -19,11 +19,15 @@
     "cancellation handling",
     "customer identity",
     "positive identified sales-value grain",
+    "Three first-period ranking rules evaluated at identical list sizes in the following six months",
+    "Frequency cutoff tie sensitivity uses best and worst possible outcomes for the remaining slots",
     "repeat-order customer means at least two distinct eligible invoice numbers"
   ],
   "metrics": {
     "monthlyFile": "/data/retail-monthly.json",
     "monthlySha256LF": "baabccfe8b105ccbfe5821fbbd61105ec4bf3f68443826fca288e0773d0368be",
+    "comparisonFile": "/data/retail-account-comparison.json",
+    "comparisonSha256LF": "20cf0f520b49e7415bb9cc6cde6c54153f2e4f44dd88fc1775a3f2f501d8ac99",
     "eligible_lines": 397884,
     "first_six_months": {"customers": 2718, "leaders": 272, "sales_share": 0.5705283555},
     "next_six_months": {"customers": 3471, "returning_leaders": 256, "fixed_group_sales_share": 0.4564050948},

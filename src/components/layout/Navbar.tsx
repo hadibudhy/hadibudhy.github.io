@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { interviewLink } from "@/lib/profile";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 
@@ -24,7 +25,7 @@ export function Navbar() {
             const active = href === "/" ? path === "/" : path.startsWith(href);
             return <Link prefetch={false} key={href} href={href} aria-current={active ? "page" : undefined}>{label}</Link>;
           })}
-          <a className="contact-link" href="mailto:hadi.budhy@gmail.com">Contact <ArrowUpRight size={17} aria-hidden="true" /></a>
+          <a className="contact-link" href={interviewLink}>Email Hadi <ArrowUpRight size={17} aria-hidden="true" /></a>
         </nav>
       </div>
     </header>

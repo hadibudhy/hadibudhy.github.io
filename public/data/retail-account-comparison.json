@@ -1,0 +1,107 @@
+{
+  "rankingPeriod": "2010-12 through 2011-05",
+  "evaluationPeriod": "2011-06 through 2011-11",
+  "eligibleBuyers": 2718,
+  "laterBuyers": 3471,
+  "laterSales": 5060623.153,
+  "returningBuyers": 1892,
+  "returningSales": 3903902.951,
+  "comparisons": [
+    {
+      "percent": 5,
+      "size": 136,
+      "scores": {
+        "spend": {
+          "returned": 127,
+          "sales": 1931620.62
+        },
+        "orders": {
+          "returned": 132,
+          "sales": 1631094.81
+        },
+        "recency": {
+          "returned": 109,
+          "sales": 710490.3
+        }
+      },
+      "overlapSpendOrders": 80,
+      "frequencyBoundary": {
+        "orders": 8,
+        "tied": 32,
+        "slots": 12,
+        "returned": [
+          131,
+          133
+        ],
+        "sales": [
+          1603684.93,
+          1665316.02
+        ]
+      }
+    },
+    {
+      "percent": 10,
+      "size": 272,
+      "scores": {
+        "spend": {
+          "returned": 256,
+          "sales": 2309694.19
+        },
+        "orders": {
+          "returned": 264,
+          "sales": 2118866.43
+        },
+        "recency": {
+          "returned": 225,
+          "sales": 1180524.81
+        }
+      },
+      "overlapSpendOrders": 182,
+      "frequencyBoundary": {
+        "orders": 5,
+        "tied": 107,
+        "slots": 7,
+        "returned": [
+          258,
+          264
+        ],
+        "sales": [
+          2104133.63,
+          2142761.7
+        ]
+      }
+    },
+    {
+      "percent": 20,
+      "size": 544,
+      "scores": {
+        "spend": {
+          "returned": 496,
+          "sales": 2721968.2
+        },
+        "orders": {
+          "returned": 514,
+          "sales": 2576085.25
+        },
+        "recency": {
+          "returned": 463,
+          "sales": 1937991.471
+        }
+      },
+      "overlapSpendOrders": 380,
+      "frequencyBoundary": {
+        "orders": 3,
+        "tied": 295,
+        "slots": 12,
+        "returned": [
+          503,
+          515
+        ],
+        "sales": [
+          2554414.14,
+          2611424.67
+        ]
+      }
+    }
+  ]
+}

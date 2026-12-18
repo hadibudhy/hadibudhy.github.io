@@ -3,9 +3,10 @@ title: "Do brand and color improve search?"
 date: 2026-11-07
 categories: [product analytics, search relevance]
 tags: ["Python","Polars","Ranking","Bootstrap"]
-excerpt: "On 8,956 held-out US queries, brand and color raised full-list nDCG by 0.0017. The top ten gained 264 exact matches and 14 irrelevant results."
+excerpt: "Across 8,956 queries, the top ten gained 264 exact matches but also 14 irrelevant results. The ranking score improved only slightly."
 problem: "A search team can add catalog fields to its ranking score, but each field adds processing and maintenance. I tested whether metadata helps beyond title matching."
-result: "On 8,956 held-out US queries, brand and color raised full-list nDCG by 0.0017. The top ten gained 264 exact matches and 14 irrelevant results."
+result: "Across 8,956 queries, the top ten gained 264 exact matches but also 14 irrelevant results. The ranking score improved only slightly."
+decision: "Review failed searches before testing the ranking change with shoppers."
 featured: false
 published: true
 kind: completed
@@ -14,7 +15,7 @@ codePath: tree/master/projects/growth-analytics/05-amazon-search-relevance
 caseId: amazon-search-relevance
 primaryTrack: product-analytics
 secondaryTracks: []
-displayOrder: 8
+displayOrder: 6
 evidenceManifest: /data/evidence/amazon-search-ranking.json
 evidenceVisuals:
   - /images/amazon-esci-label-distribution.png

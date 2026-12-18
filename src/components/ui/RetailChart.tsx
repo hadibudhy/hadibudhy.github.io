@@ -16,6 +16,8 @@ const x = (i: number) => 100 * i / (months.length - 1);
 export function RetailChart() {
   const [metric, setMetric] = useState(0);
   const [index, setIndex] = useState(months.length - 1);
+  const current = months[index];
+  const previous = months[index - 1];
   const values = months.map(row => row[keys[metric]]);
   const step = [300000, 750, 500][metric];
   const y = (value: number) => 100 - 100 * value / (step * 4);
@@ -23,6 +25,8 @@ export function RetailChart() {
   const label = (value: number) => (metric === 0 ? "£" : "") + numbers.format(value);
   const description = `${dates[index]}, ${metrics[metric].toLowerCase()} ${label(values[index])}`;
   const change = index && (values[index] / values[index - 1] - 1) * 100;
+
+  const trend = (ratio: number) => `${ratio >= 1 ? "up" : "down"} ${Math.abs(100 * (ratio - 1)).toFixed(1)}%`;
 
   return (
     <section className="retail-chart" aria-label="Explore monthly online retail results">
@@ -64,6 +68,10 @@ export function RetailChart() {
             setIndex(Math.round(Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width)) * (months.length - 1)));
           }} />
       </div>
+      <p className="chart-explanation">
+        {previous ? <>Orders {trend(current.orders / previous.orders)} · Sales per order {trend((current.sales / current.orders) / (previous.sales / previous.orders))}</>
+          : "First month in the file. Select a later month to compare."}
+      </p>
       <div className="chart-source">
         <span>UCI · Dec 2010 – Nov 2011<span className="block">Positive sales with a customer ID</span></span>
         <Link prefetch={false} href="/projects/2026-08-15-online-retail-customer-growth/">Read study <ArrowUpRight size={16} aria-hidden="true" /></Link>

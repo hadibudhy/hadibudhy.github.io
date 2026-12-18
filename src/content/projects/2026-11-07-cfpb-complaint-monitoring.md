@@ -3,9 +3,10 @@ title: "What changed in credit report complaints?"
 date: 2026-11-07
 categories: [customer operations, product analytics]
 tags: ["Python","API aggregation","KPI monitoring"]
-excerpt: "TransUnion’s published complaints rose 58.0% across comparable nine-month windows. Incorrect report information accounted for 405,137 of the 669,000 additional complaints."
+excerpt: "Across matched nine-month windows, complaints rose 58.0%. Incorrect report information accounted for 60.6% of the increase."
 problem: "Which part of the support queue should operations investigate first? I separated complaint volume, issue mix and response coding for one company and product."
-result: "TransUnion’s published complaints rose 58.0% across comparable nine-month windows. Incorrect report information accounted for 405,137 of the 669,000 additional complaints."
+result: "Across matched nine-month windows, complaints rose 58.0%. Incorrect report information accounted for 60.6% of the increase."
+decision: "Investigate report errors first and verify the trend per active account."
 featured: false
 published: true
 kind: completed
@@ -14,7 +15,7 @@ codePath: tree/master/projects/growth-analytics/06-cfpb-complaint-monitoring
 caseId: cfpb-complaint-monitoring
 primaryTrack: product-analytics
 secondaryTracks: []
-displayOrder: 7
+displayOrder: 5
 evidenceManifest: /data/evidence/cfpb-complaint-monitoring.json
 evidenceVisuals:
   - /images/cfpb-transunion-monthly-volume.png

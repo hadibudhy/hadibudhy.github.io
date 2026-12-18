@@ -3,9 +3,10 @@ title: "Can trip counts justify driver incentives?"
 date: 2026-08-29
 categories: [growth analytics]
 tags: ["Python","SQL","Marketplace metrics"]
-excerpt: "Two breakdowns reconciled to 4,965,012 trips in one week. A separate monthly comparison showed driver counts fell 4.2% in the first half of 2025 and rose 4.0% in the second."
+excerpt: "Nearly five million trip records show when pickups peaked. The totals cannot tell us how many riders failed to find a driver."
 problem: "A busy hour could mean strong demand, plentiful drivers or both. I checked whether New York’s public trip and driver reports could locate a shortage before committing incentive spend."
-result: "Two breakdowns reconciled to 4,965,012 trips in one week. A separate monthly comparison showed driver counts fell 4.2% in the first half of 2025 and rose 4.0% in the second."
+result: "Nearly five million trip records show when pickups peaked. The totals cannot tell us how many riders failed to find a driver."
+decision: "Measure unmet requests by zone and time before funding driver incentives."
 featured: false
 kind: completed
 artifactLabel: Product analytics

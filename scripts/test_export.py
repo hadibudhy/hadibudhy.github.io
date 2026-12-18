@@ -20,6 +20,8 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 def check_routes(page, origin, errors):
+    for name in ("hadi-budhy-profile.pdf", "hadi-budhy-resume.pdf", "resume/index.html"):
+        assert not (OUT / name).exists(), name
     locations = ET.parse(OUT / "sitemap.xml").findall(".//{*}loc")
     paths = [urlsplit(node.text).path.rstrip("/") + "/" for node in locations]
     published = {f"/projects/{p.stem}/" for p in (ROOT / "src/content/projects").glob("*.md")
@@ -33,6 +35,7 @@ def check_routes(page, origin, errors):
         assert page.goto(origin + path).ok
         page.evaluate("document.fonts.ready")
         assert page.locator("h1").count() == 1
+        assert page.locator('a[href*="hadi-budhy-profile.pdf"], a[href*="hadi-budhy-resume.pdf"], a[href^="/resume"]').count() == 0
         assert page.locator("main#main-content").count() == 1
         if path.startswith("/projects/") and path != "/projects/":
             page.locator("summary").click()
@@ -123,6 +126,46 @@ def interact(page, origin):
     print("Keyboard, navigation, filters and all 36 monthly values passed at both widths.")
 
 
+def hiring_paths(page, origin):
+    comparison = json.loads((OUT / "data/retail-account-comparison.json").read_text())
+    for width in (320, 390, 1440):
+        page.set_viewport_size({"width": width, "height": 890})
+        page.goto(origin + "/", wait_until="networkidle")
+        assert page.locator(".project-card").count() == 4
+        assert page.locator(".chart-explanation").inner_text() == "Orders up 37.7% · Sales per order down 18.8%"
+        assert "subject=Interview" in page.locator(".contact-link").get_attribute("href")
+        page.locator(".hero-links a[href='/about/']").click()
+        page.wait_for_url(origin + "/about/")
+        assert page.locator("#experience, .education").count() == 0
+        page.locator(".independent .project-example a").first.click()
+        page.wait_for_url("**/projects/2026-08-15-online-retail-customer-growth/")
+        page.locator("a[href='#comparison-title']").click()
+        for i, check in enumerate(comparison["comparisons"]):
+            page.locator(".capacity button").nth(i).click()
+            rows = page.locator(".comparison-row:not(.comparison-heading)")
+            for index, key in enumerate(["spend", "orders", "recency"]):
+                expected = check["scores"][key]
+                text = rows.nth(index).inner_text()
+                assert f"{expected['returned']} / {check['size']}" in text
+                assert f"{expected['sales'] / comparison['laterSales']:.1%}" in text
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.goto(origin + "/projects/campaign-incrementality/", wait_until="networkidle")
+        page.locator("a[href='#scenario-title']").click()
+        inputs = page.locator(".scenario-inputs input")
+        result = page.locator(".scenario-result")
+        inputs.nth(0).fill("-5")
+        assert "positive contribution" in result.inner_text()
+        inputs.nth(0).fill("50")
+        assert "5,759.37" in result.inner_text() and "5,422.52" in result.inner_text() and "6,096.21" in result.inner_text()
+        for spend, message in [("0", "lower lift"), ("5800", "-40.63"), ("7000", "falls short"), ("-1", "nonnegative")]:
+            inputs.nth(1).fill(spend)
+            assert message in result.inner_text()
+        inputs.nth(0).fill("")
+        assert "positive contribution" in result.inner_text()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    print("About page, interview links, selection rules, cost scenarios and input validation passed.")
+
+
 def touch(browser, origin):
     page = browser.new_page(viewport={"width": 390, "height": 856}, is_mobile=True, has_touch=True)
     page.goto(origin + "/", wait_until="networkidle")
@@ -149,6 +192,7 @@ def main():
         try:
             check_routes(page, origin, errors)
             interact(page, origin)
+            hiring_paths(page, origin)
             touch(browser, origin)
         finally:
             browser.close()

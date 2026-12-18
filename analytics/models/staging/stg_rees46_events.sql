@@ -1,10 +1,6 @@
-{{ config(materialized='incremental', unique_key='event_id', on_schema_change='fail') }}
-with source_rows as (
-    select * from {{ source('rees46', 'events') }}
-    {% if is_incremental() %}
-      where event_time >= (select coalesce(max(event_time), timestamp '1900-01-01') from {{ this }})
-    {% endif %}
-), typed as (
+{{ config(materialized='table') }}
+-- The loader replaces the complete export. A timestamp watermark loses corrections and deletions.
+with typed as (
     select
         md5(concat_ws('|', cast(event_time as varchar), cast(event_type as varchar), cast(product_id as varchar), cast(user_id as varchar), coalesce(cast(user_session as varchar), ''), cast(source_row_number as varchar))) as event_id,
         cast(source_row_number as bigint) as source_row_number,
@@ -22,6 +18,6 @@ with source_rows as (
             else md5(concat_ws('|', cast(user_id as varchar), cast(user_session as varchar)))
         end as user_session_key,
         cast(current_timestamp as timestamp) as loaded_at
-    from source_rows
+    from {{ source('rees46', 'events') }}
 )
 select * from typed

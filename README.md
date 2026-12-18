@@ -71,11 +71,12 @@ npm ci
 npm run dev
 ```
 
-Run the checks used by the workflow:
+Run the main checks from the repository root. Install the analytics dependencies first.
 
 ```bash
 python -m pytest analytics/tests -q
 (cd ai_engineering/complaintflow && python -m pytest -q)
+python scripts/check_event_replay.py
 python scripts/verify_published_evidence.py
 npm run lint
 npx tsc --noEmit --incremental false
@@ -86,7 +87,7 @@ The production build writes the static site to `out/`. GitHub Actions uploads th
 
 ## Review the published results
 
-The [audit report](docs/portfolio-audit.md) maps each study to its added analysis, validation and remaining uncertainty. The site uses Markdown under `src/content/projects`. A published project supplies a unique `caseId`, an evidence manifest, at least three verified visuals, a problem, a result, a discipline, a code path, a recommendation and technical notes.
+The [audit report](docs/portfolio-audit.md) maps each study to its added analysis, validation and remaining uncertainty. The site uses Markdown under `src/content/projects`. A published project supplies a unique `caseId`, an evidence manifest, at least three verified visuals, a problem, a result, a discipline, a code path, a short `decision` for the card, a recommendation and technical notes.
 
 For local checks with full snapshots, use Python 3.11 and the analytics requirements. Additional analysis dependencies include Matplotlib, openpyxl, requests and statsmodels. The project directories document the model-specific packages. The raw files stay outside Git.
 
@@ -96,7 +97,7 @@ python scripts/recheck_sources.py retail --write-retail
 python scripts/generate_portfolio_visuals.py --published
 ```
 
-The first command checks existing local sources. The second regenerates the homepage JSON. The third regenerates SVGs referenced in case files. Review any changed numbers or graphics before updating their recorded hashes.
+The first command checks existing local sources. The second regenerates the monthly chart and the equal-capacity customer comparison. The third regenerates SVGs referenced in case files. Review any changed numbers or graphics before updating their recorded hashes.
 
 To exercise the exported site after a production build, install Python Playwright and its Chromium browser. The test loads axe-core from the npm installation.
 

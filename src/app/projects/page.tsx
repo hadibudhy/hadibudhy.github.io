@@ -9,13 +9,13 @@ export const metadata = {
 };
 
 export default function ProjectsPage() {
-  const projects = getAllProjects().map(({ slug, meta: { title, artifactLabel, tags, result } }) =>
-    ({ slug, meta: { title, artifactLabel, tags, result } }));
+  const projects = getAllProjects().map(({ slug, meta: { title, artifactLabel, tags, result, decision } }) =>
+    ({ slug, meta: { title, artifactLabel, tags, result, decision } }));
   return (
     <div className="shell">
       <header className="page-intro">
         <h1 className="display">Project library</h1>
-        <p className="lead">Independent studies using public data and synthetic examples. Choose a discipline to explore the findings, methods and source code.</p>
+        <p className="lead">Start with customer selection, funnel measurement or campaign lift. These independent cases use public data or synthetic examples and include the underlying code.</p>
       </header>
       <ProjectList projects={projects} />
     </div>

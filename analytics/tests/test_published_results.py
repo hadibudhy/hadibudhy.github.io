@@ -3,6 +3,7 @@ from collections import Counter
 import hashlib
 import json
 import math
+from statistics import NormalDist
 from pathlib import Path
 
 import pytest
@@ -160,3 +161,50 @@ def test_mta_windows():
     for window in (full, recent):
         low, high = window["ci95_log_points_per_year"]
         assert low < 0 < high and window["p_value"] > .05
+
+def test_account_ranking_and_frequency_ties():
+    record = evidence("customer-retention")["metrics"]
+    file = ROOT / "public" / record["comparisonFile"].lstrip("/")
+    assert hashlib.sha256(file.read_text().encode()).hexdigest() == record["comparisonSha256LF"]
+    data = json.loads(file.read_text())
+    assert data["laterBuyers"] - data["returningBuyers"] == 1579
+    assert round(100 * (1 - data["returningSales"] / data["laterSales"]), 1) == 22.9
+    assert [row["percent"] for row in data["comparisons"]] == [5, 10, 20]
+    for row in data["comparisons"]:
+        assert row["size"] == math.ceil(data["eligibleBuyers"] * row["percent"] / 100)
+        scores, boundary = row["scores"], row["frequencyBoundary"]
+        assert 0 < boundary["slots"] <= boundary["tied"]
+        assert scores["spend"]["sales"] > boundary["sales"][1] >= scores["orders"]["sales"] >= boundary["sales"][0]
+        assert scores["spend"]["returned"] < boundary["returned"][0] <= scores["orders"]["returned"] <= boundary["returned"][1]
+        assert all(0 <= value["returned"] <= row["size"] for value in scores.values())
+        assert scores["recency"]["sales"] < scores["orders"]["sales"]
+    primary = data["comparisons"][1]
+    spend, orders = primary["scores"]["spend"], primary["scores"]["orders"]
+    assert primary["overlapSpendOrders"] == 182
+    assert spend["returned"] == 256 and orders["returned"] == 264
+    assert round(spend["sales"] - orders["sales"]) == 190828
+    assert round(100 * spend["sales"] / data["returningSales"], 1) == 59.2
+    assert round(100 * primary["frequencyBoundary"]["sales"][1] / data["laterSales"], 1) == 42.3
+
+
+def test_november_order_value_bridge():
+    october, november = load("retail-monthly")[-2:]
+    sales = november["sales"] / october["sales"]
+    orders = november["orders"] / october["orders"]
+    assert [round(100 * (ratio-1), 1) for ratio in (sales, orders, sales/orders)] == [11.8, 37.7, -18.8]
+
+
+def test_campaign_sample_size_sensitivity():
+    metrics = evidence("experiment-metrics")["metrics"]
+    plan = metrics["planningScenario"]
+    n = metrics["visit_itt"]
+    p0 = metrics["control_conversions"] / n["control_users"]
+    diff = metrics["treatment_conversions"] / n["treatment_users"] - p0
+    critical = NormalDist().inv_cdf(1 - plan["alphaTwoSided"] / 2)
+    power = NormalDist().inv_cdf(plan["power"])
+    for effect, key in [(diff, "fullLiftUsersPerArm"), (diff/2, "halfLiftUsersPerArm")]:
+        p1, pooled = p0 + effect, p0 + effect / 2
+        se_null = math.sqrt(2 * pooled * (1 - pooled))
+        se_alt = math.sqrt(p0 * (1 - p0) + p1 * (1 - p1))
+        assert math.ceil(((critical * se_null + power * se_alt) / effect) ** 2) == plan[key]
+    assert [plan["fullLiftUsersPerArm"], plan["halfLiftUsersPerArm"]] == [29663, 105089]

@@ -6,6 +6,7 @@ tags: ["Python","pandas","Data quality"]
 excerpt: "Only 25,283 of 67,212 US bachelor’s program records had a reportable earnings median. Public programs had higher coverage even after giving shared fields equal weight."
 problem: "A program review based only on published earnings can leave most degrees out. I checked whether duplicate campuses or the mix of fields could explain the coverage gap."
 result: "Only 25,283 of 67,212 US bachelor’s program records had a reportable earnings median. Public programs had higher coverage even after giving shared fields equal weight."
+decision: "Show coverage beside each earnings comparison and withhold broad rankings."
 featured: false
 published: true
 caseId: college-program-outcome-coverage

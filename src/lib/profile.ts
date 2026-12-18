@@ -1,3 +1,3 @@
 export const codeBase = "https://github.com/hadibudhy/hadibudhy.github.io";
-
-export const howIveWorked = "I have 5+ years of experience in business intelligence, customer analytics and data automation. I’ve built warehouse pipelines and alerts, defined KPIs across teams, and analyzed churn and customer cohorts. I’ve also turned survey and campaign data into reusable models.";
+export const interviewLink = "mailto:hadi.budhy@gmail.com?subject=Interview%20invitation%20for%20Hadi%20Budhy";
+export const positioning = "Data analyst specializing in product and customer analytics, with 5+ years in business intelligence, customer analysis and automation.";

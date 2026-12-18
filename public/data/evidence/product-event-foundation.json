@@ -46,7 +46,7 @@
       "session coverage visible",
       "ordered user-session pair funnel counts computed from the full source",
       "composite session key prevents raw session IDs shared across users from being merged",
-      "CI fixture expected rows"
+      "Replay of two test snapshots checks the corrected price, purchasing user, source rows and funnel counts"
     ]
   },
   "artifacts": [

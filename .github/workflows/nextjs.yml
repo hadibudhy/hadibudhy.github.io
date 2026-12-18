@@ -46,6 +46,8 @@ jobs:
           mkdir -p target
           dbt seed --project-dir analytics --profiles-dir analytics --target ci
           dbt build --project-dir analytics --profiles-dir analytics --target ci
+      - name: Check replacement snapshots and late events
+        run: python scripts/check_event_replay.py
       - name: Verify published evidence
         run: python scripts/verify_published_evidence.py
       - name: Lint

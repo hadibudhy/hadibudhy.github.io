@@ -6,6 +6,7 @@ tags: ["Python","pandas","Geographic joins"]
 excerpt: "In 179 higher-risk counties, the share of tracked establishments ranged from 46.2% in manufacturing to 52.4% in accommodation and food services."
 problem: "A multisite operator cannot review every facility at once. I tested how the priority list changes with the industry footprint, hazard and threshold."
 result: "In 179 higher-risk counties, the share of tracked establishments ranged from 46.2% in manufacturing to 52.4% in accommodation and food services."
+decision: "Screen sites for inland flooding before allocating mitigation funds."
 featured: false
 published: true
 kind: completed

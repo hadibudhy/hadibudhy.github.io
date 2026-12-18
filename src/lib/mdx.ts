@@ -15,7 +15,8 @@ export interface ProjectMeta {
   categories: string[];
   teaser?: string;
   problem?: string;
-  result?: string;
+  result: string;
+  decision: string;
   featured?: boolean;
   published?: boolean;
   kind: ProjectKind;
@@ -54,8 +55,8 @@ function normalizeMeta(data: Record<string, unknown>): ProjectMeta | null {
   const validKind = kind === "flagship" || kind === "methods" || kind === "completed";
   const primaryTrack = data.primaryTrack;
   const validTrack = primaryTrack === "analytics-engineering" || primaryTrack === "product-analytics" || primaryTrack === "experimentation-growth";
-  if (published && [data.artifactLabel, data.codePath, data.problem, data.result].some(field => typeof field !== "string" || !field.trim())) {
-    throw new Error("Each published case needs a discipline, code path, problem and result.");
+  if (published && [data.artifactLabel, data.codePath, data.problem, data.result, data.decision].some(field => typeof field !== "string" || !field.trim())) {
+    throw new Error("Each published case needs a discipline, code path, problem, result and recommendation.");
   }
   if (published && !validKind) {
     throw new Error(`Published project is missing a valid kind. Use flagship, completed, or methods.`);
@@ -77,7 +78,8 @@ function normalizeMeta(data: Record<string, unknown>): ProjectMeta | null {
       ? data.header.teaser
       : undefined,
     problem: typeof data.problem === 'string' ? data.problem : undefined,
-    result: typeof data.result === 'string' ? data.result : undefined,
+    result: typeof data.result === 'string' ? data.result : "",
+    decision: typeof data.decision === 'string' ? data.decision : "",
     featured: data.featured === true,
     published,
     kind: validKind ? kind : "methods",

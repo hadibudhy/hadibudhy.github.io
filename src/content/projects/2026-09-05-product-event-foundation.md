@@ -1,11 +1,12 @@
 ---
-title: "Building a reliable product funnel"
+title: "Which purchases belong in the funnel?"
 date: 2026-09-05
 categories: [analytics engineering]
 tags: ["SQL","dbt","DuckDB","Python"]
-excerpt: "Of 490,633 sessions, 24,348 contained a purchase event. Requiring a view and a cart first reduced that count to 20,699."
+excerpt: "Of 24,348 sessions with a purchase event, 3,649 lacked a recorded view followed by a cart before purchase."
 problem: "Which purchase events belong in a conversion funnel? I built two dbt marts to distinguish a customer journey from a collection of event counts."
-result: "Of 490,633 sessions, 24,348 contained a purchase event. Requiring a view and a cart first reduced that count to 20,699."
+result: "Of 24,348 sessions with a purchase event, 3,649 lacked a recorded view followed by a cart before purchase."
+decision: "Report both counts and reconcile the gap with real orders before changing checkout."
 featured: true
 kind: flagship
 artifactLabel: Data engineering
@@ -14,7 +15,7 @@ published: true
 caseId: product-event-foundation
 primaryTrack: analytics-engineering
 secondaryTracks: [product-analytics]
-displayOrder: 1
+displayOrder: 2
 evidenceManifest: /data/evidence/product-event-foundation.json
 evidenceVisuals:
   - /images/rees46-event-mix.svg
@@ -48,6 +49,21 @@ Requiring the same item removed only **41 more sessions**. Sequence matters much
 I found 214 session IDs shared by multiple users. Grouping by ID alone gives 490,398 sessions. Pairing it with the user ID gives 490,633. The difference is small in aggregate, but a shared key can join one person’s view to another person’s purchase.
 
 ![The quality mart retains all events, including 165 without a session ID. The funnel excludes those 165.](/images/rees46-quality-checks.svg)
+
+## How a correct total hid a wrong customer
+
+The loader replaces the full file. The old model imported only events at or after the last recorded timestamp. I replayed a small test file with a price correction, a removed purchase and two late events. Both snapshots contained one purchase, so a check on the total alone passed.
+
+| Second snapshot | Old refresh | Full rebuild |
+|---|---:|---:|
+| Event rows | 5 | 6 |
+| Corrected price | 10 | 12 |
+| Purchasing user ID | 100 | 101 |
+| Sessions with a cart after a view | 1 | 2 |
+
+I switched staging to a full rebuild and added a [replay test](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/scripts/check_event_replay.py). The six rows are a test fixture. The public export still yields 20,699 ordered sessions.
+
+The trade-off is a full scan of 885,129 rows per refresh. Before moving to incremental loads at larger scale, I would require a stable source key and a change feed that includes deletions.
 
 ## Recommendation
 

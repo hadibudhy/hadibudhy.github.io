@@ -3,18 +3,19 @@ title: "ComplaintFlow triage and escalation"
 date: 2026-08-23
 categories: [applied AI]
 tags: ["FastAPI","Python","SQLite","pytest"]
-excerpt: "Both the keyword baseline and the local service matched 20 synthetic labels. All 17 routed cases had citations, and the three unknowns escalated."
+excerpt: "The service and its keyword baseline matched the same 20 synthetic labels. All three unknown cases escalated."
 problem: "Can support staff inspect a suggested queue and its source before acting? I built a routing prototype with playbook retrieval, fallback handling and a human review path."
-result: "Both the keyword baseline and the local service matched 20 synthetic labels. All 17 routed cases had citations, and the three unknowns escalated."
-featured: true
-kind: flagship
+result: "The service and its keyword baseline matched the same 20 synthetic labels. All three unknown cases escalated."
+decision: "Keep human review until a separate holdout shows an advantage over the baseline."
+featured: false
+kind: completed
 published: true
 artifactLabel: AI & machine learning
 codePath: tree/master/ai_engineering/complaintflow
 caseId: complaintflow-ai-triage
 primaryTrack: analytics-engineering
 secondaryTracks: [product-analytics, experimentation-growth]
-displayOrder: 4
+displayOrder: 9
 evidenceManifest: /data/evidence/complaintflow-ai-triage.json
 evidenceVisuals:
   - /images/portfolio-complaintflow-boundary.svg

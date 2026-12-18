@@ -35,6 +35,49 @@ def check_hash(path, expected):
             raise ValueError(f"Source changed at {path}")
 
 
+def compare_accounts(sales):
+    """Freeze ranks in December–May. Evaluate all lists on the same June–November data."""
+    prior = sales[sales.InvoiceDate < "2011-06-01"].groupby("CustomerID").agg(
+        spend=("revenue", "sum"), orders=("InvoiceNo", "nunique"), recency=("InvoiceDate", "max")
+    )
+    follow = sales[(sales.InvoiceDate >= "2011-06-01") & (sales.InvoiceDate < "2011-12-01")]
+    later = follow.groupby("CustomerID").revenue.sum()
+    outcomes = later.reindex(prior.index, fill_value=0)
+    total = float(later.sum())
+    comparisons = []
+    for percent in [5, 10, 20]:
+        size = math.ceil(len(prior) * percent / 100)
+        # ID is a stable tie-breaker. Future behavior never determines list membership.
+        lists = {key: prior.sort_values([key, "CustomerID"], ascending=[False, True]).index[:size]
+                 for key in prior.columns}
+        scores = {}
+        for key, ids in lists.items():
+            selected = outcomes.loc[ids]
+            scores[key] = {"returned": int(selected.gt(0).sum()), "sales": round(float(selected.sum()), 3)}
+        # Extreme tie assignments bound the possible scores. They are not deployable rules.
+        cutoff = int(prior.orders.loc[lists["orders"][-1]])
+        fixed = outcomes[prior.orders > cutoff]
+        tied = outcomes[prior.orders == cutoff]
+        slots = size - len(fixed)
+        extremes = [tied.nsmallest(slots), tied.nlargest(slots)]
+        comparisons.append({
+            "percent": percent, "size": size, "scores": scores,
+            "overlapSpendOrders": len(lists["spend"].intersection(lists["orders"])),
+            "frequencyBoundary": {
+                "orders": cutoff, "tied": len(tied), "slots": slots,
+                "returned": [int(fixed.gt(0).sum() + group.gt(0).sum()) for group in extremes],
+                "sales": [round(float(fixed.sum() + group.sum()), 3) for group in extremes],
+            },
+        })
+    return {
+        "rankingPeriod": "2010-12 through 2011-05",
+        "evaluationPeriod": "2011-06 through 2011-11",
+        "eligibleBuyers": len(prior), "laterBuyers": len(later), "laterSales": round(total, 3),
+        "returningBuyers": int(outcomes.gt(0).sum()), "returningSales": round(float(outcomes.sum()), 3),
+        "comparisons": comparisons,
+    }
+
+
 def retail(write=False):
     _, _, sales, _, _ = load_retail_data()
     months = sales[sales.InvoiceDate < "2011-12-01"].groupby(sales.InvoiceDate.dt.strftime("%Y-%m"))
@@ -47,17 +90,19 @@ def retail(write=False):
     if write:
         path.write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
     assert json.loads(path.read_text()) == rows
-    # Rank on the first six months only. Later customers remain in the sales denominator.
-    first = sales[sales.InvoiceDate < "2011-06-01"].groupby("CustomerID").revenue.sum()
-    later = sales[(sales.InvoiceDate >= "2011-06-01") & (sales.InvoiceDate < "2011-12-01")]
-    second = later.groupby("CustomerID").revenue.sum()
-    leaders = first.sort_index().nlargest(math.ceil(len(first) / 10))
-    follow = second.reindex(leaders.index)
-    assert (len(sales), len(first), len(leaders), len(second), follow.count()) == (397884, 2718, 272, 3471, 256)
-    assert round(100 * leaders.sum()/first.sum(), 1) == 57.1
-    assert round(100 * follow.sum()/second.sum(), 1) == 45.6
-    print("Retail", len(sales), "eligible lines", len(first), "first-half buyers", len(leaders),
-          "leaders", follow.count(), "returned", leaders.sum()/first.sum(), follow.sum()/second.sum())
+    comparison = compare_accounts(sales)
+    result = DATA / "retail-account-comparison.json"
+    if write:
+        result.write_text(json.dumps(comparison, indent=2) + "\n", encoding="utf-8")
+    assert json.loads(result.read_text()) == comparison
+    assert len(sales) == 397884 and comparison["eligibleBuyers"] == 2718
+    assert comparison["laterBuyers"] == 3471
+    leaders = comparison["comparisons"][1]["scores"]["spend"]
+    assert leaders["returned"] == 256
+    assert round(100 * leaders["sales"]/comparison["laterSales"], 1) == 45.6
+    prior = sales[sales.InvoiceDate < "2011-06-01"].groupby("CustomerID").revenue.sum()
+    assert round(100 * prior.nlargest(272).sum()/prior.sum(), 1) == 57.1
+    print("Retail account comparison", comparison["comparisons"][1])
 
 
 def events():
@@ -157,7 +202,7 @@ if __name__ == "__main__":
     checks = [retail, events, coverage, mobility, finance]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cases", nargs="*", help="Select retail, events, coverage, mobility or finance.")
-    parser.add_argument("--write-retail", action="store_true", help="Rebuild the twelve complete months for the retail chart.")
+    parser.add_argument("--write-retail", action="store_true", help="Rebuild the monthly and account comparison data.")
     args = parser.parse_args()
     by_name = {check.__name__: check for check in checks}
     for name in args.cases or by_name:

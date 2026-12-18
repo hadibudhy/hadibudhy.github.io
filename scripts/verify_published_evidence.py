@@ -51,7 +51,7 @@ def main() -> None:
         if value(metadata, "published") != "true":
             continue
         published += 1
-        for field in ("problem", "result", "artifactLabel", "codePath"):
+        for field in ("problem", "result", "decision", "artifactLabel", "codePath"):
             if not value(metadata, field):
                 errors.append(f"{path.name} is missing {field}.")
         if text.count("\n## Recommendation\n") != 1 or "## Technical notes" not in text:

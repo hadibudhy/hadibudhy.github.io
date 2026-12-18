@@ -24,6 +24,14 @@
   ],
   "metrics": {
     "rows": 13979592,
+    "planningScenario": {
+      "allocation": "1:1",
+      "alphaTwoSided": 0.05,
+      "power": 0.8,
+      "fullLiftUsersPerArm": 29663,
+      "halfLiftUsersPerArm": 105089,
+      "assumptions": "Independent users and a fixed horizon. Test against zero using the benchmark control rate."
+    },
     "control_conversions": 4063,
     "treatment_conversions": 36711,
     "exposed_users": 428212,
