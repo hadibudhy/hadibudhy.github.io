@@ -1,7 +1,12 @@
 ---
 title: "Which retail accounts deserve a closer look?"
 date: 2026-08-15
-categories: [customer growth]
+capabilities:
+  - business-intelligence
+  - data-analytics
+domains:
+  - marketing-customer
+  - finance-commercial
 tags: ["Python","pandas","Customer segmentation"]
 excerpt: "At a limit of 272 accounts, the highest spenders accounted for 45.6% of later sales. Ranking by order count instead identified eight more returning buyers."
 problem: "An account team can review only a fraction of its customers. I compared three ways to choose a list, then tracked what those buyers did in the next six months."
@@ -9,13 +14,10 @@ result: "At a limit of 272 accounts, the highest spenders accounted for 45.6% of
 decision: "Rank by spend to review sales exposure. Test any retention offer against a holdout."
 featured: true
 kind: flagship
-artifactLabel: Business intelligence
 codePath: blob/master/scripts/recheck_sources.py
 published: true
 caseId: customer-retention
-primaryTrack: product-analytics
-secondaryTracks: [analytics-engineering]
-displayOrder: 1
+displayOrder: 3
 evidenceManifest: /data/evidence/customer-retention.json
 evidenceVisuals:
   - /images/retail-growth-patterns.png

@@ -1,7 +1,11 @@
 ---
 title: "Can trip counts justify driver incentives?"
 date: 2026-08-29
-categories: [growth analytics]
+capabilities:
+  - data-analytics
+domains:
+  - operations
+  - product-growth
 tags: ["Python","SQL","Marketplace metrics"]
 excerpt: "Nearly five million trip records show when pickups peaked. The totals cannot tell us how many riders failed to find a driver."
 problem: "A busy hour could mean strong demand, plentiful drivers or both. I checked whether New York’s public trip and driver reports could locate a shortage before committing incentive spend."
@@ -9,12 +13,9 @@ result: "Nearly five million trip records show when pickups peaked. The totals c
 decision: "Measure unmet requests by zone and time before funding driver incentives."
 featured: false
 kind: completed
-artifactLabel: Product analytics
 codePath: tree/master/projects/growth-analytics/02-marketplace-supply-demand
 published: true
 caseId: marketplace-experience
-primaryTrack: product-analytics
-secondaryTracks: [analytics-engineering]
 displayOrder: 12
 evidenceManifest: /data/evidence/marketplace-experience.json
 evidenceVisuals:

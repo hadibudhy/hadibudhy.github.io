@@ -1,7 +1,11 @@
 ---
 title: "ComplaintFlow triage and escalation"
 date: 2026-08-23
-categories: [applied AI]
+capabilities:
+  - applied-ai
+domains:
+  - operations
+  - marketing-customer
 tags: ["FastAPI","Python","SQLite","pytest"]
 excerpt: "The service and its keyword baseline matched the same 20 synthetic labels. All three unknown cases escalated."
 problem: "Can support staff inspect a suggested queue and its source before acting? I built a routing prototype with playbook retrieval, fallback handling and a human review path."
@@ -10,11 +14,8 @@ decision: "Keep human review until a separate holdout shows an advantage over th
 featured: false
 kind: completed
 published: true
-artifactLabel: AI & machine learning
 codePath: tree/master/ai_engineering/complaintflow
 caseId: complaintflow-ai-triage
-primaryTrack: analytics-engineering
-secondaryTracks: [product-analytics, experimentation-growth]
 displayOrder: 9
 evidenceManifest: /data/evidence/complaintflow-ai-triage.json
 evidenceVisuals:

@@ -1,7 +1,11 @@
 ---
 title: "Can these crossings isolate a policy effect?"
 date: 2026-08-29
-categories: [growth analytics]
+capabilities:
+  - data-analytics
+domains:
+  - public-policy
+  - operations
 tags: ["Python","statsmodels","Causal inference"]
 excerpt: "The estimated pre-policy gap trend changed sign when I shortened the window. Both intervals included zero, leaving the comparison too uncertain for pricing decisions."
 problem: "Before recommending a pricing change, I checked whether seven other New York crossings provided a credible baseline for three crossings exposed to congestion pricing."
@@ -9,12 +13,9 @@ result: "The estimated pre-policy gap trend changed sign when I shortened the wi
 decision: "Withhold pricing changes pending a credible comparison and route-level data."
 featured: false
 kind: completed
-artifactLabel: Product analytics
 codePath: tree/master/projects/growth-analytics/03-congestion-pricing-causal-impact
 published: true
 caseId: mta-comparator-audit
-primaryTrack: experimentation-growth
-secondaryTracks: [product-analytics, analytics-engineering]
 displayOrder: 13
 evidenceManifest: /data/evidence/mta-congestion-audit.json
 evidenceVisuals:

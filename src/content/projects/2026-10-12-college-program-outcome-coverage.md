@@ -1,7 +1,11 @@
 ---
 title: "Which college programs can we compare?"
 date: 2026-10-12
-categories: [business analytics, education]
+capabilities:
+  - business-intelligence
+  - data-analytics
+domains:
+  - public-policy
 tags: ["Python","pandas","Data quality"]
 excerpt: "Only 25,283 of 67,212 US bachelor’s program records had a reportable earnings median. Public programs had higher coverage even after giving shared fields equal weight."
 problem: "A program review based only on published earnings can leave most degrees out. I checked whether duplicate campuses or the mix of fields could explain the coverage gap."
@@ -11,9 +15,7 @@ featured: false
 published: true
 caseId: college-program-outcome-coverage
 kind: completed
-artifactLabel: Business intelligence
 codePath: blob/master/scripts/generate_commercial_energy_and_college_outcomes.py
-primaryTrack: analytics-engineering
 displayOrder: 10
 evidenceManifest: /data/evidence/college-program-outcome-coverage.json
 evidenceVisuals:

@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2 } from "lucide-react";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { getProjectBySlug, getAllProjects } from "@/lib/mdx";
+import taxonomy from "@/lib/project-taxonomy.json";
 import { codeBase, interviewLink } from "@/lib/profile";
 import { CampaignScenario } from "@/components/ui/CampaignScenario";
 import { AccountComparison } from "@/components/ui/AccountComparison";
@@ -64,7 +65,7 @@ export default async function ProjectPage({ params }: Props) {
     <article className="shell case">
       <Link prefetch={false} className="text-link" href="/projects/"><ArrowLeft size={18} aria-hidden="true" />All projects</Link>
       <header className="case-head">
-        <p className="section-kicker">{meta.artifactLabel} · {date}</p>
+        <p className="section-kicker">{taxonomy.capabilities[meta.capabilities[0]]} · {date}</p>
         <h1 className="display">{meta.title}</h1>
         <p className="lead">{meta.problem}</p>
       </header>
@@ -84,6 +85,20 @@ export default async function ProjectPage({ params }: Props) {
             <p>{meta.result}</p>
             <p><strong>My recommendation</strong> · {meta.decision}</p>
           </div>
+          <nav className="case-topics" aria-label="Find related projects">
+            <div>
+              <span>Capabilities</span>
+              {meta.capabilities.map(key => (
+                <Link key={key} prefetch={false} href={`/projects/?capability=${key}`}>{taxonomy.capabilities[key]}</Link>
+              ))}
+            </div>
+            <div>
+              <span>Domains</span>
+              {meta.domains.map(key => (
+                <Link key={key} prefetch={false} href={`/projects/?domain=${key}`}>{taxonomy.domains[key]}</Link>
+              ))}
+            </div>
+          </nav>
           {meta.caseId === "customer-retention" && <AccountComparison />}
           <Body source={body} />
           {meta.caseId === "experiment-metrics" && <CampaignScenario />}

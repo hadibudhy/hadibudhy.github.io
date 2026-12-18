@@ -7,7 +7,9 @@ from threading import Thread
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
+
+from verify_published_evidence import PROJECTS, front_matter, list_value, value
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "out"
@@ -85,6 +87,80 @@ def check_routes(page, origin, errors):
     print(len(redirects), "legacy redirects")
 
 
+def check_library(page, origin):
+    taxonomy = json.loads((ROOT / "src/lib/project-taxonomy.json").read_text(encoding="utf-8"))
+    metadata = {}
+    for file in PROJECTS.glob("*.md"):
+        info = front_matter(file.read_text(encoding="utf-8"))
+        if value(info, "published") == "true":
+            metadata[f"/projects/{file.stem}/"] = info
+    order = sorted(metadata, key=lambda path: int(value(metadata[path], "displayOrder")))
+    caps = {path: list_value(info, "capabilities") for path, info in metadata.items()}
+    domains = {path: list_value(info, "domains") for path, info in metadata.items()}
+    url = origin + "/projects/"
+    page.goto(url, wait_until="networkidle")
+    cap_control = page.get_by_role("combobox", name="Technical capability")
+    domain_control = page.get_by_role("combobox", name="Business domain")
+    reset = page.get_by_role("button", name="Reset filters")
+    status = page.get_by_role("status")
+    cards = page.locator(".project-card")
+
+    def choices(control):
+        return control.locator("option").evaluate_all("items => items.map(item => item.value)")
+
+    cap_ids, domain_ids = choices(cap_control), choices(domain_control)
+    assert cap_ids == [""] + [k for k in taxonomy["capabilities"] if any(k in ids for ids in caps.values())]
+    assert domain_ids == [""] + [k for k in taxonomy["domains"] if any(k in ids for ids in domains.values())]
+    for cap in cap_ids:
+        cap_control.select_option(cap)
+        for domain in domain_ids:
+            domain_control.select_option(domain)
+            matching = [path for path in order if (not cap or cap in caps[path]) and (not domain or domain in domains[path])]
+            expected = [[path, taxonomy["capabilities"][cap or caps[path][0]], taxonomy["domains"][domain or domains[path][0]]]
+                        for path in matching]
+            expect(status).to_have_text(f"{len(matching)} project" + ("" if len(matching) == 1 else "s"))
+            actual = cards.evaluate_all("""rows => rows.map(card => [
+                card.querySelector("a").getAttribute("href"),
+                card.querySelector(".section-kicker").textContent,
+                card.querySelector(".card-domain").textContent
+            ])""")
+            assert actual == expected, (cap, domain, actual, expected)
+            assert page.locator(".empty-results").is_visible() == (not matching)
+            for control, keys, labels, other_keys, other in [
+                (cap_control, cap_ids, caps, domains, domain), (domain_control, domain_ids, domains, caps, cap)
+            ]:
+                counts = [sum((not key or key in labels[path]) and (not other or other in other_keys[path])
+                              for path in order) for key in keys]
+                assert [int(text.rsplit("(", 1)[1][:-1]) for text in control.locator("option").all_text_contents()] == counts
+    reset.click()
+    page.wait_for_url(url)
+    expect(cards).to_have_count(len(order))
+    cap_control.press("ArrowDown")
+    page.wait_for_url(url + "?capability=data-engineering")
+    domain_control.select_option("finance-commercial")
+    page.wait_for_url(url + "?capability=data-engineering&domain=finance-commercial")
+    page.reload(wait_until="networkidle")
+    expect(cards).to_have_count(1)
+    expect(cards.first).to_contain_text("Preventing triple-counted revenue")
+    page.go_back()
+    expect(domain_control).to_have_value("")
+    page.go_forward()
+    expect(domain_control).to_have_value("finance-commercial")
+    cards.first.locator("a").click()
+    page.wait_for_url("**/projects/2026-09-05-financial-metrics/")
+    page.locator('.case-topics a[href$="domain=finance-commercial"]').click()
+    page.wait_for_url(url + "?domain=finance-commercial")
+    expect(cards).to_have_count(2)
+    page.goto(url + "?capability=unknown&domain=risk-fraud", wait_until="networkidle")
+    expect(cap_control).to_have_value("")
+    expect(domain_control).to_have_value("risk-fraud")
+    expect(cards).to_have_count(2)
+    cap_control.select_option("data-science")
+    expect(cards).to_have_count(1)
+    expect(cards.first).to_contain_text("fake job posts")
+    print(len(cap_ids)*len(domain_ids), "library states, contextual counts, matched labels, reset, deep links and history passed.")
+
+
 def interact(page, origin):
     data = json.loads((OUT / "data/retail-monthly.json").read_text())
     for width in (390, 1440):
@@ -107,15 +183,12 @@ def interact(page, origin):
         page.wait_for_url(origin + "/#proof")
         page.locator("#proof .text-link").click()
         page.wait_for_url(origin + "/projects/")
-        filters = page.locator(".filters button")
-        assert filters.count() == 5
-        for i in [1, 2, 3, 4, 0]:
-            button = filters.nth(i)
-            button.click()
-            assert button.get_attribute("aria-pressed") == "true"
-            assert page.locator(".project-card").count() == int(button.locator("span").inner_text())
+        check_library(page, origin)
         page.locator(".project-card a").first.click()
         page.locator("#finding").wait_for()
+        page.go_back()
+        expect(page.get_by_role("combobox", name="Technical capability")).to_have_value("data-science")
+        expect(page.locator(".project-card")).to_have_count(1)
         page.locator(".wordmark").click()
         page.wait_for_url(origin + "/")
         page.locator(".chart-source a").click()
@@ -131,13 +204,23 @@ def hiring_paths(page, origin):
     for width in (320, 390, 1440):
         page.set_viewport_size({"width": width, "height": 890})
         page.goto(origin + "/", wait_until="networkidle")
-        assert page.locator(".project-card").count() == 4
+        assert page.locator(".project-card .section-kicker").all_text_contents() == [
+            "Data engineering", "Data science", "Business intelligence", "Data analytics"
+        ]
+        assert "From data engineering to data science." == " ".join(page.locator("h1").inner_text().split())
+        assert page.locator('meta[property="og:title"]').get_attribute("content") == page.title()
+        assert "Data Engineering, Analytics & Data Science" in page.title()
         assert page.locator(".chart-explanation").inner_text() == "Orders up 37.7% · Sales per order down 18.8%"
         assert "subject=Interview" in page.locator(".contact-link").get_attribute("href")
         page.locator(".hero-links a[href='/about/']").click()
         page.wait_for_url(origin + "/about/")
         assert page.locator("#experience, .education").count() == 0
-        page.locator(".independent .project-example a").first.click()
+        assert page.locator(".independent .project-example a[href*='fake_job_ml_v2.py#L']").count() == 4
+        page.locator(".independent a[href^='/projects/']").click()
+        page.wait_for_url("**/projects/2026-05-10-fake-job-detection/")
+        assert "LightGBM" in page.locator("#finding").inner_text()
+        page.go_back()
+        page.locator("a[href*='online-retail-customer-growth']").click()
         page.wait_for_url("**/projects/2026-08-15-online-retail-customer-growth/")
         page.locator("a[href='#comparison-title']").click()
         for i, check in enumerate(comparison["comparisons"]):
@@ -175,6 +258,11 @@ def touch(browser, origin):
     assert page.locator(".chart-value strong").inner_text() == "974"
     page.locator(".chart-source a").tap()
     page.wait_for_url("**/projects/2026-08-15-online-retail-customer-growth/")
+    page.locator('.case-topics a[href$="capability=business-intelligence"]').tap()
+    page.wait_for_url(origin + "/projects/?capability=business-intelligence")
+    expect(page.get_by_role("combobox", name="Technical capability")).to_have_value("business-intelligence")
+    page.get_by_role("button", name="Reset filters").tap()
+    page.wait_for_url(origin + "/projects/")
     page.close()
     print("Touch selection and navigation passed.")
 
@@ -190,6 +278,13 @@ def main():
         page.on("response", lambda r: errors.append((r.status, r.url)) if r.status >= 400 else None)
         origin = f"http://127.0.0.1:{server.server_port}"
         try:
+            static = browser.new_page(java_script_enabled=False)
+            static.goto(origin + "/projects/")
+            assert static.locator(".project-card").count() == sum(
+                value(front_matter(p.read_text(encoding="utf-8")), "published") == "true"
+                for p in PROJECTS.glob("*.md")
+            )
+            static.close()
             check_routes(page, origin, errors)
             interact(page, origin)
             hiring_paths(page, origin)

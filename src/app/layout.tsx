@@ -3,16 +3,15 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { cn } from "@/lib/utils";
-
-const summary = "Data analyst with 5+ years in BI and customer analytics. Explore Hadi Budhy’s work in customer segmentation, funnel measurement and campaign experiments.";
+import { portfolioTitle, positioning } from "@/lib/profile";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hadibudhy.github.io"),
   title: {
-    default: "Hadi Budhy | Product & Customer Analytics",
+    default: portfolioTitle,
     template: "%s | Hadi Budhy"
   },
-  description: summary,
+  description: positioning,
   keywords: ["Data engineering", "Data analytics", "Data science", "Data automation", "Analytics engineering", "Product analytics", "SQL", "Python", "dbt", "DuckDB"],
   authors: [{ name: "Hadi Budhy" }],
   creator: "Hadi Budhy",
@@ -22,16 +21,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "https://hadibudhy.github.io",
-    title: "Hadi Budhy | Product & Customer Analytics",
-    description: summary,
+    title: portfolioTitle,
+    description: positioning,
     siteName: "Hadi Budhy",
     locale: "en_US",
     images: [{ url: "/images/profile-illustration.jpg", alt: "Illustrated profile portrait of Hadi Budhy" }],
   },
   twitter: {
     card: "summary",
-    title: "Hadi Budhy | Product & Customer Analytics",
-    description: summary,
+    title: portfolioTitle,
+    description: positioning,
     images: ["/images/profile-illustration.jpg"],
   },
 };
@@ -61,8 +60,8 @@ export default function RootLayout({
               "@type": "Person",
               name: "Hadi Budhy",
               url: "https://hadibudhy.github.io",
-              jobTitle: "Data Analyst",
-              knowsAbout: ["Data engineering", "Analytics engineering", "Product analytics", "Applied data science", "Data automation", "Experimentation", "Data reliability"],
+              description: positioning,
+              knowsAbout: ["Data engineering", "Analytics engineering", "Business intelligence", "Product analytics", "Statistics", "Data science", "Machine learning", "Data automation", "Experimentation", "Data reliability"],
               sameAs: ["https://github.com/hadibudhy"],
             })}
         </script>

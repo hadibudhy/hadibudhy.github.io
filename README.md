@@ -2,7 +2,7 @@
 
 [![CI status](https://github.com/hadibudhy/hadibudhy.github.io/actions/workflows/nextjs.yml/badge.svg?branch=master)](https://github.com/hadibudhy/hadibudhy.github.io/actions/workflows/nextjs.yml)
 
-A static portfolio of independent data projects using public data. The case studies show how I move from source data through models and tests to analysis that supports a decision. The site is built with Next.js App Router, TypeScript, Tailwind CSS, and Markdown case studies.
+My independent projects span data engineering, business intelligence, experimentation and data science. I use public data and synthetic examples to test pipelines, build reporting tables, compare models and explain business decisions. The site is built with Next.js App Router, TypeScript, Tailwind CSS, and Markdown case studies.
 
 ## Architecture
 
@@ -85,9 +85,25 @@ npm run build
 
 The production build writes the static site to `out/`. GitHub Actions uploads that directory to GitHub Pages after the checks pass.
 
+## Classify a study
+
+The [project library plan](docs/project-library-plan.md) records the decisions behind the two filters. Use the IDs in [project-taxonomy.json](src/lib/project-taxonomy.json) in each published Markdown file. Set both lists in YAML block format. For example, a study about a pipeline for product metrics can include these fields.
+
+```yaml
+capabilities:
+  - data-engineering
+  - analytics-engineering
+domains:
+  - product-growth
+```
+
+Put the main capability and domain first. Each project card shows that pair until a visitor chooses a matching filter. The study links to all its capabilities and domains. Keep the individual tools in `tags`.
+
+Opening `/projects/?capability=data-science&domain=risk-fraud` selects both filters. Each choice narrows the results and updates the counts in the other menu. The static export includes all studies before JavaScript applies the selections.
+
 ## Review the published results
 
-The [audit report](docs/portfolio-audit.md) maps each study to its added analysis, validation and remaining uncertainty. The site uses Markdown under `src/content/projects`. A published project supplies a unique `caseId`, an evidence manifest, at least three verified visuals, a problem, a result, a discipline, a code path, a short `decision` for the card, a recommendation and technical notes.
+The [audit report](docs/portfolio-audit.md) maps each study to its added analysis, validation and remaining uncertainty. The site uses Markdown under `src/content/projects`. A published project supplies a unique `caseId`, an evidence manifest, at least three verified visuals, a problem, a result, capability and domain lists, a code path, a short `decision` for the card, a recommendation and technical notes.
 
 For local checks with full snapshots, use Python 3.11 and the analytics requirements. Additional analysis dependencies include Matplotlib, openpyxl, requests and statsmodels. The project directories document the model-specific packages. The raw files stay outside Git.
 

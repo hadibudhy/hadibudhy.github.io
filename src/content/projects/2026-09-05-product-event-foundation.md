@@ -1,21 +1,23 @@
 ---
-title: "Which purchases belong in the funnel?"
+title: "Building a reliable event pipeline with dbt"
 date: 2026-09-05
-categories: [analytics engineering]
+capabilities:
+  - data-engineering
+  - analytics-engineering
+  - data-analytics
+domains:
+  - product-growth
 tags: ["SQL","dbt","DuckDB","Python"]
-excerpt: "Of 24,348 sessions with a purchase event, 3,649 lacked a recorded view followed by a cart before purchase."
+excerpt: "I modeled 885,129 events in DuckDB. A replay test caught a refresh error that credited the wrong buyer while the purchase count stayed correct."
 problem: "Which purchase events belong in a conversion funnel? I built two dbt marts to distinguish a customer journey from a collection of event counts."
-result: "Of 24,348 sessions with a purchase event, 3,649 lacked a recorded view followed by a cart before purchase."
-decision: "Report both counts and reconcile the gap with real orders before changing checkout."
+result: "I modeled 885,129 events in DuckDB. A replay test caught a refresh error that credited the wrong buyer while the purchase count stayed correct."
+decision: "Rebuild the reporting tables when a snapshot changes and verify which buyer made each purchase."
 featured: true
 kind: flagship
-artifactLabel: Data engineering
 codePath: tree/master/analytics
 published: true
 caseId: product-event-foundation
-primaryTrack: analytics-engineering
-secondaryTracks: [product-analytics]
-displayOrder: 2
+displayOrder: 1
 evidenceManifest: /data/evidence/product-event-foundation.json
 evidenceVisuals:
   - /images/rees46-event-mix.svg
@@ -67,7 +69,7 @@ The trade-off is a full scan of 885,129 rows per refresh. Before moving to incre
 
 ## Recommendation
 
-Use the ordered session measure to diagnose navigation. Keep the any-purchase count alongside it so the product team can investigate missing steps. A purchase event alone cannot confirm payment.
+Rebuild the event table whenever the source snapshot changes. Check customer attribution as well as the purchase total. Use the ordered session measure to diagnose navigation. Keep the any-purchase count alongside it so the product team can investigate missing steps. A purchase event alone cannot confirm payment.
 
 Before a dashboard launch, have engineering reconcile purchase events to order IDs for a complete reporting week. Block release on mixed-user keys, unexplained order mismatches or impossible step counts. Monitor the missing-session share against the historical 165 of 885,129 and investigate changes before interpreting conversion.
 

@@ -1,7 +1,12 @@
 ---
 title: "Where should a continuity review start?"
 date: 2026-10-12
-categories: [business decision analytics, operations]
+capabilities:
+  - data-analytics
+  - business-intelligence
+domains:
+  - risk-fraud
+  - operations
 tags: ["Python","pandas","Geographic joins"]
 excerpt: "In 179 higher-risk counties, the share of tracked establishments ranged from 46.2% in manufacturing to 52.4% in accommodation and food services."
 problem: "A multisite operator cannot review every facility at once. I tested how the priority list changes with the industry footprint, hazard and threshold."
@@ -10,9 +15,7 @@ decision: "Screen sites for inland flooding before allocating mitigation funds."
 featured: false
 published: true
 kind: completed
-artifactLabel: Business intelligence
 codePath: blob/master/scripts/generate_two_new_business_analyses.py
-primaryTrack: product-analytics
 displayOrder: 11
 caseId: business-network-hazard-screen
 evidenceManifest: /data/evidence/business-network-hazard-screen.json

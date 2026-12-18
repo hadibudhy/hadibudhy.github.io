@@ -1,7 +1,11 @@
 ---
 title: "Did ad assignment increase conversion?"
 date: 2026-08-29
-categories: [growth analytics]
+capabilities:
+  - data-analytics
+domains:
+  - marketing-customer
+  - product-growth
 tags: ["Python","SQL","Experiment design"]
 excerpt: "The Criteo benchmark showed an estimated 115 extra conversions per 100,000 assignments. The 95% interval was 108 to 122."
 problem: "Should a growth team expand paid advertising? I compared users assigned to advertising with a randomized holdout, then tested what the result could justify spending."
@@ -9,13 +13,10 @@ result: "The Criteo benchmark showed an estimated 115 extra conversions per 100,
 decision: "Set a break-even threshold before expanding the campaign."
 featured: true
 kind: flagship
-artifactLabel: Product analytics
 codePath: tree/master/projects/growth-analytics/01-campaign-incrementality
 published: true
 caseId: experiment-metrics
-primaryTrack: experimentation-growth
-secondaryTracks: [analytics-engineering, product-analytics]
-displayOrder: 3
+displayOrder: 4
 evidenceManifest: /data/evidence/experiment-metrics.json
 evidenceVisuals:
   - /images/growth-criteo-itt.png

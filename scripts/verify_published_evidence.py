@@ -44,6 +44,7 @@ def list_value(metadata: str, key: str) -> list[str]:
 def main() -> None:
     errors: list[str] = []
     seen: set[str] = set()
+    taxonomy = json.loads((ROOT / "src/lib/project-taxonomy.json").read_text(encoding="utf-8"))
     published = 0
     for path in sorted(PROJECTS.glob("*.md")):
         text = path.read_text(encoding="utf-8")
@@ -51,7 +52,11 @@ def main() -> None:
         if value(metadata, "published") != "true":
             continue
         published += 1
-        for field in ("problem", "result", "decision", "artifactLabel", "codePath"):
+        for field, labels in taxonomy.items():
+            keys = list_value(metadata, field)
+            if not keys or len(keys) != len(set(keys)) or set(keys).difference(labels):
+                errors.append(f"{path.name} needs distinct, recognized IDs for {field}.")
+        for field in ("problem", "result", "decision", "codePath"):
             if not value(metadata, field):
                 errors.append(f"{path.name} is missing {field}.")
         if text.count("\n## Recommendation\n") != 1 or "## Technical notes" not in text:

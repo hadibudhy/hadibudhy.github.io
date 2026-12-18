@@ -1,7 +1,13 @@
 ---
 title: "What changed in credit report complaints?"
 date: 2026-11-07
-categories: [customer operations, product analytics]
+capabilities:
+  - business-intelligence
+  - data-engineering
+  - data-analytics
+domains:
+  - marketing-customer
+  - operations
 tags: ["Python","API aggregation","KPI monitoring"]
 excerpt: "Across matched nine-month windows, complaints rose 58.0%. Incorrect report information accounted for 60.6% of the increase."
 problem: "Which part of the support queue should operations investigate first? I separated complaint volume, issue mix and response coding for one company and product."
@@ -10,12 +16,9 @@ decision: "Investigate report errors first and verify the trend per active accou
 featured: false
 published: true
 kind: completed
-artifactLabel: Business intelligence
 codePath: tree/master/projects/growth-analytics/06-cfpb-complaint-monitoring
 caseId: cfpb-complaint-monitoring
-primaryTrack: product-analytics
-secondaryTracks: []
-displayOrder: 5
+displayOrder: 8
 evidenceManifest: /data/evidence/cfpb-complaint-monitoring.json
 evidenceVisuals:
   - /images/cfpb-transunion-monthly-volume.png

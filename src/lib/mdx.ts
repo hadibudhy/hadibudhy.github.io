@@ -1,9 +1,19 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
+import taxonomy from './project-taxonomy.json';
 
 export type ProjectKind = "flagship" | "completed" | "methods";
-export type ProjectTrack = "analytics-engineering" | "product-analytics" | "experimentation-growth";
+export type Capability = keyof typeof taxonomy.capabilities;
+export type Domain = keyof typeof taxonomy.domains;
+
+function readLabels<K extends string>(value: unknown, labels: Record<K, string>, field: string): K[] {
+  if (!Array.isArray(value) || !value.length || new Set(value).size !== value.length ||
+      value.some(key => typeof key !== "string" || !Object.hasOwn(labels, key))) {
+    throw new Error(`Use one or more distinct IDs from project-taxonomy.json for ${field}.`);
+  }
+  return value;
+}
 
 const contentDirectory = path.join(process.cwd(), 'src/content/projects');
 
@@ -12,7 +22,8 @@ export interface ProjectMeta {
   excerpt: string;
   date: Date;
   tags: string[];
-  categories: string[];
+  capabilities: Capability[];
+  domains: Domain[];
   teaser?: string;
   problem?: string;
   result: string;
@@ -20,12 +31,9 @@ export interface ProjectMeta {
   featured?: boolean;
   published?: boolean;
   kind: ProjectKind;
-  artifactLabel: string;
   codePath: string;
   evidenceVisuals: string[];
   caseId: string;
-  primaryTrack: ProjectTrack;
-  secondaryTracks: ProjectTrack[];
   displayOrder: number;
   evidenceManifest: string;
 }
@@ -53,10 +61,8 @@ function normalizeMeta(data: Record<string, unknown>): ProjectMeta | null {
   const published = data.published === true;
   const kind = data.kind;
   const validKind = kind === "flagship" || kind === "methods" || kind === "completed";
-  const primaryTrack = data.primaryTrack;
-  const validTrack = primaryTrack === "analytics-engineering" || primaryTrack === "product-analytics" || primaryTrack === "experimentation-growth";
-  if (published && [data.artifactLabel, data.codePath, data.problem, data.result, data.decision].some(field => typeof field !== "string" || !field.trim())) {
-    throw new Error("Each published case needs a discipline, code path, problem, result and recommendation.");
+  if (published && [data.codePath, data.problem, data.result, data.decision].some(field => typeof field !== "string" || !field.trim())) {
+    throw new Error("Each published case needs a code path, problem, result and recommendation.");
   }
   if (published && !validKind) {
     throw new Error(`Published project is missing a valid kind. Use flagship, completed, or methods.`);
@@ -64,8 +70,8 @@ function normalizeMeta(data: Record<string, unknown>): ProjectMeta | null {
   if (published && kind === "methods") {
     throw new Error("Methods-only projects must remain unpublished until they have a completed project-specific result.");
   }
-  if (published && (typeof data.caseId !== "string" || !validTrack || typeof data.displayOrder !== "number" || typeof data.evidenceManifest !== "string")) {
-    throw new Error("Published project requires caseId, primaryTrack, displayOrder, and evidenceManifest.");
+  if (published && (typeof data.caseId !== "string" || typeof data.displayOrder !== "number" || typeof data.evidenceManifest !== "string")) {
+    throw new Error("Published project requires caseId, displayOrder, and evidenceManifest.");
   }
 
   return {
@@ -73,7 +79,8 @@ function normalizeMeta(data: Record<string, unknown>): ProjectMeta | null {
     excerpt: data.excerpt,
     date,
     tags: toStringArray(data.tags),
-    categories: toStringArray(data.categories),
+    capabilities: published ? readLabels(data.capabilities, taxonomy.capabilities, "capabilities") : [],
+    domains: published ? readLabels(data.domains, taxonomy.domains, "domains") : [],
     teaser: typeof data.header === 'object' && data.header !== null && 'teaser' in data.header && typeof data.header.teaser === 'string'
       ? data.header.teaser
       : undefined,
@@ -83,12 +90,9 @@ function normalizeMeta(data: Record<string, unknown>): ProjectMeta | null {
     featured: data.featured === true,
     published,
     kind: validKind ? kind : "methods",
-    artifactLabel: String(data.artifactLabel),
     codePath: String(data.codePath),
     evidenceVisuals: toStringArray(data.evidenceVisuals),
     caseId: typeof data.caseId === "string" ? data.caseId : "",
-    primaryTrack: validTrack ? primaryTrack : "product-analytics",
-    secondaryTracks: toStringArray(data.secondaryTracks) as ProjectTrack[],
     displayOrder: typeof data.displayOrder === "number" ? data.displayOrder : 999,
     evidenceManifest: typeof data.evidenceManifest === "string" ? data.evidenceManifest : "",
   };

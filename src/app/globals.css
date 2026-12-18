@@ -115,7 +115,7 @@ body {
   .contact-link, .solid-link { background: var(--primary); color: white; gap: .65rem; padding: .68rem 1.2rem; border-radius: .45rem; font-weight: 500; }
   .primary-nav .contact-link:hover, .solid-link:hover { background: var(--brand-deep); color: white; text-decoration: none; }
   .hero { display: grid; grid-template-columns: 1.06fr 1fr; gap: clamp(2rem, 4vw, 4rem); align-items: center; padding-block: clamp(3rem, 5.6vw, 5.6rem); }
-  .hero .display { font-size: min(5.18vw, 4.2rem); letter-spacing: -.04em; }
+  .hero .display { font-size: min(4.42vw, 3.6rem); letter-spacing: -.04em; }
   .introduction { gap: .85rem; margin-bottom: 1.6rem; font-size: 1.12rem; font-weight: 500; }
   .introduction img { width: 3.25rem; height: 3.25rem; border-radius: 50%; object-fit: cover; object-position: 50% 65%; border: 1px solid var(--border); }
   .display, .section-title, .project-card h3, .case-body h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.045em; line-height: 1.04; text-wrap: balance; }
@@ -166,11 +166,25 @@ body {
   .card-tools { font-size: .9rem; color: var(--primary); margin-top: 1.35rem; font-weight: 500; white-space: pre-wrap; }
   .page-intro { padding-block: 4rem 2.25rem; }
   .page-intro .lead, .invitation .lead { max-width: 60ch; }
-  .filters { display: flex; flex-wrap: wrap; gap: .58rem; margin: 0 0 2rem; }
-  .filters button { padding: .65rem 1rem; font-size: .9rem; font-weight: 500; border-radius: 2rem; border: 1px solid var(--border); }
-  .filters span { font-size: .8rem; margin-left: .25rem; }
-  .filters button:hover { border-color: var(--primary); }
-  .filters button[aria-pressed=true] { background: var(--primary); color: white; border-color: var(--primary); }
+  .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; align-items: end; gap: 1rem 1.35rem; margin-bottom: 2rem; }
+  .filters label { font-weight: 600; font-size: .93rem; }
+  .filter-control { display: block; position: relative; margin-top: .55rem; }
+  .filter-control select { appearance: none; width: 100%; background: var(--card); border: 1px solid #778d84; border-radius: .5rem; padding: .8rem 2.3rem .8rem .95rem; font-weight: 400; font-size: 1rem; cursor: pointer; }
+  .filter-control select:hover { border-color: var(--primary); }
+  .filter-control svg { position: absolute; right: .85rem; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--primary); }
+  .filter-summary { display: flex; align-items: center; justify-content: space-between; gap: 1.65rem; padding-bottom: .2rem; }
+  .filter-summary [role=status] { font-variant-numeric: tabular-nums; font-weight: 500; min-width: 5.6rem; }
+  .filter-summary button { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; color: var(--primary); font-weight: 500; }
+  .filter-summary button:disabled { color: var(--muted-foreground); cursor: default; }
+  .filter-summary button:enabled:hover, .case-topics a:hover { text-decoration: underline; text-underline-offset: .2rem; }
+  .empty-results { border-block: 1px solid var(--border); padding: 2rem 0; }
+  .empty-results h2 { font-size: 1.4rem; font-weight: 600; }
+  .empty-results p { color: var(--muted-foreground); margin-top: .5rem; }
+  .card-topics, .case-topics div { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: baseline; }
+  .card-domain { color: var(--muted-foreground); font-size: .93rem; }
+  .case-topics { display: grid; gap: .4rem; margin-block: 1.4rem 2.3rem; font-size: .94rem; }
+  .case-topics span { color: var(--muted-foreground); min-width: 6rem; }
+  .case-topics a { color: var(--primary); font-weight: 500; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: .2rem; }
   .case { max-width: 66rem; padding-block: 2.25rem 4rem; }
   .case-head { padding: 2.7rem 0; }
   .case-head h1 { margin-top: 1rem; font-size: clamp(2.45rem, 5.5vw, 4.6rem); max-width: 24ch; }
@@ -200,7 +214,7 @@ body {
   .case-body figure img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; border-radius: .65rem; }
   .case-body figcaption { border-top: 1px solid var(--border); padding: .85rem 1rem; font-size: .9rem; line-height: 1.5; }
   .case-body figcaption a { display: inline-flex; align-items: center; gap: .35rem; margin-left: .4rem; }
-  .case-result { border-left: 3px solid var(--primary); padding: 1.25rem 1.45rem; background: var(--brand-wash); margin-bottom: 2.5rem; }
+  .case-result { border-left: 3px solid var(--primary); padding: 1.25rem 1.45rem; background: var(--brand-wash); }
   .case-result p { margin: .5rem 0 0; color: var(--foreground); }
   .case-body h2, #decision { scroll-margin-top: 7rem; }
   .case-body details { margin-top: 2.75rem; border-block: 1px solid var(--border); padding-block: 1.3rem; }
@@ -212,11 +226,13 @@ body {
 button { cursor: pointer; }
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr 1fr; gap: 1.8rem; }
-  .hero .display { font-size: 5vw; }
+  .hero .display { font-size: 4.35vw; }
   .retail-chart > div:first-child { align-items: start; flex-direction: column; }
   .chart-value { gap: .75rem; }
   .chart-value > span { font-size: .77rem; }
   .chart-switch button { padding-inline: .9rem; }
+  .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filter-summary { grid-column: 1 / -1; padding: 0; }
   .case-layout { display: flex; flex-direction: column; gap: 1.75rem; }
   .case-nav { display: flex; flex-wrap: wrap; gap: .8rem 1.35rem; position: static; width: 100%; padding-block: 1rem; }
   .case-nav p { width: 100%; }
@@ -230,7 +246,7 @@ button { cursor: pointer; }
   .contact-link { padding: .54rem .78rem; gap: .25rem; }
   .hero, .works { grid-template-columns: minmax(0, 1fr); }
   .hero { padding-block: 2.5rem; gap: 2.4rem; }
-  .hero .display { font-size: clamp(2.15rem, 10.7vw, 4rem); }
+  .hero .display { font-size: min(8.65vw, 3.6rem); }
   .hero-links { margin-top: 1.45rem; gap: 1.2rem; font-size: .95rem; }
   .introduction { margin-bottom: 1.25rem; }
   .lead { margin-top: 1.1rem; }
@@ -247,8 +263,10 @@ button { cursor: pointer; }
   .case, .page-intro, .case-head { padding-top: 2rem; }
   .case-head { padding-bottom: 1.5rem; }
   .case-body { font-size: 1.04rem; }
-  .filters { gap: .45rem; }
-  .filters button { padding: .58rem .86rem; font-size: .86rem; }
+  .filters { grid-template-columns: minmax(0, 1fr); gap: .9rem; margin-bottom: 1.15rem; }
+  .case-topics span { width: 100%; }
+  .case-topics a { padding-block: .2rem; }
+  .card-topics { gap: .15rem .9rem; }
 }
 @media (max-width: 380px) {
   .shell { width: calc(100% - 2rem); }

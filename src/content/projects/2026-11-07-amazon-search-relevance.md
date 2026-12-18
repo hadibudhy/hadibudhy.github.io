@@ -1,7 +1,11 @@
 ---
 title: "Do brand and color improve search?"
 date: 2026-11-07
-categories: [product analytics, search relevance]
+capabilities:
+  - data-science
+  - data-analytics
+domains:
+  - product-growth
 tags: ["Python","Polars","Ranking","Bootstrap"]
 excerpt: "Across 8,956 queries, the top ten gained 264 exact matches but also 14 irrelevant results. The ranking score improved only slightly."
 problem: "A search team can add catalog fields to its ranking score, but each field adds processing and maintenance. I tested whether metadata helps beyond title matching."
@@ -10,12 +14,9 @@ decision: "Review failed searches before testing the ranking change with shopper
 featured: false
 published: true
 kind: completed
-artifactLabel: Product analytics
 codePath: tree/master/projects/growth-analytics/05-amazon-search-relevance
 caseId: amazon-search-relevance
-primaryTrack: product-analytics
-secondaryTracks: []
-displayOrder: 6
+displayOrder: 7
 evidenceManifest: /data/evidence/amazon-search-ranking.json
 evidenceVisuals:
   - /images/amazon-esci-label-distribution.png

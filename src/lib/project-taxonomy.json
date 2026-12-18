@@ -1,0 +1,18 @@
+{
+  "capabilities": {
+    "data-engineering": "Data engineering",
+    "analytics-engineering": "Analytics engineering",
+    "business-intelligence": "Business intelligence",
+    "data-analytics": "Data analytics",
+    "data-science": "Data science",
+    "applied-ai": "Applied AI & automation"
+  },
+  "domains": {
+    "product-growth": "Product & growth",
+    "marketing-customer": "Marketing & customer",
+    "finance-commercial": "Finance & commercial",
+    "operations": "Operations",
+    "risk-fraud": "Risk & fraud",
+    "public-policy": "Public policy & education"
+  }
+}
