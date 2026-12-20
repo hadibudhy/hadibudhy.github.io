@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "caseId": "emergency-care",
+  "status": "verified",
+  "source": {
+    "publisher": "Public Health Scotland",
+    "name": "Weekly A&E Activity and Waiting Times",
+    "url": "https://www.opendata.nhs.scot/dataset/weekly-accident-and-emergency-activity-and-waiting-times",
+    "license": "UK Open Government Licence",
+    "sha256": "276ec8312401545c5365d5545de83f788e0fd8e962785095cdb4c2ca13ba9d12",
+    "rows": 43904,
+    "grain": "Week ending, treatment location and attendance category. See the historical key exception.",
+    "analysisPeriod": [
+      "2023-12-03",
+      "2026-12-06"
+    ]
+  },
+  "validation": {
+    "checks": [
+      "Source digest, raw dimensions, nulls, nested thresholds and four-hour reconciliation",
+      "Exactly 30 complete sites for 158 consecutive weeks",
+      "Midpoint contributions reconcile to observed increases",
+      "26 non-overlapping forecast periods with a two-week gap"
+    ],
+    "metricsFile": "/data/emergency-care-metrics.json",
+    "metricsSha256": "9c85c94b8c120c18b995d09020bd7bcb98e5bc9883bb285723202fadc6edc103",
+    "analysisHashes": {
+      "analyze.py": "e05e8104b06b306d4fb91bede77d7529dbf9c1b5d5245f6c62cce06bd81ce332",
+      "publish.py": "5951635e99febe76b0d225f4ec9b247a0380d8377ca4df18c976a1220dff04a1",
+      "PLAN.md": "a9cf60481a87d0b9af503b4431e7478ab90c747611be81c299edc914c2c9b7bf"
+    }
+  },
+  "artifacts": [
+    "/images/emergency-care-bands.png",
+    "/images/emergency-care-drivers.png",
+    "/images/emergency-care-forecast.png"
+  ],
+  "artifactHashes": {
+    "/images/emergency-care-bands.png": "cf5b1bfe5771153d21d51c27afd38b3e3419accc3ac208b4a6c40cfce0f199ae",
+    "/images/emergency-care-drivers.png": "fed29022bdfdaec51326f688858b71b14211552c01c0aac46dd5f67f628562e0",
+    "/images/emergency-care-forecast.png": "4a57d5d28ea28cfc3058aeb1201129ba88387dd2584f52edccb050194214713e"
+  },
+  "evidenceBoundary": "Historical analysis of aggregate emergency attendance durations. No individual outcomes, staffing effects, intervention or realized savings."
+}

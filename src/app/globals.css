@@ -353,3 +353,33 @@ button { cursor: pointer; }
   .profile-links { column-gap: 1rem; }
   .capacity button { font-size: .82rem; padding-inline: .25rem; }
 }
+
+/* Each lead study spans the homepage grid. The library retains equal-size cards. */
+.lead-project img { display: block; width: 100%; border-radius: .45rem; margin-top: 1.3rem; }
+@media (min-width: 761px) {
+  .lead-project { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+  .lead-project img { grid-column: 2; grid-row: 1 / 6; align-self: center; margin-top: 0; }
+}
+.quota-toggle { display: flex; gap: .7rem; align-items: center; cursor: pointer; font-weight: 500; }
+.quota-toggle input { width: 1.2rem; height: 1.2rem; accent-color: var(--primary); flex-shrink: 0; }
+.coverage-scale, .coverage-method > div { display: flex; justify-content: space-between; gap: .5rem; }
+.coverage-scale { margin-top: 1.55rem; font-size: .86rem; color: var(--muted-foreground); border-bottom: 1px solid var(--border); padding-bottom: .5rem; }
+.coverage-method { margin-block: 1.1rem; }
+.coverage-method > div:last-child { color: var(--muted-foreground); font-size: .9rem; }
+.coverage-track { background: var(--muted); height: .85rem; margin-block: .45rem; border-radius: .2rem; }
+.coverage-track span { display: block; background: var(--primary); border-radius: inherit; }
+.coverage-method + .coverage-method .coverage-track span { background: #225b73; }
+.coverage-tradeoff { padding: .9rem 1rem; background: var(--brand-wash); border-radius: .45rem; }
+@media (max-width: 390px) {
+  .coverage-method > div:last-child, .coverage-scale { font-size: .8rem; }
+}
+
+.wait-year { display:grid; grid-template-columns: 1fr auto 4.4rem; gap:.6rem; padding:.65rem 0; border-bottom:1px solid var(--border); }
+.wait-year span:last-child { text-align:right; }
+.wait-split { height:1rem; border-radius:.2rem; overflow:hidden; background:#b45435; }
+.wait-split span { display:block; height:100%; background:#225b73; }
+.wait-key { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.25rem; margin-top:.4rem; font-weight:500; font-size:.9rem; }
+@media (max-width: 420px) {
+  .wait-year { font-size:.9rem; gap:.25rem; grid-template-columns: 1fr auto 3.3rem; }
+  .wait-key { font-size:.8rem; }
+}

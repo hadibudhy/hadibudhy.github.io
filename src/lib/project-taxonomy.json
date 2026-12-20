@@ -11,7 +11,9 @@
     "product-growth": "Product & growth",
     "marketing-customer": "Marketing & customer",
     "finance-commercial": "Finance & commercial",
+    "healthcare": "Healthcare",
     "operations": "Operations",
+    "supply-chain": "Supply chain",
     "risk-fraud": "Risk & fraud",
     "public-policy": "Public policy & education"
   }

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Capability, Domain, ProjectMeta } from "@/lib/mdx";
@@ -10,11 +11,12 @@ interface ProjectCardProps {
   meta: CardInfo;
   capability?: Capability;
   domain?: Domain;
+  cover?: string;
 }
 
-export function ProjectCard({ slug, meta, capability, domain }: ProjectCardProps) {
+export function ProjectCard({ slug, meta, capability, domain, cover }: ProjectCardProps) {
   return (
-    <article className="project-card">
+    <article className={cover ? "project-card lead-project" : "project-card"}>
       <div className="flex items-start justify-between gap-3">
         <div className="card-topics">
           <span className="section-kicker">{taxonomy.capabilities[capability ?? meta.capabilities[0]]}</span>
@@ -26,6 +28,7 @@ export function ProjectCard({ slug, meta, capability, domain }: ProjectCardProps
       <p className="card-result">{meta.result}</p>
       <p className="card-decision"><strong>Recommendation</strong> {meta.decision}</p>
       <p className="card-tools">{meta.tags.join("  ·  ")}</p>
+      {cover && <Image src={cover} width={960} height={540} alt="" />}
     </article>
   );
 }

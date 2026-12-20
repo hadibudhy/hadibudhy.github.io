@@ -32,9 +32,9 @@ export default function Home() {
           <h2 className="section-title">Selected work</h2>
           <Link prefetch={false} className="text-link" href="/projects/">All {projects.length} projects <ArrowRight size={18} aria-hidden="true" /></Link>
         </div>
-        <p className="work-intro">Explore how I test data pipelines, compare fraud models, analyze sales and measure campaign lift using public data.</p>
+        <p className="work-intro">Explore how I forecast stockouts, analyze emergency care, test pipelines and evaluate business decisions using public data.</p>
         <div className="works">
-          {projects.filter(p => p.meta.featured).map(({ slug, meta }) => <ProjectCard key={slug} slug={slug} meta={meta} />)}
+          {projects.filter(p => p.meta.featured).map(({ slug, meta }) => <ProjectCard key={slug} slug={slug} meta={meta} cover={["fresh-retail", "emergency-care"].includes(meta.caseId) ? meta.teaser : undefined} />)}
         </div>
       </section>
 

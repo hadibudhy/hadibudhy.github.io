@@ -1,0 +1,484 @@
+{
+  "sourceSha256": "276ec8312401545c5365d5545de83f788e0fd8e962785095cdb4c2ca13ba9d12",
+  "rawRows": 43904,
+  "analysisRows": 4740,
+  "start": "2023-12-03",
+  "end": "2026-12-06",
+  "sites": 30,
+  "fields": [
+    "NumberOfAttendancesEpisode",
+    "NumberWithin4HoursEpisode",
+    "NumberOver4HoursEpisode",
+    "NumberOver8HoursEpisode",
+    "NumberOver12HoursEpisode"
+  ],
+  "years": [
+    {
+      "firstWeek": "2024-12-15",
+      "lastWeek": "2025-12-07",
+      "totals": [
+        1363284,
+        869604,
+        493680,
+        174652,
+        75915
+      ],
+      "forecast": {
+        "seasonal": {
+          "wape": 12.23647,
+          "bias": -2.03472,
+          "mae": 154.895
+        },
+        "annualRate": {
+          "wape": 10.18605,
+          "bias": -1.34672,
+          "mae": 128.94
+        },
+        "recent": {
+          "wape": 10.78249,
+          "bias": -0.71808,
+          "mae": 136.49
+        },
+        "oracleVolume": {
+          "wape": 10.43455,
+          "bias": -0.8954,
+          "mae": 132.085
+        },
+        "paired": {
+          "interval": [
+            -0.2752,
+            1.6119
+          ],
+          "sitesBetter": 9,
+          "periodsBetter": 7
+        },
+        "periods": [
+          {
+            "observed": 41813,
+            "seasonal": 5026.0,
+            "annualRate": 4976.9042,
+            "recent": 3967.5,
+            "oracleVolume": 6487.5528
+          },
+          {
+            "observed": 35615,
+            "seasonal": 3429.0,
+            "annualRate": 2102.2551,
+            "recent": 5073.5,
+            "oracleVolume": 2645.016
+          },
+          {
+            "observed": 37186,
+            "seasonal": 2882.0,
+            "annualRate": 2860.478,
+            "recent": 3568.5,
+            "oracleVolume": 2418.1243
+          },
+          {
+            "observed": 35505,
+            "seasonal": 4888.0,
+            "annualRate": 3991.5346,
+            "recent": 4017.0,
+            "oracleVolume": 3975.5258
+          },
+          {
+            "observed": 35839,
+            "seasonal": 5169.0,
+            "annualRate": 3566.8866,
+            "recent": 3366.0,
+            "oracleVolume": 3632.7382
+          },
+          {
+            "observed": 36103,
+            "seasonal": 3921.0,
+            "annualRate": 4600.0594,
+            "recent": 4241.0,
+            "oracleVolume": 4697.8867
+          },
+          {
+            "observed": 37018,
+            "seasonal": 4331.0,
+            "annualRate": 4167.6884,
+            "recent": 3947.5,
+            "oracleVolume": 3866.7846
+          },
+          {
+            "observed": 35267,
+            "seasonal": 5346.0,
+            "annualRate": 6398.6751,
+            "recent": 4411.0,
+            "oracleVolume": 5627.3668
+          },
+          {
+            "observed": 37452,
+            "seasonal": 6207.0,
+            "annualRate": 4530.6945,
+            "recent": 3819.5,
+            "oracleVolume": 4677.8093
+          },
+          {
+            "observed": 39745,
+            "seasonal": 5181.0,
+            "annualRate": 2923.8782,
+            "recent": 4873.0,
+            "oracleVolume": 3085.882
+          },
+          {
+            "observed": 40545,
+            "seasonal": 3363.0,
+            "annualRate": 2987.6997,
+            "recent": 4538.0,
+            "oracleVolume": 3177.5863
+          },
+          {
+            "observed": 40545,
+            "seasonal": 4999.0,
+            "annualRate": 2737.2445,
+            "recent": 3015.5,
+            "oracleVolume": 3170.6381
+          },
+          {
+            "observed": 41047,
+            "seasonal": 5667.0,
+            "annualRate": 4442.4946,
+            "recent": 4393.0,
+            "oracleVolume": 4050.3852
+          }
+        ]
+      }
+    },
+    {
+      "firstWeek": "2025-12-14",
+      "lastWeek": "2026-12-06",
+      "totals": [
+        1399716,
+        853810,
+        545906,
+        206786,
+        92504
+      ],
+      "forecast": {
+        "seasonal": {
+          "wape": 14.97987,
+          "bias": -9.56685,
+          "mae": 209.682
+        },
+        "annualRate": {
+          "wape": 10.50566,
+          "bias": -5.58785,
+          "mae": 147.054
+        },
+        "recent": {
+          "wape": 9.87459,
+          "bias": -2.34143,
+          "mae": 138.221
+        },
+        "oracleVolume": {
+          "wape": 9.80756,
+          "bias": -5.29963,
+          "mae": 137.282
+        },
+        "paired": {
+          "interval": [
+            -1.6069,
+            0.5083
+          ],
+          "sitesBetter": 17,
+          "periodsBetter": 8
+        },
+        "periods": [
+          {
+            "observed": 35273,
+            "seasonal": 7708.0,
+            "annualRate": 4643.1586,
+            "recent": 5372.5,
+            "oracleVolume": 3311.9795
+          },
+          {
+            "observed": 40068,
+            "seasonal": 5243.0,
+            "annualRate": 3080.0994,
+            "recent": 3338.5,
+            "oracleVolume": 3761.3147
+          },
+          {
+            "observed": 39267,
+            "seasonal": 5079.0,
+            "annualRate": 4744.3635,
+            "recent": 3644.5,
+            "oracleVolume": 4298.706
+          },
+          {
+            "observed": 40059,
+            "seasonal": 5572.0,
+            "annualRate": 5361.5162,
+            "recent": 3194.0,
+            "oracleVolume": 3314.1556
+          },
+          {
+            "observed": 40415,
+            "seasonal": 5632.0,
+            "annualRate": 4128.2826,
+            "recent": 3363.5,
+            "oracleVolume": 2957.4842
+          },
+          {
+            "observed": 41462,
+            "seasonal": 7019.0,
+            "annualRate": 4088.7131,
+            "recent": 3689.0,
+            "oracleVolume": 3512.8484
+          },
+          {
+            "observed": 41579,
+            "seasonal": 5897.0,
+            "annualRate": 3999.4969,
+            "recent": 4870.5,
+            "oracleVolume": 3783.2209
+          },
+          {
+            "observed": 39791,
+            "seasonal": 5870.0,
+            "annualRate": 3484.0657,
+            "recent": 3343.5,
+            "oracleVolume": 3311.5241
+          },
+          {
+            "observed": 41779,
+            "seasonal": 6103.0,
+            "annualRate": 2976.4671,
+            "recent": 2954.5,
+            "oracleVolume": 3107.8905
+          },
+          {
+            "observed": 45768,
+            "seasonal": 6767.0,
+            "annualRate": 5395.9229,
+            "recent": 6151.0,
+            "oracleVolume": 4174.2367
+          },
+          {
+            "observed": 46506,
+            "seasonal": 6939.0,
+            "annualRate": 5148.7841,
+            "recent": 4909.5,
+            "oracleVolume": 5120.6484
+          },
+          {
+            "observed": 45342,
+            "seasonal": 5767.0,
+            "annualRate": 3680.3937,
+            "recent": 4268.0,
+            "oracleVolume": 4810.8385
+          },
+          {
+            "observed": 48597,
+            "seasonal": 8180.0,
+            "annualRate": 6619.7719,
+            "recent": 4807.0,
+            "oracleVolume": 8075.2366
+          }
+        ]
+      }
+    }
+  ],
+  "drivers": {
+    "NumberOver4HoursEpisode": {
+      "volume": 14098.5112,
+      "rate": 38127.4888,
+      "change": 52226,
+      "sitesRateUp": 24,
+      "sitesRateDown": 6
+    },
+    "NumberOver8HoursEpisode": {
+      "volume": 5182.4532,
+      "rate": 26951.5468,
+      "change": 32134,
+      "sitesRateUp": 25,
+      "sitesRateDown": 5
+    },
+    "NumberOver12HoursEpisode": {
+      "volume": 2261.7506,
+      "rate": 14327.2494,
+      "change": 16589,
+      "sitesRateUp": 23,
+      "sitesRateDown": 7
+    }
+  },
+  "byPriorVolume": {
+    "smaller": {
+      "drivers": {
+        "volume": 2286.0951,
+        "rate": 6290.9049,
+        "change": 8577,
+        "sitesRateUp": 12,
+        "sitesRateDown": 3
+      },
+      "forecast": {
+        "seasonal": {
+          "wape": 17.3388,
+          "bias": -9.63491,
+          "mae": 79.154
+        },
+        "annualRate": {
+          "wape": 12.19173,
+          "bias": -4.41103,
+          "mae": 55.657
+        },
+        "recent": {
+          "wape": 11.44293,
+          "bias": -1.59571,
+          "mae": 52.238
+        },
+        "oracleVolume": {
+          "wape": 11.25179,
+          "bias": -3.97721,
+          "mae": 51.366
+        }
+      }
+    },
+    "larger": {
+      "drivers": {
+        "volume": 11812.4161,
+        "rate": 31836.5839,
+        "change": 43649,
+        "sitesRateUp": 12,
+        "sitesRateDown": 3
+      },
+      "forecast": {
+        "seasonal": {
+          "wape": 14.52025,
+          "bias": -9.55359,
+          "mae": 340.21
+        },
+        "annualRate": {
+          "wape": 10.17715,
+          "bias": -5.81714,
+          "mae": 238.451
+        },
+        "recent": {
+          "wape": 9.56902,
+          "bias": -2.48673,
+          "mae": 224.203
+        },
+        "oracleVolume": {
+          "wape": 9.52617,
+          "bias": -5.55729,
+          "mae": 223.199
+        }
+      }
+    }
+  },
+  "sensitivity": {
+    "gap2_window4_over4": {
+      "seasonal": {
+        "wape": 14.97987,
+        "bias": -9.56685,
+        "mae": 209.682
+      },
+      "annualRate": {
+        "wape": 10.51506,
+        "bias": -5.43925,
+        "mae": 147.185
+      },
+      "recent": {
+        "wape": 10.29958,
+        "bias": -1.81936,
+        "mae": 144.169
+      },
+      "oracleVolume": {
+        "wape": 9.80756,
+        "bias": -5.29963,
+        "mae": 137.282
+      }
+    },
+    "gap2_window13_over4": {
+      "seasonal": {
+        "wape": 14.97987,
+        "bias": -9.56685,
+        "mae": 209.682
+      },
+      "annualRate": {
+        "wape": 10.65688,
+        "bias": -5.82355,
+        "mae": 149.171
+      },
+      "recent": {
+        "wape": 9.4989,
+        "bias": -3.12066,
+        "mae": 132.962
+      },
+      "oracleVolume": {
+        "wape": 9.80756,
+        "bias": -5.29963,
+        "mae": 137.282
+      }
+    },
+    "gap4_window8_over4": {
+      "seasonal": {
+        "wape": 14.97987,
+        "bias": -9.56685,
+        "mae": 209.682
+      },
+      "annualRate": {
+        "wape": 10.76944,
+        "bias": -5.96364,
+        "mae": 150.746
+      },
+      "recent": {
+        "wape": 10.32659,
+        "bias": -2.80772,
+        "mae": 144.547
+      },
+      "oracleVolume": {
+        "wape": 9.96999,
+        "bias": -5.53623,
+        "mae": 139.556
+      }
+    },
+    "gap2_window8_over8": {
+      "seasonal": {
+        "wape": 24.72508,
+        "bias": -15.53974,
+        "mae": 131.097
+      },
+      "annualRate": {
+        "wape": 19.3874,
+        "bias": -9.54819,
+        "mae": 102.796
+      },
+      "recent": {
+        "wape": 17.00792,
+        "bias": -3.6487,
+        "mae": 90.179
+      },
+      "oracleVolume": {
+        "wape": 19.48652,
+        "bias": -9.25485,
+        "mae": 103.322
+      }
+    },
+    "gap2_window8_over12": {
+      "seasonal": {
+        "wape": 31.53701,
+        "bias": -17.93328,
+        "mae": 74.803
+      },
+      "annualRate": {
+        "wape": 28.2788,
+        "bias": -10.63656,
+        "mae": 67.074
+      },
+      "recent": {
+        "wape": 26.09941,
+        "bias": -4.31008,
+        "mae": 61.905
+      },
+      "oracleVolume": {
+        "wape": 29.12919,
+        "bias": -10.36522,
+        "mae": 69.091
+      }
+    }
+  }
+}

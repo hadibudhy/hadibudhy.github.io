@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "caseId": "fresh-retail",
+  "status": "verified",
+  "source": {
+    "name": "FreshRetailNet-50K",
+    "publisher": "Dingdong-Inc",
+    "url": "https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K",
+    "paper": "https://arxiv.org/abs/2505.16319",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Dingdong-Inc and Wang et al. (2025). Derived weekly rankings, forecasts and graphics by Hadi Budhy.",
+    "revision": "c374e85975c82816c495acfa904cc55ab14a47d3",
+    "accessed": "2026-12-18",
+    "sha256": {
+      "train": "6706832db892bbae4969c19d87e07975d2543d2ba7d7d4756360654785de5a3d",
+      "eval": "1b118840664280c6b88bffc84c80ee1f54c05d911e354b7599e5da10995e960e"
+    },
+    "period": "2024-03-28 to 2024-07-02",
+    "grain": "One store, product and date with 24 hourly slots",
+    "rows": 4850000,
+    "publicDataOnly": true
+  },
+  "validation": {
+    "checks": [
+      "Pinned source hashes and identical store-product panel across both splits",
+      "Complete calendar, category and store mappings, binary flags, nulls and finite numeric inputs",
+      "Hourly sales sum to each daily value and flags in slots 6 through 21 match the source count",
+      "Four rolling development weeks and a subsequent publisher evaluation week",
+      "Independent SQL reconstruction of final-week rule scores, rankings, quotas and sales errors",
+      "Paired cluster resampling by store and separately by product with fixed review lists"
+    ],
+    "duckdb": "1.5.4",
+    "matplotlib": "3.11.0",
+    "metricsFile": "/data/fresh-retail-metrics.json",
+    "metricsSha256": "3f001e777dc7e1db8cf393bd9ecc9e9d4c0bbea8298217d78f3a2b59f35f1e5c",
+    "analysisHashes": {
+      "PLAN.md": "4f982e4f9bdd20ab400bec6f2cf7a13e775c882562b057df066264674d6b79b1",
+      "prepare.py": "cc40032b149e8b5af8767c9f2b258eb9881b1a38be74bacec77d8e9a41dc50e4",
+      "analyze.py": "ee2c59afe529626c488c0478e1b958cf61fc9f2d089967174a3e0e4e68ddb052",
+      "check.sql": "9eba149270d524800485bcc6819fd2300927c6c218be0ec8ccf9251c87e431c8",
+      "check.py": "9f8f71bd235baa6dbe218b87fc2c3de2c9982aad05f1d036076cc0ceb3ef24e9",
+      "publish.py": "74e0e8067349407575dc5fcee6d2aa59af322fd46d38533af59da6c15e50f0ad"
+    }
+  },
+  "artifacts": [
+    "/images/fresh-retail-timing.png",
+    "/images/fresh-retail-uncertainty.png",
+    "/images/fresh-retail-sales-error.png"
+  ],
+  "artifactHashes": {
+    "/images/fresh-retail-timing.png": "89d8954d463a20cff438e115b461457d24fcc8babdec8da58e3ed473c286e836",
+    "/images/fresh-retail-uncertainty.png": "9d4610c7cdb64a7b7481e63a69977fb07926da32f927f158cdfea4448310cadf",
+    "/images/fresh-retail-sales-error.png": "5d2954116094cd3eb117afe47bf3028ff141935015bce534f7edbc9e464593a6"
+  },
+  "evidenceBoundary": "Offline coverage of flagged hours on partially flagged days and error on normalized observed sales. No measured prevented stockouts, recovered demand, waste, profit or deployment."
+}

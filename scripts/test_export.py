@@ -199,13 +199,60 @@ def interact(page, origin):
     print("Keyboard, navigation, filters and all 36 monthly values passed at both widths.")
 
 
+def healthcare(page, origin):
+    for width in WIDTHS:
+        page.set_viewport_size({"width":width, "height":900})
+        page.goto(origin + "/projects/?domain=healthcare", wait_until="networkidle")
+        expect(page.locator(".project-card")).to_have_count(1)
+        page.locator(".project-card a").click()
+        page.wait_for_url(origin+"/projects/2026-12-20-emergency-care/")
+        page.locator("a[href='#wait-drivers']").click()
+        for hour,total,share in [(4,"52,226","73.0%"),(8,"32,134","83.9%"),(12,"16,589","86.4%")]:
+            button = page.get_by_role("button",name=f"Over {hour}h",exact=True)
+            button.press("Enter")
+            expect(button).to_have_attribute("aria-pressed","true")
+            expect(page.locator(".wait-tool")).to_contain_text(total)
+            expect(page.locator(".wait-tool")).to_contain_text(share)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    print("Healthcare filter and all three thresholds passed at five widths.")
+
+
+def fresh_review(page, origin):
+    final = json.loads((OUT / "data/fresh-retail-metrics.json").read_text())["final"]
+    for width in WIDTHS:
+        page.set_viewport_size({"width": width, "height": 850})
+        page.goto(origin + "/", wait_until="networkidle")
+        page.locator('.lead-project a[href*="fresh-retail"]').click()
+        page.wait_for_url(origin + "/projects/2026-12-19-fresh-retail-stockouts/")
+        page.locator('a[href="#review-capacity"]').click()
+        local = page.get_by_role("checkbox", name="Allocate reviews by store assortment size")
+        expect(local).to_be_checked()
+        for size in (2500,5000,10000):
+            button = page.get_by_role("button", name=f"{size:,}", exact=True)
+            button.press("Enter")
+            expect(button).to_have_attribute("aria-pressed", "true")
+            for names in [("quota","localModel"),("partial28","model")]:
+                for index, key in enumerate(names):
+                    expected = final["capacities"][str(size)][key]
+                    method = page.locator(".coverage-method").nth(index)
+                    expect(method).to_contain_text(f"{expected['hours']:,} flagged hours")
+                    expect(method).to_contain_text(f"{expected['hours'] / final['targetHours']:.2%}")
+                    expect(method).to_contain_text(f"{expected['stores']} stores")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                local.press("Space")
+        page.goto(origin + "/projects/?domain=supply-chain", wait_until="networkidle")
+        expect(page.locator(".project-card")).to_have_count(1)
+        expect(page.locator(".project-card a")).to_have_attribute("href", "/projects/2026-12-19-fresh-retail-stockouts/")
+    print("FreshRetailNet flagship, supply-chain filter and six review scenarios passed at five widths.")
+
+
 def hiring_paths(page, origin):
     comparison = json.loads((OUT / "data/retail-account-comparison.json").read_text())
     for width in (320, 390, 1440):
         page.set_viewport_size({"width": width, "height": 890})
         page.goto(origin + "/", wait_until="networkidle")
         assert page.locator(".project-card .section-kicker").all_text_contents() == [
-            "Data engineering", "Data science", "Business intelligence", "Data analytics"
+            "Data analytics", "Data science", "Data engineering", "Data science", "Business intelligence", "Data analytics"
         ]
         assert "From data engineering to data science." == " ".join(page.locator("h1").inner_text().split())
         assert page.locator('meta[property="og:title"]').get_attribute("content") == page.title()
@@ -263,6 +310,10 @@ def touch(browser, origin):
     expect(page.get_by_role("combobox", name="Technical capability")).to_have_value("business-intelligence")
     page.get_by_role("button", name="Reset filters").tap()
     page.wait_for_url(origin + "/projects/")
+    page.goto(origin + "/projects/2026-12-19-fresh-retail-stockouts/", wait_until="networkidle")
+    page.get_by_role("button", name="10,000", exact=True).tap()
+    page.locator(".quota-toggle").tap()
+    expect(page.locator(".coverage-method").first).to_contain_text("220,960 flagged hours")
     page.close()
     print("Touch selection and navigation passed.")
 
@@ -288,6 +339,8 @@ def main():
             check_routes(page, origin, errors)
             interact(page, origin)
             hiring_paths(page, origin)
+            fresh_review(page, origin)
+            healthcare(page, origin)
             touch(browser, origin)
         finally:
             browser.close()

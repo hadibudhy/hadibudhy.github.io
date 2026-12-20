@@ -4,7 +4,7 @@
 
 Help a hiring manager answer two questions in the same library. Which technical work can Hadi demonstrate? Which business problems has he examined? Keep the homepage focused on end-to-end data work and the case pages focused on a decision.
 
-The current library has 13 published projects. Each card uses one discipline even when the code and analysis demonstrate several capabilities. The Markdown also has separate category and track fields that can disagree with the card. Replace these overlapping classifications with two lists per study. Keep method and tool tags separate.
+The library had 13 published projects at planning time. Each card uses one discipline even when the code and analysis demonstrate several capabilities. The Markdown also has separate category and track fields that can disagree with the card. Replace these overlapping classifications with two lists per study. Keep method and tool tags separate.
 
 This change preserves the four featured studies, current order, URLs, evidence files, calculations, charts and interview contacts. Do not add a résumé or publish private review material. Use the existing Next.js static export. No database, search service or additional client library is needed.
 
@@ -56,13 +56,21 @@ This change preserves the four featured studies, current order, URLs, evidence f
 
 Run `python scripts/verify_published_evidence.py`, `npm run lint`, `npm run build`, `npx tsc --noEmit --incremental false` and `python scripts/test_export.py`. Compare rendered results to the classifications across all permutations. Check 320, 390, 768, 1024 and 1440 pixel layouts. Inspect desktop and phone screenshots, including long labels and empty results. Keep the work local for review.
 
+## Update · FreshRetailNet-50K
+
+The [stockout review study](../projects/fresh-retail/README.md) adds a fourteenth case and activates Supply chain alongside Operations. It covers data science, data analytics, data engineering and business intelligence. Inventory optimization remains open because costs, deliveries and verified balances are unavailable.
+
+## Update · Emergency care
+
+[Emergency department planning](../projects/emergency-care/README.md) adds a fifteenth study and activates Healthcare alongside Operations. The project covers demand and duration planning. Staffing optimization would need additional operational records.
+
 ## Next studies, in priority order
 
 These are potential studies. No result or project count is attributed to them.
 
 1. **Operations and supply chain.** Choose replenishment policies using historical demand, lead times and stock availability. Compare a seasonal baseline with a forecast on rolling windows. Measure stockouts, holding cost and forecast errors. Require inventory history before interpreting sales as demand.
 2. **People and HR.** Use an appropriate anonymized or synthetic workforce dataset. Compare aggregate exit rates at equal time at risk. Check tenure mix, minimum group sizes and uncertainty. Keep the decision at the program level and avoid individual employment recommendations.
-3. **Healthcare and public policy.** Study appointment access with properly licensed, de-identified data. Compare waiting times by service and reporting coverage. Account for case mix and missing appointments before proposing scheduling changes.
+3. **Healthcare and public policy follow-up.** Study appointment access with properly licensed, de-identified data. Compare waiting times by service and reporting coverage. Account for case mix and missing appointments before proposing scheduling changes.
 4. **Pricing and financial planning.** Test demand and margin scenarios with price, units, costs and promotion history. Separate descriptive associations from causal price effects. Compare forecasts with a simple baseline over subsequent periods.
 
 Add a new category only with a completed case, an inspectable source, reproducible measures, a decision owner, a stated limitation and an evaluation plan.

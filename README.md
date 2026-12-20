@@ -4,6 +4,14 @@
 
 My independent projects span data engineering, business intelligence, experimentation and data science. I use public data and synthetic examples to test pipelines, build reporting tables, compare models and explain business decisions. The site is built with Next.js App Router, TypeScript, Tailwind CSS, and Markdown case studies.
 
+## Featured healthcare study
+
+[Emergency department planning](projects/emergency-care/README.md) compares changes in the number and duration of unplanned visits across 30 Scottish sites. The [case study](src/content/projects/2026-12-20-emergency-care.md) includes three wait thresholds and a four-week forecasting backtest.
+
+## Featured supply-chain study
+
+[FreshRetailNet-50K](projects/fresh-retail/README.md) compares central and local review lists, a boosted forecast and four simple ranking rules on 50,000 store–product pairs. The [study](src/content/projects/2026-12-19-fresh-retail-stockouts.md) distinguishes historical coverage from prevented stockouts. The [review notebook](projects/fresh-retail/review.ipynb) rechecks the published results without requiring raw files.
+
 ## Architecture
 
 ```mermaid
@@ -62,7 +70,7 @@ The funnel uses the user ID and session ID pair as its session key. The CI seed 
 
 The workflow in `.github/workflows/nextjs.yml` installs the analytics dependencies, tests the loaders, published arithmetic and ComplaintFlow service, builds dbt models and tests from committed CI seeds, verifies published evidence, lints the site, and builds the static export.
 
-`scripts/verify_published_evidence.py` checks that published studies have valid manifests, required source/provenance fields, matching artifact lists, present chart files, and matching chart hashes. The [published-result tests](analytics/tests/test_published_results.py) check the arithmetic for all 13 live studies. CI does not redownload every raw source or recalculate every published case-study result. The manifests retain source hashes and evidence boundaries so readers can see the source snapshot and limits behind each result.
+`scripts/verify_published_evidence.py` checks that published studies have valid manifests, required source/provenance fields, matching artifact lists, present chart files, and matching chart hashes. The [published-result tests](analytics/tests/) check the arithmetic for all 15 studies. CI does not redownload every raw source or recalculate every published case-study result. The manifests retain source hashes and evidence boundaries so readers can see the source snapshot and limits behind each result.
 
 ## Develop locally
 
