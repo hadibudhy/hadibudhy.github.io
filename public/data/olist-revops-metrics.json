@@ -1,0 +1,723 @@
+{
+  "audit": {
+    "leads": 8000,
+    "wins": 842,
+    "orders": 99441,
+    "items": 112650,
+    "unmatchedSource": 60,
+    "unknownSource": 1099,
+    "linkedSellers": 380,
+    "linkedOrders": 4512,
+    "linkedLines": 5044,
+    "negativeLag": 1,
+    "excludedWithinPeriod": 1,
+    "lateWins": 17,
+    "lastWin": "2018-11-14 18:04:19",
+    "lastOrder": "2018-10-17 17:30:18",
+    "lastDeliveredPurchase": "2018-08-29 15:00:37"
+  },
+  "overall": {
+    "leads": 5997,
+    "wins": 543,
+    "d14": {
+      "active": 34,
+      "cents": 1356659,
+      "maxCents": 288980
+    },
+    "d30": {
+      "active": 95,
+      "cents": 5327406,
+      "maxCents": 1597842
+    },
+    "d60": {
+      "active": 178,
+      "cents": 17087819,
+      "maxCents": 3968189
+    },
+    "any30": {
+      "active": 97,
+      "cents": 5574655,
+      "maxCents": 1610731
+    }
+  },
+  "focus": {
+    "leads": 3968,
+    "wins": 333,
+    "d14": {
+      "active": 21,
+      "cents": 505678,
+      "maxCents": 108760
+    },
+    "d30": {
+      "active": 60,
+      "cents": 2000743,
+      "maxCents": 250500
+    },
+    "d60": {
+      "active": 116,
+      "cents": 9145691,
+      "maxCents": 1849490
+    },
+    "any30": {
+      "active": 62,
+      "cents": 2024103,
+      "maxCents": 253090
+    }
+  },
+  "weights": [
+    0.1875,
+    0.16607862903225806,
+    0.18649193548387097,
+    0.23840725806451613,
+    0.22152217741935484
+  ],
+  "channels": {
+    "organic_search": {
+      "leads": 1735,
+      "wins": 174,
+      "d14": {
+        "active": 14,
+        "cents": 267444,
+        "maxCents": 48900
+      },
+      "d30": {
+        "active": 33,
+        "cents": 708453,
+        "maxCents": 65580
+      },
+      "d60": {
+        "active": 55,
+        "cents": 4626748,
+        "maxCents": 1849490
+      },
+      "any30": {
+        "active": 35,
+        "cents": 729223,
+        "maxCents": 65580
+      },
+      "early": {
+        "leads": 1042,
+        "wins": 100,
+        "d14": {
+          "active": 6,
+          "cents": 84856,
+          "maxCents": 29180
+        },
+        "d30": {
+          "active": 15,
+          "cents": 226765,
+          "maxCents": 48900
+        },
+        "d60": {
+          "active": 26,
+          "cents": 2834151,
+          "maxCents": 1849490
+        },
+        "any30": {
+          "active": 17,
+          "cents": 247535,
+          "maxCents": 54890
+        }
+      },
+      "late": {
+        "leads": 693,
+        "wins": 74,
+        "d14": {
+          "active": 8,
+          "cents": 182588,
+          "maxCents": 48900
+        },
+        "d30": {
+          "active": 18,
+          "cents": 481688,
+          "maxCents": 65580
+        },
+        "d60": {
+          "active": 29,
+          "cents": 1792597,
+          "maxCents": 242330
+        },
+        "any30": {
+          "active": 18,
+          "cents": 481688,
+          "maxCents": 65580
+        }
+      },
+      "months": [
+        {
+          "leads": 412,
+          "wins": 38,
+          "d14": {
+            "active": 4,
+            "cents": 56967,
+            "maxCents": 29180
+          },
+          "d30": {
+            "active": 7,
+            "cents": 81747,
+            "maxCents": 29180
+          },
+          "d60": {
+            "active": 10,
+            "cents": 2128122,
+            "maxCents": 1849490
+          },
+          "any30": {
+            "active": 7,
+            "cents": 81747,
+            "maxCents": 29180
+          }
+        },
+        {
+          "leads": 291,
+          "wins": 28,
+          "d14": {
+            "active": 0,
+            "cents": 0,
+            "maxCents": 0
+          },
+          "d30": {
+            "active": 2,
+            "cents": 31700,
+            "maxCents": 25800
+          },
+          "d60": {
+            "active": 7,
+            "cents": 255630,
+            "maxCents": 161100
+          },
+          "any30": {
+            "active": 3,
+            "cents": 43690,
+            "maxCents": 25800
+          }
+        },
+        {
+          "leads": 339,
+          "wins": 34,
+          "d14": {
+            "active": 2,
+            "cents": 27889,
+            "maxCents": 25259
+          },
+          "d30": {
+            "active": 6,
+            "cents": 113318,
+            "maxCents": 48900
+          },
+          "d60": {
+            "active": 9,
+            "cents": 450399,
+            "maxCents": 153177
+          },
+          "any30": {
+            "active": 7,
+            "cents": 122098,
+            "maxCents": 54890
+          }
+        },
+        {
+          "leads": 349,
+          "wins": 45,
+          "d14": {
+            "active": 5,
+            "cents": 107318,
+            "maxCents": 28800
+          },
+          "d30": {
+            "active": 11,
+            "cents": 350841,
+            "maxCents": 65580
+          },
+          "d60": {
+            "active": 18,
+            "cents": 1186884,
+            "maxCents": 202570
+          },
+          "any30": {
+            "active": 11,
+            "cents": 350841,
+            "maxCents": 65580
+          }
+        },
+        {
+          "leads": 344,
+          "wins": 29,
+          "d14": {
+            "active": 3,
+            "cents": 75270,
+            "maxCents": 48900
+          },
+          "d30": {
+            "active": 7,
+            "cents": 130847,
+            "maxCents": 48900
+          },
+          "d60": {
+            "active": 11,
+            "cents": 605713,
+            "maxCents": 242330
+          },
+          "any30": {
+            "active": 7,
+            "cents": 130847,
+            "maxCents": 48900
+          }
+        }
+      ],
+      "adjusted": {
+        "wins": 0.10139299510249342,
+        "d14": 0.008268091973839561,
+        "d30": 0.01964984331449525,
+        "d60": 0.032876737119044624,
+        "value": 4.415585501219064
+      }
+    },
+    "paid_search": {
+      "leads": 1182,
+      "wins": 123,
+      "d14": {
+        "active": 7,
+        "cents": 238234,
+        "maxCents": 108760
+      },
+      "d30": {
+        "active": 23,
+        "cents": 1178033,
+        "maxCents": 250500
+      },
+      "d60": {
+        "active": 48,
+        "cents": 4054824,
+        "maxCents": 1038881
+      },
+      "any30": {
+        "active": 23,
+        "cents": 1180623,
+        "maxCents": 253090
+      },
+      "early": {
+        "leads": 644,
+        "wins": 66,
+        "d14": {
+          "active": 2,
+          "cents": 43600,
+          "maxCents": 36000
+        },
+        "d30": {
+          "active": 14,
+          "cents": 491630,
+          "maxCents": 145500
+        },
+        "d60": {
+          "active": 23,
+          "cents": 2106750,
+          "maxCents": 1038881
+        },
+        "any30": {
+          "active": 14,
+          "cents": 491630,
+          "maxCents": 145500
+        }
+      },
+      "late": {
+        "leads": 538,
+        "wins": 57,
+        "d14": {
+          "active": 5,
+          "cents": 194634,
+          "maxCents": 108760
+        },
+        "d30": {
+          "active": 9,
+          "cents": 686403,
+          "maxCents": 250500
+        },
+        "d60": {
+          "active": 25,
+          "cents": 1948074,
+          "maxCents": 542749
+        },
+        "any30": {
+          "active": 9,
+          "cents": 688993,
+          "maxCents": 253090
+        }
+      },
+      "months": [
+        {
+          "leads": 170,
+          "wins": 14,
+          "d14": {
+            "active": 0,
+            "cents": 0,
+            "maxCents": 0
+          },
+          "d30": {
+            "active": 3,
+            "cents": 61185,
+            "maxCents": 37488
+          },
+          "d60": {
+            "active": 4,
+            "cents": 123675,
+            "maxCents": 68208
+          },
+          "any30": {
+            "active": 3,
+            "cents": 61185,
+            "maxCents": 37488
+          }
+        },
+        {
+          "leads": 212,
+          "wins": 28,
+          "d14": {
+            "active": 1,
+            "cents": 7600,
+            "maxCents": 7600
+          },
+          "d30": {
+            "active": 6,
+            "cents": 143899,
+            "maxCents": 33100
+          },
+          "d60": {
+            "active": 11,
+            "cents": 513647,
+            "maxCents": 158030
+          },
+          "any30": {
+            "active": 6,
+            "cents": 143899,
+            "maxCents": 33100
+          }
+        },
+        {
+          "leads": 262,
+          "wins": 24,
+          "d14": {
+            "active": 1,
+            "cents": 36000,
+            "maxCents": 36000
+          },
+          "d30": {
+            "active": 5,
+            "cents": 286546,
+            "maxCents": 145500
+          },
+          "d60": {
+            "active": 8,
+            "cents": 1469428,
+            "maxCents": 1038881
+          },
+          "any30": {
+            "active": 5,
+            "cents": 286546,
+            "maxCents": 145500
+          }
+        },
+        {
+          "leads": 272,
+          "wins": 36,
+          "d14": {
+            "active": 3,
+            "cents": 83784,
+            "maxCents": 41700
+          },
+          "d30": {
+            "active": 7,
+            "cents": 433813,
+            "maxCents": 221526
+          },
+          "d60": {
+            "active": 18,
+            "cents": 1282158,
+            "maxCents": 362288
+          },
+          "any30": {
+            "active": 7,
+            "cents": 433813,
+            "maxCents": 221526
+          }
+        },
+        {
+          "leads": 266,
+          "wins": 21,
+          "d14": {
+            "active": 2,
+            "cents": 110850,
+            "maxCents": 108760
+          },
+          "d30": {
+            "active": 2,
+            "cents": 252590,
+            "maxCents": 250500
+          },
+          "d60": {
+            "active": 7,
+            "cents": 665916,
+            "maxCents": 542749
+          },
+          "any30": {
+            "active": 2,
+            "cents": 255180,
+            "maxCents": 253090
+          }
+        }
+      ],
+      "adjusted": {
+        "wins": 0.10350181522716279,
+        "d14": 0.005790263138295491,
+        "d30": 0.01936922967671309,
+        "d60": 0.04032994419116017,
+        "value": 9.747666414308567
+      }
+    },
+    "social": {
+      "leads": 1051,
+      "wins": 36,
+      "d14": {
+        "active": 0,
+        "cents": 0,
+        "maxCents": 0
+      },
+      "d30": {
+        "active": 4,
+        "cents": 114257,
+        "maxCents": 98590
+      },
+      "d60": {
+        "active": 13,
+        "cents": 464119,
+        "maxCents": 184685
+      },
+      "any30": {
+        "active": 4,
+        "cents": 114257,
+        "maxCents": 98590
+      },
+      "early": {
+        "leads": 457,
+        "wins": 19,
+        "d14": {
+          "active": 0,
+          "cents": 0,
+          "maxCents": 0
+        },
+        "d30": {
+          "active": 2,
+          "cents": 6767,
+          "maxCents": 3799
+        },
+        "d60": {
+          "active": 5,
+          "cents": 185375,
+          "maxCents": 94400
+        },
+        "any30": {
+          "active": 2,
+          "cents": 6767,
+          "maxCents": 3799
+        }
+      },
+      "late": {
+        "leads": 594,
+        "wins": 17,
+        "d14": {
+          "active": 0,
+          "cents": 0,
+          "maxCents": 0
+        },
+        "d30": {
+          "active": 2,
+          "cents": 107490,
+          "maxCents": 98590
+        },
+        "d60": {
+          "active": 8,
+          "cents": 278744,
+          "maxCents": 184685
+        },
+        "any30": {
+          "active": 2,
+          "cents": 107490,
+          "maxCents": 98590
+        }
+      },
+      "months": [
+        {
+          "leads": 162,
+          "wins": 3,
+          "d14": {
+            "active": 0,
+            "cents": 0,
+            "maxCents": 0
+          },
+          "d30": {
+            "active": 1,
+            "cents": 3799,
+            "maxCents": 3799
+          },
+          "d60": {
+            "active": 2,
+            "cents": 122194,
+            "maxCents": 94400
+          },
+          "any30": {
+            "active": 1,
+            "cents": 3799,
+            "maxCents": 3799
+          }
+        },
+        {
+          "leads": 156,
+          "wins": 6,
+          "d14": {
+            "active": 0,
+            "cents": 0,
+            "maxCents": 0
+          },
+          "d30": {
+            "active": 0,
+            "cents": 0,
+            "maxCents": 0
+          },
+          "d60": {
+            "active": 2,
+            "cents": 50637,
+            "maxCents": 42587
+          },
+          "any30": {
+            "active": 0,
+            "cents": 0,
+            "maxCents": 0
+          }
+        },
+        {
+          "leads": 139,
+          "wins": 10,
+          "d14": {
+            "active": 0,
+            "cents": 0,
+            "maxCents": 0
+          },
+          "d30": {
+            "active": 1,
+            "cents": 2968,
+            "maxCents": 2968
+          },
+          "d60": {
+            "active": 1,
+            "cents": 12544,
+            "maxCents": 12544
+          },
+          "any30": {
+            "active": 1,
+            "cents": 2968,
+            "maxCents": 2968
+          }
+        },
+        {
+          "leads": 325,
+          "wins": 13,
+          "d14": {
+            "active": 0,
+            "cents": 0,
+            "maxCents": 0
+          },
+          "d30": {
+            "active": 2,
+            "cents": 107490,
+            "maxCents": 98590
+          },
+          "d60": {
+            "active": 6,
+            "cents": 238764,
+            "maxCents": 184685
+          },
+          "any30": {
+            "active": 2,
+            "cents": 107490,
+            "maxCents": 98590
+          }
+        },
+        {
+          "leads": 269,
+          "wins": 4,
+          "d14": {
+            "active": 0,
+            "cents": 0,
+            "maxCents": 0
+          },
+          "d30": {
+            "active": 0,
+            "cents": 0,
+            "maxCents": 0
+          },
+          "d60": {
+            "active": 2,
+            "cents": 39980,
+            "maxCents": 24000
+          },
+          "any30": {
+            "active": 0,
+            "cents": 0,
+            "maxCents": 0
+          }
+        }
+      ],
+      "adjusted": {
+        "wins": 0.03610684820215078,
+        "d14": 0.0,
+        "d30": 0.003966197596100125,
+        "d60": 0.011834066408982578,
+        "value": 0.8722951289919264
+      }
+    }
+  },
+  "intervals": {
+    "organic_search-paid_search": {
+      "winPP": [
+        -2.4111,
+        2.0686
+      ],
+      "activationPP": [
+        -1.0425,
+        1.0692
+      ],
+      "valueBRL": [
+        -12.6224,
+        0.6911
+      ]
+    },
+    "organic_search-social": {
+      "winPP": [
+        4.6742,
+        8.4386
+      ],
+      "activationPP": [
+        0.7889,
+        2.3499
+      ],
+      "valueBRL": [
+        1.167,
+        6.0306
+      ]
+    },
+    "paid_search-social": {
+      "winPP": [
+        4.679,
+        8.8253
+      ],
+      "activationPP": [
+        0.6536,
+        2.4356
+      ],
+      "valueBRL": [
+        3.2037,
+        15.9623
+      ]
+    }
+  }
+}

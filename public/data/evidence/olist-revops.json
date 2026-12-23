@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 2,
+  "caseId": "olist-revops",
+  "status": "verified",
+  "source": {
+    "publisher": "Olist",
+    "name": "Marketing Funnel by Olist and Brazilian E-Commerce Public Dataset by Olist",
+    "url": "https://www.kaggle.com/datasets/olistbr/marketing-funnel-olist",
+    "ordersUrl": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "sha256": {
+      "funnel": "d476efe8d16ab267ce10535859ed3dd2d6e186bbb50c9d405a1e7bc05c200171",
+      "commerce": "967e41e04fc306fe604e2a693f488995a8b41e5047418f8a5c8e4abd6deca784"
+    },
+    "grain": "One sampled lead linked to a win and seller-specific order lines",
+    "period": "2018-01-01 through 2018-05-31, first contact"
+  },
+  "validation": {
+    "checks": [
+      "Pinned archives and join keys",
+      "Equal follow-up for qualifying wins",
+      "Independent SQL cohort totals",
+      "Month-standardized bootstrap and seller concentration checks"
+    ],
+    "metricsFile": "/data/olist-revops-metrics.json",
+    "metricsSha256": "12600ce9d05dd6ae60a369f7efc425c7600645c25d0af49764bf675a1d4534e7",
+    "analysisHashes": {
+      "PLAN.md": "f03c48b38892eaa455486d5cb00cc387db8232a0b2d01e82137d8e3fa5c8f618",
+      "analyze.py": "88fbd09994bd24a402e0aec6d4015b7353a709cc8c571693bb2f752aebf9e326",
+      "check.py": "7209fad45addca21534813a66c8d67ba0b1a9a63e1d19659a01cbefd8089bf9a",
+      "publish.py": "9993935f34861f042377f2e31541ab49edd07c82a7b0cd9a3aca08eae58812e5"
+    }
+  },
+  "artifacts": [
+    "/images/olist-conversion.png",
+    "/images/olist-windows.png",
+    "/images/olist-value.png"
+  ],
+  "artifactHashes": {
+    "/images/olist-conversion.png": "af2bad0ca1fe0afce9a8ed110c372d6d4c24e0fbc4e31740969539a09b5f432e",
+    "/images/olist-windows.png": "88b2bb804398dcae6288a55b473b85c2c67908791b694ccda7c0300eabcd01ae",
+    "/images/olist-value.png": "5d6d9b45a43f414cd6e8c27e5b9d91a788ea7aa5056199be10f82015deff5bec"
+  },
+  "evidenceBoundary": "Observed records from two samples. Missing orders remain unresolved. Merchandise value cannot measure Olist revenue, acquisition return or causal impact."
+}

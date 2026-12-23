@@ -7,6 +7,7 @@ import remarkGfm from "remark-gfm";
 import { getProjectBySlug, getAllProjects } from "@/lib/mdx";
 import taxonomy from "@/lib/project-taxonomy.json";
 import { codeBase, interviewLink } from "@/lib/profile";
+import { SellerFunnel } from "@/components/ui/SellerFunnel";
 import { WaitDrivers } from "@/components/ui/WaitDrivers";
 import { ReviewCapacity } from "@/components/ui/ReviewCapacity";
 import { CampaignScenario } from "@/components/ui/CampaignScenario";
@@ -75,6 +76,7 @@ export default async function ProjectPage({ params }: Props) {
         <nav aria-label="Case study" className="case-nav">
           <a href="#finding">Key finding</a>
           {meta.caseId === "emergency-care" && <a href="#wait-drivers">Compare wait thresholds</a>}
+          {meta.caseId === "olist-revops" && <a href="#seller-window">Compare sales channels</a>}
           <a href="#decision">Recommendation</a>
           {meta.caseId === "fresh-retail" && <a href="#review-capacity">Compare review lists</a>}
           {meta.caseId === "customer-retention" && <a href="#comparison-title">Compare account lists</a>}
@@ -106,6 +108,7 @@ export default async function ProjectPage({ params }: Props) {
           {meta.caseId === "customer-retention" && <AccountComparison />}
           {meta.caseId === "fresh-retail" && <ReviewCapacity />}
           {meta.caseId === "emergency-care" && <WaitDrivers />}
+          {meta.caseId === "olist-revops" && <SellerFunnel />}
           <Body source={body} />
           {meta.caseId === "experiment-metrics" && <CampaignScenario />}
           {appendix && <details>

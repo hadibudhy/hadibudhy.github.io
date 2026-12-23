@@ -199,6 +199,32 @@ def interact(page, origin):
     print("Keyboard, navigation, filters and all 36 monthly values passed at both widths.")
 
 
+def seller_funnel(page, origin):
+    data = json.loads((OUT / "data/olist-revops-metrics.json").read_text())["channels"]
+    for width in WIDTHS:
+        page.set_viewport_size({"width":width,"height":900})
+        page.goto(origin + "/projects/?domain=sales-revops", wait_until="networkidle")
+        expect(page.locator(".project-card")).to_have_count(1)
+        page.locator(".project-card a").click()
+        page.wait_for_url(origin + "/projects/2026-12-21-olist-revops/")
+        page.locator('a[href="#seller-window"]').click()
+        toggle = page.get_by_role("checkbox", name="Use the same monthly lead mix for every channel")
+        for days in (14,30,60):
+            button = page.get_by_role("button", name=f"{days} days", exact=True)
+            button.press("Enter")
+            expect(button).to_have_attribute("aria-pressed","true")
+            key = f"d{days}"
+            for adjusted in [False,True]:
+                for i,channel in enumerate(data.values()):
+                    rate = channel["adjusted"][key] if adjusted else channel[key]["active"]/channel["leads"]
+                    row = page.locator(".coverage-method").nth(i)
+                    expect(row).to_contain_text(f"{rate:.2%}")
+                    expect(row).to_contain_text(f"{channel[key]['active']} linked sellers")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                toggle.press("Space")
+    print("Sales & revenue operations, six seller funnel scenarios at five widths passed.")
+
+
 def healthcare(page, origin):
     for width in WIDTHS:
         page.set_viewport_size({"width":width, "height":900})
@@ -252,7 +278,7 @@ def hiring_paths(page, origin):
         page.set_viewport_size({"width": width, "height": 890})
         page.goto(origin + "/", wait_until="networkidle")
         assert page.locator(".project-card .section-kicker").all_text_contents() == [
-            "Data analytics", "Data science", "Data engineering", "Data science", "Business intelligence", "Data analytics"
+            "Business intelligence", "Data analytics", "Data science", "Data engineering", "Data science", "Business intelligence", "Data analytics"
         ]
         assert "From data engineering to data science." == " ".join(page.locator("h1").inner_text().split())
         assert page.locator('meta[property="og:title"]').get_attribute("content") == page.title()
@@ -314,6 +340,10 @@ def touch(browser, origin):
     page.get_by_role("button", name="10,000", exact=True).tap()
     page.locator(".quota-toggle").tap()
     expect(page.locator(".coverage-method").first).to_contain_text("220,960 flagged hours")
+    page.goto(origin+"/projects/2026-12-21-olist-revops/",wait_until="networkidle")
+    page.get_by_role("button",name="60 days").tap()
+    page.locator(".quota-toggle").tap()
+    expect(page.locator(".coverage-method").nth(1)).to_contain_text("4.03%")
     page.close()
     print("Touch selection and navigation passed.")
 
@@ -341,6 +371,7 @@ def main():
             hiring_paths(page, origin)
             fresh_review(page, origin)
             healthcare(page, origin)
+            seller_funnel(page, origin)
             touch(browser, origin)
         finally:
             browser.close()
