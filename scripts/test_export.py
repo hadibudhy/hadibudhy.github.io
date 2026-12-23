@@ -272,6 +272,9 @@ def fresh_review(page, origin):
         page.goto(origin + "/projects/?domain=people-hr", wait_until="networkidle")
         expect(page.locator(".project-card")).to_have_count(1)
         expect(page.locator(".project-card a")).to_have_attribute("href", "/projects/2026-12-22-nhs-workforce-turnover/")
+        page.goto(origin + "/projects/?domain=pricing-monetization", wait_until="networkidle")
+        expect(page.locator(".project-card")).to_have_count(1)
+        expect(page.locator(".project-card a")).to_have_attribute("href", "/projects/2026-12-23-zambia-pricing-experiment/")
     print("FreshRetailNet flagship, supply-chain filter and six review scenarios passed at five widths.")
 
 
@@ -281,7 +284,8 @@ def hiring_paths(page, origin):
         page.set_viewport_size({"width": width, "height": 890})
         page.goto(origin + "/", wait_until="networkidle")
         assert page.locator(".project-card .section-kicker").all_text_contents() == [
-            "Data analytics", "Business intelligence", "Data analytics", "Data science", "Data engineering", "Data science", "Business intelligence", "Data analytics"
+            "Data science", "Data analytics", "Business intelligence", "Data analytics",
+            "Data science", "Data engineering", "Data science", "Business intelligence", "Data analytics"
         ]
         assert "From data engineering to data science." == " ".join(page.locator("h1").inner_text().split())
         assert page.locator('meta[property="og:title"]').get_attribute("content") == page.title()

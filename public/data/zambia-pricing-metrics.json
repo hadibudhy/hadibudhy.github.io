@@ -1,0 +1,310 @@
+{
+  "sources": {
+    "phase1Sha256": "58da180fe7b78122032ca2cc0263ecce7482ea3c99c32f7e53341b627f89280f",
+    "phase2Sha256": "86ed0faba7e5dd27b03a29b8f29866d379ccfcb608142433788fd7e756a68c28",
+    "phase1Households": 60,
+    "phase2Households": 160,
+    "phase2MissingColumns": {
+      "stated_wtp": 11,
+      "employment": 1,
+      "floor": 1,
+      "roof": 2
+    }
+  },
+  "phase2Arms": [
+    {
+      "discount": "20% off",
+      "discountPct": 20,
+      "listDiscountedPriceZmw": 200,
+      "giftZmw": 50,
+      "effectivePriceZmw": 150,
+      "purchased": 12,
+      "households": 40,
+      "uptakePct": 30.0,
+      "ciLowPct": 18.1,
+      "ciHighPct": 45.4
+    },
+    {
+      "discount": "40% off",
+      "discountPct": 40,
+      "listDiscountedPriceZmw": 150,
+      "giftZmw": 50,
+      "effectivePriceZmw": 100,
+      "purchased": 18,
+      "households": 39,
+      "uptakePct": 46.2,
+      "ciLowPct": 31.6,
+      "ciHighPct": 61.4
+    },
+    {
+      "discount": "60% off",
+      "discountPct": 60,
+      "listDiscountedPriceZmw": 100,
+      "giftZmw": 50,
+      "effectivePriceZmw": 50,
+      "purchased": 32,
+      "households": 41,
+      "uptakePct": 78.0,
+      "ciLowPct": 63.3,
+      "ciHighPct": 88.0
+    },
+    {
+      "discount": "80% off",
+      "discountPct": 80,
+      "listDiscountedPriceZmw": 50,
+      "giftZmw": 50,
+      "effectivePriceZmw": 0,
+      "purchased": 39,
+      "households": 40,
+      "uptakePct": 97.5,
+      "ciLowPct": 87.1,
+      "ciHighPct": 99.6
+    }
+  ],
+  "phase2Trend": {
+    "cochranArmitageZ": 6.869,
+    "pValue": 6e-12
+  },
+  "pairwiseComparisons": [
+    {
+      "fromArm": "20% off",
+      "toArm": "40% off",
+      "diffPp": 16.2,
+      "ciLowPp": -5.1,
+      "ciHighPp": 35.5,
+      "fisherExactP": 0.168091
+    },
+    {
+      "fromArm": "40% off",
+      "toArm": "60% off",
+      "diffPp": 31.9,
+      "ciLowPp": 10.7,
+      "ciHighPp": 49.6,
+      "fisherExactP": 0.005232
+    },
+    {
+      "fromArm": "60% off",
+      "toArm": "80% off",
+      "diffPp": 19.5,
+      "ciLowPp": 5.1,
+      "ciHighPp": 34.3,
+      "fisherExactP": 0.014477
+    },
+    {
+      "fromArm": "20% off",
+      "toArm": "80% off",
+      "diffPp": 67.5,
+      "ciLowPp": 48.9,
+      "ciHighPp": 79.6,
+      "fisherExactP": 0.0
+    }
+  ],
+  "wealthAdjustedUptakePct": {
+    "20% off": 30.3,
+    "40% off": 46.1,
+    "60% off": 77.9,
+    "80% off": 97.5
+  },
+  "statedWtpAudit": {
+    "completeCount": 149,
+    "missingCount": 11,
+    "missingAmongBuyers": 11,
+    "missingAmongNonBuyers": 0,
+    "missingBiasFisherP": 0.00739,
+    "nonBuyersStatedEqEffectivePrice": 23,
+    "nonBuyersStatedGtEffectivePrice": 4,
+    "buyersStatedLtEffectivePrice": 0,
+    "statedAbove250ListPrice": 2,
+    "curveComparison": [
+      {
+        "effectivePriceZmw": 150,
+        "discount": "20% off",
+        "observedUptakePct": 30.0,
+        "naiveStatedCompletePct": 39.6,
+        "naiveGapPp": 9.6,
+        "sensitivityLowerPct": 35.0,
+        "sensitivityUpperPct": 43.8
+      },
+      {
+        "effectivePriceZmw": 100,
+        "discount": "40% off",
+        "observedUptakePct": 46.2,
+        "naiveStatedCompletePct": 76.5,
+        "naiveGapPp": 30.4,
+        "sensitivityLowerPct": 70.0,
+        "sensitivityUpperPct": 78.1
+      },
+      {
+        "effectivePriceZmw": 50,
+        "discount": "60% off",
+        "observedUptakePct": 78.0,
+        "naiveStatedCompletePct": 99.3,
+        "naiveGapPp": 21.3,
+        "sensitivityLowerPct": 95.0,
+        "sensitivityUpperPct": 99.4
+      },
+      {
+        "effectivePriceZmw": 0,
+        "discount": "80% off",
+        "observedUptakePct": 97.5,
+        "naiveStatedCompletePct": 100.0,
+        "naiveGapPp": 2.5,
+        "sensitivityLowerPct": 100.0,
+        "sensitivityUpperPct": 100.0
+      }
+    ]
+  },
+  "communitySubgroups": {
+    "arms": [
+      {
+        "community": "George",
+        "discount": "20% off",
+        "effectivePriceZmw": 150,
+        "purchased": 5,
+        "households": 20,
+        "uptakePct": 25.0,
+        "ciLowPct": 11.2,
+        "ciHighPct": 46.9
+      },
+      {
+        "community": "George",
+        "discount": "40% off",
+        "effectivePriceZmw": 100,
+        "purchased": 11,
+        "households": 19,
+        "uptakePct": 57.9,
+        "ciLowPct": 36.3,
+        "ciHighPct": 76.9
+      },
+      {
+        "community": "George",
+        "discount": "60% off",
+        "effectivePriceZmw": 50,
+        "purchased": 17,
+        "households": 21,
+        "uptakePct": 81.0,
+        "ciLowPct": 60.0,
+        "ciHighPct": 92.3
+      },
+      {
+        "community": "George",
+        "discount": "80% off",
+        "effectivePriceZmw": 0,
+        "purchased": 19,
+        "households": 20,
+        "uptakePct": 95.0,
+        "ciLowPct": 76.4,
+        "ciHighPct": 99.1
+      },
+      {
+        "community": "Matero",
+        "discount": "20% off",
+        "effectivePriceZmw": 150,
+        "purchased": 7,
+        "households": 20,
+        "uptakePct": 35.0,
+        "ciLowPct": 18.1,
+        "ciHighPct": 56.7
+      },
+      {
+        "community": "Matero",
+        "discount": "40% off",
+        "effectivePriceZmw": 100,
+        "purchased": 7,
+        "households": 20,
+        "uptakePct": 35.0,
+        "ciLowPct": 18.1,
+        "ciHighPct": 56.7
+      },
+      {
+        "community": "Matero",
+        "discount": "60% off",
+        "effectivePriceZmw": 50,
+        "purchased": 15,
+        "households": 20,
+        "uptakePct": 75.0,
+        "ciLowPct": 53.1,
+        "ciHighPct": 88.8
+      },
+      {
+        "community": "Matero",
+        "discount": "80% off",
+        "effectivePriceZmw": 0,
+        "purchased": 20,
+        "households": 20,
+        "uptakePct": 100.0,
+        "ciLowPct": 83.9,
+        "ciHighPct": 100.0
+      }
+    ],
+    "interactionCoefLogOddsPerPct": -0.0034,
+    "interactionPValue": 0.8693
+  },
+  "phase1Context": {
+    "arms": [
+      {
+        "discount": "25% off",
+        "discountPct": 25,
+        "purchased": 2,
+        "households": 11,
+        "uptakePct": 18.2,
+        "ciLowPct": 5.1,
+        "ciHighPct": 47.7
+      },
+      {
+        "discount": "50% off",
+        "discountPct": 50,
+        "purchased": 15,
+        "households": 22,
+        "uptakePct": 68.2,
+        "ciLowPct": 47.3,
+        "ciHighPct": 83.6
+      },
+      {
+        "discount": "75% off",
+        "discountPct": 75,
+        "purchased": 23,
+        "households": 27,
+        "uptakePct": 85.2,
+        "ciLowPct": 67.5,
+        "ciHighPct": 94.1
+      }
+    ],
+    "cochranArmitageZ": 3.774,
+    "pValue": 0.000161,
+    "productsPurchased": {
+      "Kalingalinga": 32,
+      "Happy Tap": 4,
+      "SATO Tap": 4,
+      "Did not purchase": 20
+    }
+  },
+  "nextTrialSizing": {
+    "alpha": 0.05,
+    "power": 0.8,
+    "minimumUsefulEffectPp": 10.0,
+    "perArmAt45Vs55": 392,
+    "perArmAt30Vs40": 356,
+    "fourArmTotalAt45Vs55": 1568
+  },
+  "hypotheses": {
+    "H1": {
+      "status": "supported",
+      "trendP": 6e-12,
+      "diff80Vs20Pp": 67.5
+    },
+    "H2": {
+      "status": "supported",
+      "missingBiasFisherP": 0.00739,
+      "inconsistentNonBuyers": 27
+    },
+    "H3": {
+      "status": "inconclusive",
+      "interactionPValue": 0.8693
+    },
+    "H4": {
+      "status": "supported",
+      "phase1TrendP": 0.000161
+    }
+  }
+}

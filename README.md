@@ -70,7 +70,7 @@ The funnel uses the user ID and session ID pair as its session key. The CI seed 
 
 The workflow in `.github/workflows/nextjs.yml` installs the analytics dependencies, tests the loaders, published arithmetic and ComplaintFlow service, builds dbt models and tests from committed CI seeds, verifies published evidence, lints the site, and builds the static export.
 
-`scripts/verify_published_evidence.py` checks that published studies have valid manifests, required source/provenance fields, matching artifact lists, present chart files, and matching chart hashes. The [published-result tests](analytics/tests/) check the arithmetic for all 17 studies. CI does not redownload every raw source or recalculate every published case-study result. The manifests retain source hashes and evidence boundaries so readers can see the source snapshot and limits behind each result.
+`scripts/verify_published_evidence.py` checks that published studies have valid manifests, required source/provenance fields, matching artifact lists, present chart files, and matching chart hashes. The [published-result tests](analytics/tests/) check the arithmetic for all 18 studies. CI does not redownload every raw source or recalculate every published case-study result. The manifests retain source hashes and evidence boundaries so readers can see the source snapshot and limits behind each result.
 
 ## Develop locally
 

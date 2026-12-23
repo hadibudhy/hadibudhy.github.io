@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "caseId": "zambia-pricing-experiment",
+  "status": "verified",
+  "source": {
+    "publisher": "London School of Hygiene & Tropical Medicine (LSHTM) Data Compass",
+    "name": "Zambia household handwashing facility randomized pricing experiment (Phase 1 & Phase 2)",
+    "url": "https://datacompass.lshtm.ac.uk/id/eprint/5121/",
+    "paperUrl": "https://journals.plos.org/water/article?id=10.1371/journal.pwat.0000583",
+    "license": "CC BY 4.0",
+    "sha256": "86ed0faba7e5dd27b03a29b8f29866d379ccfcb608142433788fd7e756a68c28",
+    "phase1Sha256": "58da180fe7b78122032ca2cc0263ecce7482ea3c99c32f7e53341b627f89280f",
+    "rows": 160,
+    "phase1Rows": 60,
+    "grain": "One row per unique household (hhid) assigned to discrete discount offers in George and Matero, Lusaka, Zambia.",
+    "analysisPeriod": [
+      "Phase 1 (n=60)",
+      "Phase 2 (n=160)"
+    ]
+  },
+  "validation": {
+    "checks": [
+      "Verified SHA-256 digests of zambia-phase1.csv and zambia-phase2.csv against sources.json",
+      "Verified 160 unique household IDs in Phase 2 and unequal randomized arm counts (40, 39, 41, 40)",
+      "Verified 50 ZMW gift identity (effective_price = 250*(1-discount) - 50) across all 160 rows",
+      "Independently verified arm rates, stated_wtp audit, community cells, and Phase 1 in DuckDB SQL"
+    ],
+    "metricsFile": "/data/zambia-pricing-metrics.json",
+    "metricsSha256": "755b079eb22a74f5df9fec7f412ad13a4b4c03b930307c15a72d6b83d499d42c",
+    "analysisHashes": {
+      "analyze.py": "a26f4c92566ca3d2172489b31af74d6155e8e2f7e620fd53ec1aa79185521e37",
+      "check.py": "251e4549f290d452a474dd9f35dee77af7e4356d873903401594b2985a07e2be",
+      "publish.py": "495ba3cda8455b791a43c6bc90bc0a701dea2bf4565e6bed8b4b3ad481e40dce",
+      "PLAN.md": "0adc5d49e832413bb29893955ae9cce2530a09ccd4ea2be27edda1c46816c1d0"
+    }
+  },
+  "artifacts": [
+    "/images/zambia-pricing-uptake.png",
+    "/images/zambia-pricing-stated-vs-observed.png",
+    "/images/zambia-pricing-subgroups-context.png"
+  ],
+  "artifactHashes": {
+    "/images/zambia-pricing-uptake.png": "1e8abadc726fc1fcec8394eab0f585f21368cbc1968eb8f2a8d6039642b8a4ee",
+    "/images/zambia-pricing-stated-vs-observed.png": "ee46d52bffc268b865f3407e1269d9c46616a8bb8e721920b027a3c16dd9cf35",
+    "/images/zambia-pricing-subgroups-context.png": "091c1b1bd32050b678feed4d7723542b9a1637cde86517ca798c5a7ad4747103"
+  },
+  "evidenceBoundary": "Experimental household purchase uptake under four subsidized offers with a 50 ZMW gift in two Lusaka communities. Does not measure revenue, unit margin, retention, or retail demand."
+}
