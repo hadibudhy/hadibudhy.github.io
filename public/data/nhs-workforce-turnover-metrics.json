@@ -1,0 +1,841 @@
+{
+  "sources": {
+    "nhsTurnoverZipSha256": "00e41676dbbedb802d1966dba516582cff06652a3668321d3c85a4395ea1cfef",
+    "nhsBenchmarkZipSha256": "7d577df022e74f497ed8b024b00ee4c254ee95514e8c1f6179295168c328a3e1",
+    "rowCounts": {
+      "turnover1": 14658,
+      "turnover2": 62042,
+      "turnover3": 135535,
+      "benchmark1": 10442,
+      "benchmark2": 9295
+    },
+    "benchmarkCoverage": {
+      "totalDistinctOrgs": 253,
+      "matchedAllOrgs": 231,
+      "matchedProviderTrusts": 201,
+      "matchedIcbs": 30,
+      "unmatchedOrgs": 22
+    }
+  },
+  "nationalSeries": [
+    {
+      "period": "200909 to 201009",
+      "label": "2009-10",
+      "hcMean": 1154781.5,
+      "hcLeavers": 109330.0,
+      "hcJoiners": 119225.0,
+      "hcRatePct": 9.47,
+      "fteMean": 1003084.4,
+      "fteLeavers": 90282.9,
+      "fteJoiners": 102700.2,
+      "fteRatePct": 9.0
+    },
+    {
+      "period": "201009 to 201109",
+      "label": "2010-11",
+      "hcMean": 1148013.0,
+      "hcLeavers": 122964.0,
+      "hcJoiners": 99582.0,
+      "hcRatePct": 10.71,
+      "fteMean": 998597.7,
+      "fteLeavers": 102076.9,
+      "fteJoiners": 85554.9,
+      "fteRatePct": 10.22
+    },
+    {
+      "period": "201109 to 201209",
+      "label": "2011-12",
+      "hcMean": 1124071.5,
+      "hcLeavers": 131433.0,
+      "hcJoiners": 106906.0,
+      "hcRatePct": 11.69,
+      "fteMean": 980299.7,
+      "fteLeavers": 109096.8,
+      "fteJoiners": 92675.0,
+      "fteRatePct": 11.13
+    },
+    {
+      "period": "201209 to 201309",
+      "label": "2012-13",
+      "hcMean": 1108768.0,
+      "hcLeavers": 134084.0,
+      "hcJoiners": 128047.0,
+      "hcRatePct": 12.09,
+      "fteMean": 970046.5,
+      "fteLeavers": 113953.9,
+      "fteJoiners": 112064.9,
+      "fteRatePct": 11.75
+    },
+    {
+      "period": "201309 to 201409",
+      "label": "2013-14",
+      "hcMean": 1115879.0,
+      "hcLeavers": 121632.0,
+      "hcJoiners": 141912.0,
+      "hcRatePct": 10.9,
+      "fteMean": 979114.0,
+      "fteLeavers": 103088.4,
+      "fteJoiners": 125479.2,
+      "fteRatePct": 10.53
+    },
+    {
+      "period": "201409 to 201509",
+      "label": "2014-15",
+      "hcMean": 1135695.5,
+      "hcLeavers": 129642.0,
+      "hcJoiners": 149151.0,
+      "hcRatePct": 11.42,
+      "fteMean": 999390.4,
+      "fteLeavers": 110053.5,
+      "fteJoiners": 132775.9,
+      "fteRatePct": 11.01
+    },
+    {
+      "period": "201509 to 201609",
+      "label": "2015-16",
+      "hcMean": 1157608.0,
+      "hcLeavers": 131210.0,
+      "hcJoiners": 155737.0,
+      "hcRatePct": 11.33,
+      "fteMean": 1020650.2,
+      "fteLeavers": 111280.0,
+      "fteJoiners": 137900.8,
+      "fteRatePct": 10.9
+    },
+    {
+      "period": "201609 to 201709",
+      "label": "2016-17",
+      "hcMean": 1178459.5,
+      "hcLeavers": 135703.0,
+      "hcJoiners": 152864.0,
+      "hcRatePct": 11.52,
+      "fteMean": 1039893.9,
+      "fteLeavers": 115683.0,
+      "fteJoiners": 135365.1,
+      "fteRatePct": 11.12
+    },
+    {
+      "period": "201709 to 201809",
+      "label": "2017-18",
+      "hcMean": 1198734.0,
+      "hcLeavers": 133626.0,
+      "hcJoiners": 157013.0,
+      "hcRatePct": 11.15,
+      "fteMean": 1058245.2,
+      "fteLeavers": 114415.3,
+      "fteJoiners": 139326.9,
+      "fteRatePct": 10.81
+    },
+    {
+      "period": "201809 to 201909",
+      "label": "2018-19",
+      "hcMean": 1230635.5,
+      "hcLeavers": 133029.0,
+      "hcJoiners": 173455.0,
+      "hcRatePct": 10.81,
+      "fteMean": 1087247.4,
+      "fteLeavers": 113853.4,
+      "fteJoiners": 155118.9,
+      "fteRatePct": 10.47
+    },
+    {
+      "period": "201909 to 202009",
+      "label": "2019-20",
+      "hcMean": 1279511.5,
+      "hcLeavers": 123170.0,
+      "hcJoiners": 176131.0,
+      "hcRatePct": 9.63,
+      "fteMean": 1132854.4,
+      "fteLeavers": 104050.9,
+      "fteJoiners": 157275.8,
+      "fteRatePct": 9.18
+    },
+    {
+      "period": "202009 to 202109",
+      "label": "2020-21",
+      "hcMean": 1328934.0,
+      "hcLeavers": 140030.0,
+      "hcJoiners": 185924.0,
+      "hcRatePct": 10.54,
+      "fteMean": 1179987.4,
+      "fteLeavers": 118913.5,
+      "fteJoiners": 166148.7,
+      "fteRatePct": 10.08
+    },
+    {
+      "period": "202109 to 202209",
+      "label": "2021-22",
+      "hcMean": 1373800.0,
+      "hcLeavers": 172094.0,
+      "hcJoiners": 208135.0,
+      "hcRatePct": 12.53,
+      "fteMean": 1222614.9,
+      "fteLeavers": 147257.6,
+      "fteJoiners": 187400.5,
+      "fteRatePct": 12.04
+    },
+    {
+      "period": "202209 to 202309",
+      "label": "2022-23",
+      "hcMean": 1429475.5,
+      "hcLeavers": 153602.0,
+      "hcJoiners": 228920.0,
+      "hcRatePct": 10.75,
+      "fteMean": 1274346.5,
+      "fteLeavers": 132250.1,
+      "fteJoiners": 205763.4,
+      "fteRatePct": 10.38
+    },
+    {
+      "period": "202309 to 202409",
+      "label": "2023-24",
+      "hcMean": 1495275.5,
+      "hcLeavers": 150800.0,
+      "hcJoiners": 207096.0,
+      "hcRatePct": 10.09,
+      "fteMean": 1334091.4,
+      "fteLeavers": 129389.4,
+      "fteJoiners": 186193.0,
+      "fteRatePct": 9.7
+    },
+    {
+      "period": "202409 to 202509",
+      "label": "2024-25",
+      "hcMean": 1534124.5,
+      "hcLeavers": 150534.0,
+      "hcJoiners": 171940.0,
+      "hcRatePct": 9.81,
+      "fteMean": 1368627.3,
+      "fteLeavers": 128657.9,
+      "fteJoiners": 153694.3,
+      "fteRatePct": 9.4
+    },
+    {
+      "period": "202509 to 202609",
+      "label": "2025-26",
+      "hcMean": 1542588.0,
+      "hcLeavers": 157757.0,
+      "hcJoiners": 153270.0,
+      "hcRatePct": 10.23,
+      "fteMean": 1376237.7,
+      "fteLeavers": 134561.2,
+      "fteJoiners": 136557.6,
+      "fteRatePct": 9.78
+    }
+  ],
+  "mainGroupRebound": [
+    {
+      "mainStaffGroup": "Professionally qualified clinical staff",
+      "fteMean25": 738975.6,
+      "fteLeavers25": 67093.1,
+      "fteRate25Pct": 9.08,
+      "fteMean26": 756796.0,
+      "fteLeavers26": 69887.1,
+      "fteRate26Pct": 9.23,
+      "leaversDeltaFte": 2794.0,
+      "rateDeltaPp": 0.16
+    },
+    {
+      "mainStaffGroup": "Support to clinical staff",
+      "fteMean25": 410443.5,
+      "fteLeavers25": 41607.4,
+      "fteRate25Pct": 10.14,
+      "fteMean26": 405032.3,
+      "fteLeavers26": 41567.6,
+      "fteRate26Pct": 10.26,
+      "leaversDeltaFte": -39.8,
+      "rateDeltaPp": 0.13
+    },
+    {
+      "mainStaffGroup": "NHS infrastructure support",
+      "fteMean25": 218867.7,
+      "fteLeavers25": 19914.1,
+      "fteRate25Pct": 9.1,
+      "fteMean26": 214190.5,
+      "fteLeavers26": 23080.2,
+      "fteRate26Pct": 10.78,
+      "leaversDeltaFte": 3166.1,
+      "rateDeltaPp": 1.68
+    }
+  ],
+  "staffGroupRebound": [
+    {
+      "mainStaffGroup": "Professionally qualified clinical staff",
+      "staffGroup": "HCHS doctors - All grades",
+      "mean17YrRatePct": 14.56,
+      "fteMean25": 149734.3,
+      "fteRate25Pct": 13.21,
+      "fteMean26": 155120.6,
+      "fteLeavers26": 20520.2,
+      "fteRate26Pct": 13.23,
+      "leaversDeltaFte": 743.4,
+      "rateDeltaPp": 0.02
+    },
+    {
+      "mainStaffGroup": "Professionally qualified clinical staff",
+      "staffGroup": "Nurses & health visitors",
+      "mean17YrRatePct": 9.21,
+      "fteMean25": 365440.2,
+      "fteRate25Pct": 7.84,
+      "fteMean26": 371136.4,
+      "fteLeavers26": 29609.4,
+      "fteRate26Pct": 7.98,
+      "leaversDeltaFte": 944.5,
+      "rateDeltaPp": 0.13
+    },
+    {
+      "mainStaffGroup": "Professionally qualified clinical staff",
+      "staffGroup": "Midwives",
+      "mean17YrRatePct": 9.32,
+      "fteMean25": 24249.8,
+      "fteRate25Pct": 9.22,
+      "fteMean26": 25071.1,
+      "fteLeavers26": 2332.3,
+      "fteRate26Pct": 9.3,
+      "leaversDeltaFte": 97.3,
+      "rateDeltaPp": 0.09
+    },
+    {
+      "mainStaffGroup": "Professionally qualified clinical staff",
+      "staffGroup": "Ambulance staff",
+      "mean17YrRatePct": 6.76,
+      "fteMean25": 21678.5,
+      "fteRate25Pct": 6.1,
+      "fteMean26": 23008.5,
+      "fteLeavers26": 1451.5,
+      "fteRate26Pct": 6.31,
+      "leaversDeltaFte": 128.7,
+      "rateDeltaPp": 0.21
+    },
+    {
+      "mainStaffGroup": "Professionally qualified clinical staff",
+      "staffGroup": "Scientific, therapeutic & technical staff",
+      "mean17YrRatePct": 9.83,
+      "fteMean25": 177872.9,
+      "fteRate25Pct": 8.49,
+      "fteMean26": 182459.3,
+      "fteLeavers26": 15973.8,
+      "fteRate26Pct": 8.75,
+      "leaversDeltaFte": 880.3,
+      "rateDeltaPp": 0.27
+    },
+    {
+      "mainStaffGroup": "Support to clinical staff",
+      "staffGroup": "Support to doctors, nurses & midwives",
+      "mean17YrRatePct": 10.3,
+      "fteMean25": 295863.0,
+      "fteRate25Pct": 9.83,
+      "fteMean26": 290792.4,
+      "fteLeavers26": 29095.7,
+      "fteRate26Pct": 10.01,
+      "leaversDeltaFte": 5.7,
+      "rateDeltaPp": 0.17
+    },
+    {
+      "mainStaffGroup": "Support to clinical staff",
+      "staffGroup": "Support to ambulance staff",
+      "mean17YrRatePct": 9.94,
+      "fteMean25": 26519.9,
+      "fteRate25Pct": 11.13,
+      "fteMean26": 25427.0,
+      "fteLeavers26": 2752.8,
+      "fteRate26Pct": 10.83,
+      "leaversDeltaFte": -198.0,
+      "rateDeltaPp": -0.3
+    },
+    {
+      "mainStaffGroup": "Support to clinical staff",
+      "staffGroup": "Support to ST&T staff",
+      "mean17YrRatePct": 11.21,
+      "fteMean25": 88060.6,
+      "fteRate25Pct": 10.86,
+      "fteMean26": 88813.0,
+      "fteLeavers26": 9719.1,
+      "fteRate26Pct": 10.94,
+      "leaversDeltaFte": 152.5,
+      "rateDeltaPp": 0.08
+    },
+    {
+      "mainStaffGroup": "NHS infrastructure support",
+      "staffGroup": "Central functions",
+      "mean17YrRatePct": 11.46,
+      "fteMean25": 112033.2,
+      "fteRate25Pct": 9.5,
+      "fteMean26": 108139.4,
+      "fteLeavers26": 12291.9,
+      "fteRate26Pct": 11.37,
+      "leaversDeltaFte": 1652.2,
+      "rateDeltaPp": 1.87
+    },
+    {
+      "mainStaffGroup": "NHS infrastructure support",
+      "staffGroup": "Hotel, property & estates",
+      "mean17YrRatePct": 9.45,
+      "fteMean25": 66854.6,
+      "fteRate25Pct": 9.03,
+      "fteMean26": 66740.7,
+      "fteLeavers26": 5922.7,
+      "fteRate26Pct": 8.87,
+      "leaversDeltaFte": -113.7,
+      "rateDeltaPp": -0.15
+    },
+    {
+      "mainStaffGroup": "NHS infrastructure support",
+      "staffGroup": "Managers",
+      "mean17YrRatePct": 10.68,
+      "fteMean25": 26525.1,
+      "fteRate25Pct": 7.87,
+      "fteMean26": 26046.9,
+      "fteLeavers26": 3213.2,
+      "fteRate26Pct": 12.34,
+      "leaversDeltaFte": 1125.1,
+      "rateDeltaPp": 4.46
+    },
+    {
+      "mainStaffGroup": "NHS infrastructure support",
+      "staffGroup": "Senior managers",
+      "mean17YrRatePct": 11.34,
+      "fteMean25": 13454.8,
+      "fteRate25Pct": 8.55,
+      "fteMean26": 13263.6,
+      "fteLeavers26": 1652.3,
+      "fteRate26Pct": 12.46,
+      "leaversDeltaFte": 502.6,
+      "rateDeltaPp": 3.91
+    }
+  ],
+  "doctorGrades25_26": [
+    {
+      "grade": "Associate Specialist",
+      "fteMean26": 2925.1,
+      "fteLeavers26": 133.5,
+      "fteRate26Pct": 4.56
+    },
+    {
+      "grade": "Consultant",
+      "fteMean26": 61245.3,
+      "fteLeavers26": 2723.0,
+      "fteRate26Pct": 4.45
+    },
+    {
+      "grade": "Core Training",
+      "fteMean26": 25894.2,
+      "fteLeavers26": 3751.4,
+      "fteRate26Pct": 14.49
+    },
+    {
+      "grade": "Foundation Doctor Year 1",
+      "fteMean26": 8728.9,
+      "fteLeavers26": 1686.9,
+      "fteRate26Pct": 19.32
+    },
+    {
+      "grade": "Foundation Doctor Year 2",
+      "fteMean26": 7912.1,
+      "fteLeavers26": 3280.5,
+      "fteRate26Pct": 41.46
+    },
+    {
+      "grade": "Hospital Practitioner / Clinical Assistant",
+      "fteMean26": 737.4,
+      "fteLeavers26": 129.9,
+      "fteRate26Pct": 17.61
+    },
+    {
+      "grade": "Other HCHS doctor grades",
+      "fteMean26": 798.9,
+      "fteLeavers26": 113.0,
+      "fteRate26Pct": 14.14
+    },
+    {
+      "grade": "Specialty Doctor",
+      "fteMean26": 9962.8,
+      "fteLeavers26": 652.1,
+      "fteRate26Pct": 6.54
+    },
+    {
+      "grade": "Specialty Registrar",
+      "fteMean26": 36630.1,
+      "fteLeavers26": 7980.6,
+      "fteRate26Pct": 21.79
+    },
+    {
+      "grade": "Staff Grade",
+      "fteMean26": 285.6,
+      "fteLeavers26": 69.4,
+      "fteRate26Pct": 24.3
+    }
+  ],
+  "regionalSummary": [
+    {
+      "region": "East of England",
+      "mean17YrRatePct": 11.18,
+      "rate21_22Pct": 12.69,
+      "rate24_25Pct": 10.11,
+      "rate25_26Pct": 9.99,
+      "yoyDeltaPp": -0.11
+    },
+    {
+      "region": "London",
+      "mean17YrRatePct": 11.45,
+      "rate21_22Pct": 12.54,
+      "rate24_25Pct": 9.36,
+      "rate25_26Pct": 9.69,
+      "yoyDeltaPp": 0.33
+    },
+    {
+      "region": "Midlands",
+      "mean17YrRatePct": 9.8,
+      "rate21_22Pct": 11.31,
+      "rate24_25Pct": 8.73,
+      "rate25_26Pct": 9.47,
+      "yoyDeltaPp": 0.73
+    },
+    {
+      "region": "North East and Yorkshire",
+      "mean17YrRatePct": 9.5,
+      "rate21_22Pct": 11.52,
+      "rate24_25Pct": 9.06,
+      "rate25_26Pct": 9.77,
+      "yoyDeltaPp": 0.71
+    },
+    {
+      "region": "North West",
+      "mean17YrRatePct": 9.39,
+      "rate21_22Pct": 11.3,
+      "rate24_25Pct": 9.34,
+      "rate25_26Pct": 9.69,
+      "yoyDeltaPp": 0.35
+    },
+    {
+      "region": "South East",
+      "mean17YrRatePct": 11.24,
+      "rate21_22Pct": 12.92,
+      "rate24_25Pct": 9.66,
+      "rate25_26Pct": 9.91,
+      "yoyDeltaPp": 0.25
+    },
+    {
+      "region": "South West",
+      "mean17YrRatePct": 11.47,
+      "rate21_22Pct": 12.77,
+      "rate24_25Pct": 10.38,
+      "rate25_26Pct": 10.29,
+      "yoyDeltaPp": -0.09
+    }
+  ],
+  "regionalRange": {
+    "mean17YrPp": 2.75,
+    "range25_26Pp": 0.83
+  },
+  "ageBand25_26": [
+    {
+      "ageBand": "Under 25",
+      "fteMean26": 69172.6,
+      "fteLeavers26": 11044.8,
+      "fteRate26Pct": 15.97,
+      "hcRate26Pct": 16.41
+    },
+    {
+      "ageBand": "25 to 34",
+      "fteMean26": 355061.7,
+      "fteLeavers26": 53669.4,
+      "fteRate26Pct": 15.12,
+      "hcRate26Pct": 15.52
+    },
+    {
+      "ageBand": "35 to 44",
+      "fteMean26": 361779.8,
+      "fteLeavers26": 27995.3,
+      "fteRate26Pct": 7.74,
+      "hcRate26Pct": 8.07
+    },
+    {
+      "ageBand": "45 to 54",
+      "fteMean26": 316579.1,
+      "fteLeavers26": 14622.2,
+      "fteRate26Pct": 4.62,
+      "hcRate26Pct": 4.89
+    },
+    {
+      "ageBand": "55 to 64",
+      "fteMean26": 237442.8,
+      "fteLeavers26": 19040.7,
+      "fteRate26Pct": 8.02,
+      "hcRate26Pct": 8.78
+    },
+    {
+      "ageBand": "65 and over",
+      "fteMean26": 36201.7,
+      "fteLeavers26": 8188.8,
+      "fteRate26Pct": 22.62,
+      "hcRate26Pct": 23.86
+    }
+  ],
+  "providerBenchmark": {
+    "nationalProviderFteMean": 1300677.8,
+    "nationalProviderFteLeavers": 113654.4,
+    "nationalProviderCrudeRatePct": 8.74,
+    "clusters": [
+      {
+        "cluster": "Mental Health",
+        "matchedOrgs": 46,
+        "fteMean": 238240.7,
+        "fteLeavers": 24727.4,
+        "crudeRatePct": 10.38,
+        "expectedFromMixPct": 9.08,
+        "withinGroupExcessPp": 1.29,
+        "smr": 1.143
+      },
+      {
+        "cluster": "Community Provider Trust",
+        "matchedOrgs": 12,
+        "fteMean": 40472.4,
+        "fteLeavers": 3944.8,
+        "crudeRatePct": 9.75,
+        "expectedFromMixPct": 8.89,
+        "withinGroupExcessPp": 0.85,
+        "smr": 1.096
+      },
+      {
+        "cluster": "Acute",
+        "matchedOrgs": 133,
+        "fteMean": 965424.2,
+        "fteLeavers": 80494.7,
+        "crudeRatePct": 8.34,
+        "expectedFromMixPct": 8.67,
+        "withinGroupExcessPp": -0.34,
+        "smr": 0.961
+      },
+      {
+        "cluster": "Ambulance",
+        "matchedOrgs": 10,
+        "fteMean": 56540.5,
+        "fteLeavers": 4487.5,
+        "crudeRatePct": 7.94,
+        "expectedFromMixPct": 8.25,
+        "withinGroupExcessPp": -0.31,
+        "smr": 0.962
+      },
+      {
+        "cluster": "Integrated Care Board",
+        "matchedOrgs": 30,
+        "fteMean": 14690.6,
+        "fteLeavers": 5058.8,
+        "crudeRatePct": 34.44,
+        "expectedFromMixPct": 9.73,
+        "withinGroupExcessPp": 24.71,
+        "smr": 3.539
+      }
+    ],
+    "top20Overlap": 20,
+    "spearmanCrudeVsExcess": 0.9842,
+    "flaggedQueueCount": 25,
+    "topFlaggedTrusts": [
+      {
+        "code": "RBQ",
+        "name": "Liverpool Heart and Chest Hospital NHS Foundation Trust",
+        "cluster": "Acute",
+        "region": "North West",
+        "fteMean": 1670.0,
+        "fteLeavers": 395.2,
+        "crudeRatePct": 23.66,
+        "expectedFromMixPct": 8.58,
+        "excessPp": 15.09,
+        "smr": 2.759,
+        "monthlyAnnualizedPct": 14.73
+      },
+      {
+        "code": "RAT",
+        "name": "North East London NHS Foundation Trust",
+        "cluster": "Mental Health",
+        "region": "London",
+        "fteMean": 6878.2,
+        "fteLeavers": 1364.4,
+        "crudeRatePct": 19.84,
+        "expectedFromMixPct": 8.94,
+        "excessPp": 10.9,
+        "smr": 2.218,
+        "monthlyAnnualizedPct": 18.77
+      },
+      {
+        "code": "RY7",
+        "name": "Wirral Community Health and Care NHS Foundation Trust",
+        "cluster": "Community Provider Trust",
+        "region": "North West",
+        "fteMean": 1361.9,
+        "fteLeavers": 247.5,
+        "crudeRatePct": 18.18,
+        "expectedFromMixPct": 8.32,
+        "excessPp": 9.86,
+        "smr": 2.186,
+        "monthlyAnnualizedPct": 17.2
+      },
+      {
+        "code": "REP",
+        "name": "Liverpool Women's NHS Foundation Trust",
+        "cluster": "Acute",
+        "region": "North West",
+        "fteMean": 1556.8,
+        "fteLeavers": 235.8,
+        "crudeRatePct": 15.15,
+        "expectedFromMixPct": 8.02,
+        "excessPp": 7.13,
+        "smr": 1.889,
+        "monthlyAnnualizedPct": 16.06
+      },
+      {
+        "code": "G6V2S",
+        "name": "North London NHS Foundation Trust",
+        "cluster": "Mental Health",
+        "region": "London",
+        "fteMean": 5839.3,
+        "fteLeavers": 898.8,
+        "crudeRatePct": 15.39,
+        "expectedFromMixPct": 9.57,
+        "excessPp": 5.82,
+        "smr": 1.608,
+        "monthlyAnnualizedPct": 61.34
+      },
+      {
+        "code": "RA9",
+        "name": "Torbay and South Devon NHS Foundation Trust",
+        "cluster": "Acute",
+        "region": "South West",
+        "fteMean": 5756.3,
+        "fteLeavers": 821.5,
+        "crudeRatePct": 14.27,
+        "expectedFromMixPct": 9.02,
+        "excessPp": 5.25,
+        "smr": 1.583,
+        "monthlyAnnualizedPct": 19.33
+      },
+      {
+        "code": "RCX",
+        "name": "Queen Elizabeth Hospital King's Lynn NHS Foundation Trust",
+        "cluster": "Acute",
+        "region": "East of England",
+        "fteMean": 3329.7,
+        "fteLeavers": 443.1,
+        "crudeRatePct": 13.31,
+        "expectedFromMixPct": 8.61,
+        "excessPp": 4.7,
+        "smr": 1.546,
+        "monthlyAnnualizedPct": 13.87
+      },
+      {
+        "code": "RXX",
+        "name": "Surrey and Borders Partnership NHS Foundation Trust",
+        "cluster": "Mental Health",
+        "region": "South East",
+        "fteMean": 3180.9,
+        "fteLeavers": 442.7,
+        "crudeRatePct": 13.92,
+        "expectedFromMixPct": 9.63,
+        "excessPp": 4.29,
+        "smr": 1.445,
+        "monthlyAnnualizedPct": 15.29
+      },
+      {
+        "code": "RV3",
+        "name": "Central and North West London NHS Foundation Trust",
+        "cluster": "Mental Health",
+        "region": "London",
+        "fteMean": 7959.4,
+        "fteLeavers": 1051.6,
+        "crudeRatePct": 13.21,
+        "expectedFromMixPct": 8.96,
+        "excessPp": 4.25,
+        "smr": 1.474,
+        "monthlyAnnualizedPct": 21.22
+      },
+      {
+        "code": "RET",
+        "name": "Walton Centre NHS Foundation Trust",
+        "cluster": "Acute",
+        "region": "North West",
+        "fteMean": 1399.5,
+        "fteLeavers": 179.0,
+        "crudeRatePct": 12.79,
+        "expectedFromMixPct": 8.69,
+        "excessPp": 4.1,
+        "smr": 1.471,
+        "monthlyAnnualizedPct": 22.04
+      }
+    ]
+  },
+  "backtest": {
+    "seriesCount": 77,
+    "years": [
+      {
+        "period": "202109 to 202209",
+        "label": "2021-22",
+        "seriesCount": 77,
+        "wape1YrPct": 16.3,
+        "wape3YrPct": 17.7,
+        "winner": "1-year persistence"
+      },
+      {
+        "period": "202209 to 202309",
+        "label": "2022-23",
+        "seriesCount": 77,
+        "wape1YrPct": 16.2,
+        "wape3YrPct": 4.01,
+        "winner": "3-year mean"
+      },
+      {
+        "period": "202309 to 202409",
+        "label": "2023-24",
+        "seriesCount": 77,
+        "wape1YrPct": 8.66,
+        "wape3YrPct": 12.45,
+        "winner": "1-year persistence"
+      },
+      {
+        "period": "202409 to 202509",
+        "label": "2024-25",
+        "seriesCount": 77,
+        "wape1YrPct": 6.42,
+        "wape3YrPct": 15.04,
+        "winner": "1-year persistence"
+      },
+      {
+        "period": "202509 to 202609",
+        "label": "2025-26",
+        "seriesCount": 77,
+        "wape1YrPct": 7.38,
+        "wape3YrPct": 8.01,
+        "winner": "1-year persistence"
+      }
+    ],
+    "pooledWape1YrPct": 11.13,
+    "pooledWape3YrPct": 11.55,
+    "wins3Yr": 1
+  },
+  "hypotheses": {
+    "H1": {
+      "status": "supported",
+      "infraLeaversDeltaFte": 3166.1,
+      "netLeaversDeltaFte": 5903.3,
+      "infraShareOfNetIncreasePct": 53.6
+    },
+    "H2": {
+      "status": "supported",
+      "regionalRange25_26Pp": 0.83,
+      "regionalRange17YrMeanPp": 2.75
+    },
+    "H3": {
+      "status": "rejected",
+      "mhVsAcuteCrudeGapPp": 2.04,
+      "mhVsAcuteMixGapPp": 0.41,
+      "mhVsAcuteWithinGapPp": 1.63,
+      "top20Overlap": 20
+    },
+    "H4": {
+      "status": "inconclusive",
+      "wins3YrOutOf5": 1,
+      "pooledWape1YrPct": 11.13,
+      "pooledWape3YrPct": 11.55
+    }
+  }
+}

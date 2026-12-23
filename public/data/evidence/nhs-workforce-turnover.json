@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "caseId": "nhs-workforce-turnover",
+  "status": "verified",
+  "source": {
+    "publisher": "NHS England",
+    "name": "NHS HCHS Workforce Statistics, Turnover & Turnover Benchmarking (September 2026)",
+    "url": "https://files.digital.nhs.uk/0A/D6A7BD/NHS%20HCHS%20Workforce%20Statistics%2C%20Turnover%20-%20CSV%20data%20files%2C%20September%202026.zip",
+    "benchmarkUrl": "https://files.digital.nhs.uk/F3/619530/NHS%20HCHS%20Workforce%20Statistics%2C%20Turnover%20benchmarking%20-%20CSV%20data%20files%2C%20September%202026.zip",
+    "license": "UK Open Government Licence",
+    "sha256": "00e41676dbbedb802d1966dba516582cff06652a3668321d3c85a4395ea1cfef",
+    "benchmarkSha256": "7d577df022e74f497ed8b024b00ee4c254ee95514e8c1f6179295168c328a3e1",
+    "rows": 231972,
+    "grain": "17 annual England/region/staff-group/grade/age/nationality tables plus Sep-26 organization annual and monthly benchmarking.",
+    "analysisPeriod": [
+      "2009-09",
+      "2026-09"
+    ]
+  },
+  "validation": {
+    "checks": [
+      "Verified SHA-256 digests of both pinned NHS England ZIP archives against sources.json",
+      "Verified key uniqueness, zero non-numeric suppression, and numerator/denominator reconciliation across all 5 CSVs",
+      "Separated 30 matched ICBs and 18 unmatched restructuring orgs from 201 matched NHS provider trusts",
+      "Independently verified national series and 201-provider cluster mix decomposition in DuckDB SQL"
+    ],
+    "metricsFile": "/data/nhs-workforce-turnover-metrics.json",
+    "metricsSha256": "236bde3240b99c56da429389034923a362523db7e9989eede2813e7e3cc1ebc8",
+    "analysisHashes": {
+      "analyze.py": "9ecc2f620d51fc56454c56f5938535b84081c18c8f2ff098fbe72a73c125e91a",
+      "check.py": "28f6d417543d3613ee739e4b9465e0ed68ffe3dbaea0aa3588a7a731fe2612ae",
+      "publish.py": "9db9c63f697eb234086fa1435e2cc1ad445cac5ab57a20e04f418b4e3d8a6da1",
+      "PLAN.md": "6c6aafedccd752f07d1ea4a8ee94243559909c27a5124a3c23f3b8e85623a78e"
+    }
+  },
+  "artifacts": [
+    "/images/nhs-turnover-rebound.png",
+    "/images/nhs-turnover-mix-adjustment.png",
+    "/images/nhs-turnover-age-backtest.png"
+  ],
+  "artifactHashes": {
+    "/images/nhs-turnover-rebound.png": "a1d7f62b419ee2f2cc1390313300e18e56de433927d9eb2ad8b3545484f546c7",
+    "/images/nhs-turnover-mix-adjustment.png": "b6d2037776bf71756800eb75a701087feefc2be49ac9792afcc197a18fd8445e",
+    "/images/nhs-turnover-age-backtest.png": "821faac0863f29ffaa9c1335f4e11035d7867975e44bc368406516f75db4fcf5"
+  },
+  "evidenceBoundary": "Aggregate observational workforce turnover counts from NHS England HCHS releases. Does not track individual departures, causal drivers, or intervention outcomes."
+}

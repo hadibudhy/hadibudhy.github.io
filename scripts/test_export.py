@@ -229,8 +229,8 @@ def healthcare(page, origin):
     for width in WIDTHS:
         page.set_viewport_size({"width":width, "height":900})
         page.goto(origin + "/projects/?domain=healthcare", wait_until="networkidle")
-        expect(page.locator(".project-card")).to_have_count(1)
-        page.locator(".project-card a").click()
+        expect(page.locator(".project-card")).to_have_count(2)
+        page.locator(".project-card a[href='/projects/2026-12-20-emergency-care/']").click()
         page.wait_for_url(origin+"/projects/2026-12-20-emergency-care/")
         page.locator("a[href='#wait-drivers']").click()
         for hour,total,share in [(4,"52,226","73.0%"),(8,"32,134","83.9%"),(12,"16,589","86.4%")]:
@@ -269,6 +269,9 @@ def fresh_review(page, origin):
         page.goto(origin + "/projects/?domain=supply-chain", wait_until="networkidle")
         expect(page.locator(".project-card")).to_have_count(1)
         expect(page.locator(".project-card a")).to_have_attribute("href", "/projects/2026-12-19-fresh-retail-stockouts/")
+        page.goto(origin + "/projects/?domain=people-hr", wait_until="networkidle")
+        expect(page.locator(".project-card")).to_have_count(1)
+        expect(page.locator(".project-card a")).to_have_attribute("href", "/projects/2026-12-22-nhs-workforce-turnover/")
     print("FreshRetailNet flagship, supply-chain filter and six review scenarios passed at five widths.")
 
 
@@ -278,7 +281,7 @@ def hiring_paths(page, origin):
         page.set_viewport_size({"width": width, "height": 890})
         page.goto(origin + "/", wait_until="networkidle")
         assert page.locator(".project-card .section-kicker").all_text_contents() == [
-            "Business intelligence", "Data analytics", "Data science", "Data engineering", "Data science", "Business intelligence", "Data analytics"
+            "Data analytics", "Business intelligence", "Data analytics", "Data science", "Data engineering", "Data science", "Business intelligence", "Data analytics"
         ]
         assert "From data engineering to data science." == " ".join(page.locator("h1").inner_text().split())
         assert page.locator('meta[property="og:title"]').get_attribute("content") == page.title()
