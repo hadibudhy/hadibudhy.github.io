@@ -1,9 +1,12 @@
 from dataclasses import dataclass
-import time
+import ipaddress
 import json
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+import socket
+import time
 from typing import Protocol
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlparse
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from .baseline import classify
 from .redact import redact
@@ -12,6 +15,67 @@ from .schemas import Complaint, Playbook, Queue
 
 class ProviderError(RuntimeError):
     pass
+
+
+class _NoRedirectHandler(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise ProviderError("gateway redirects are disabled")
+
+
+def _is_forbidden_ip(addr: ipaddress.IPv4Address | ipaddress.IPv6Address) -> bool:
+    if isinstance(addr, ipaddress.IPv6Address) and addr.ipv4_mapped is not None:
+        addr = addr.ipv4_mapped
+    return (
+        addr.is_private
+        or addr.is_loopback
+        or addr.is_link_local
+        or addr.is_multicast
+        or addr.is_reserved
+        or addr.is_unspecified
+    )
+
+
+def validate_gateway_endpoint(endpoint: str, allowed_hosts: tuple[str, ...]) -> str:
+    """Validate an outbound gateway URL against SSRF rules before connecting."""
+    parsed = urlparse(endpoint)
+    if parsed.scheme != "https":
+        raise ProviderError("gateway endpoint must use https")
+    if not parsed.hostname or parsed.username or parsed.password:
+        raise ProviderError("gateway endpoint has an invalid host or userinfo")
+
+    host = parsed.hostname.lower().rstrip(".")
+    normalized_allowlist = {h.strip().lower().rstrip(".") for h in allowed_hosts if h.strip()}
+    if not normalized_allowlist:
+        raise ProviderError("gateway host allowlist is empty")
+    if host not in normalized_allowlist:
+        raise ProviderError("gateway host is not in allowlist")
+
+    if host == "localhost" or host.endswith(".localhost"):
+        raise ProviderError("gateway host must not be localhost")
+
+    port = parsed.port or 443
+    try:
+        literal = ipaddress.ip_address(host)
+    except ValueError:
+        try:
+            infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+        except OSError as error:
+            raise ProviderError("gateway DNS resolution failed") from error
+        if not infos:
+            raise ProviderError("gateway DNS resolution returned no addresses")
+        for info in infos:
+            resolved_ip = info[4][0].split("%", 1)[0]
+            try:
+                addr = ipaddress.ip_address(resolved_ip)
+            except ValueError as error:
+                raise ProviderError("gateway DNS returned an invalid address") from error
+            if _is_forbidden_ip(addr):
+                raise ProviderError("gateway host resolves to a forbidden IP range")
+    else:
+        if _is_forbidden_ip(literal):
+            raise ProviderError("gateway IP is in a forbidden range")
+
+    return endpoint
 
 
 class TriageProvider(Protocol):
@@ -59,19 +123,25 @@ class RetryingProvider:
 
 @dataclass
 class JsonGatewayProvider:
-    """Small provider adapter for an approved internal JSON/LLM gateway.
+    """Provider adapter for an explicitly allowlisted internal HTTPS JSON/LLM gateway.
 
     The gateway must return: {"queue": str, "summary": str, "confidence": number}.
-    The adapter keeps provider-specific transport outside the business service.
+    Outbound URLs are strictly validated against HTTPS, an explicit host allowlist,
+    non-private/non-link-local IP resolution, disabled redirects, and response size limits.
     """
 
     endpoint: str
     api_key: str
+    allowed_hosts: tuple[str, ...] = ()
     model: str = "approved-triage-model"
     timeout_seconds: float = 8.0
+    max_response_bytes: int = 1_048_576
     name: str = "json-gateway"
 
     def triage(self, complaint: Complaint, playbooks: list[Playbook]) -> tuple[Queue, str, float]:
+        if not (0 < self.timeout_seconds <= 30.0):
+            raise ProviderError("gateway timeout must be between 0 and 30 seconds")
+        safe_url = validate_gateway_endpoint(self.endpoint, self.allowed_hosts)
         payload = {
             "model": self.model,
             "task": "route_complaint_with_grounded_summary",
@@ -79,13 +149,25 @@ class JsonGatewayProvider:
             "playbooks": [{"id": book.playbook_id, "title": book.title, "steps": book.steps} for book in playbooks],
             "output_schema": {"queue": "string", "summary": "string", "confidence": "number"},
         }
-        request = Request(self.endpoint, data=json.dumps(payload).encode(), method="POST", headers={
-            "content-type": "application/json", "authorization": f"Bearer {self.api_key}",
-        })
+        request = Request(
+            safe_url,
+            data=json.dumps(payload).encode(),
+            method="POST",
+            headers={
+                "content-type": "application/json",
+                "authorization": f"Bearer {self.api_key}",
+            },
+        )
+        opener = build_opener(_NoRedirectHandler())
         try:
-            with urlopen(request, timeout=self.timeout_seconds) as response:
-                result = json.loads(response.read().decode())
-        except (HTTPError, URLError, TimeoutError, json.JSONDecodeError) as error:
+            with opener.open(request, timeout=self.timeout_seconds) as response:  # noqa: S310
+                raw = response.read(self.max_response_bytes + 1)
+                if len(raw) > self.max_response_bytes:
+                    raise ProviderError("gateway response exceeded maximum size")
+                result = json.loads(raw.decode("utf-8"))
+        except ProviderError:
+            raise
+        except (HTTPError, URLError, TimeoutError, UnicodeDecodeError, json.JSONDecodeError) as error:
             raise ProviderError("gateway request failed") from error
         try:
             return result["queue"], result["summary"], float(result["confidence"])
