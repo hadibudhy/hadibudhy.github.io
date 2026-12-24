@@ -127,3 +127,54 @@ def test_api_token_enforced_when_configured(monkeypatch):
     )
     assert ok.status_code == 200
     assert ok.json()["queue"] == "banking"
+
+
+def test_validate_gateway_returns_pinned_ip():
+    fake_dns = [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 443))]
+    with patch("complaintflow.provider.socket.getaddrinfo", return_value=fake_dns):
+        url, host, port, pinned_ip = validate_gateway_endpoint(
+            "https://gateway.example.com/triage", ("gateway.example.com",)
+        )
+    assert url == "https://gateway.example.com/triage"
+    assert host == "gateway.example.com"
+    assert port == 443
+    assert pinned_ip == "93.184.216.34"
+
+
+def test_dns_rebinding_blocked_via_pinned_connection():
+    from complaintflow.provider import _PinnedHTTPSConnection
+
+    calls = {"dns": 0, "connect": []}
+
+    def rebinding_dns(*args, **kwargs):
+        calls["dns"] += 1
+        ip = "93.184.216.34" if calls["dns"] == 1 else "169.254.169.254"
+        return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", (ip, 443))]
+
+    class FakeSock:
+        def close(self):
+            pass
+
+    class FakeContext:
+        verify_mode = 2
+        check_hostname = True
+
+        def wrap_socket(self, sock, server_hostname=None):
+            calls["sni"] = server_hostname
+            return sock
+
+    def fake_create_connection(address, timeout, source_address):
+        calls["connect"].append(address)
+        return FakeSock()
+
+    with patch("complaintflow.provider.socket.getaddrinfo", side_effect=rebinding_dns):
+        _url, host, port, pinned_ip = validate_gateway_endpoint(
+            "https://gateway.example.com/triage", ("gateway.example.com",)
+        )
+        conn = _PinnedHTTPSConnection(host, port, pinned_ip, timeout=5.0, context=FakeContext())
+        with patch("complaintflow.provider.socket.create_connection", side_effect=fake_create_connection):
+            conn.connect()
+
+    assert calls["dns"] == 1
+    assert calls["connect"] == [("93.184.216.34", 443)]
+    assert calls["sni"] == "gateway.example.com"

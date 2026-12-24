@@ -1,12 +1,14 @@
 from dataclasses import dataclass
+import http.client
 import ipaddress
 import json
 import socket
+import ssl
 import time
 from typing import Protocol
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener
 
 from .baseline import classify
 from .redact import redact
@@ -35,8 +37,13 @@ def _is_forbidden_ip(addr: ipaddress.IPv4Address | ipaddress.IPv6Address) -> boo
     )
 
 
-def validate_gateway_endpoint(endpoint: str, allowed_hosts: tuple[str, ...]) -> str:
-    """Validate an outbound gateway URL against SSRF rules before connecting."""
+def validate_gateway_endpoint(endpoint: str, allowed_hosts: tuple[str, ...]) -> tuple[str, str, int, str]:
+    """Validate an outbound gateway URL against SSRF rules and return (url, host, port, pinned_ip).
+
+    Every resolved address must be non-forbidden; returning the validated IP lets
+    the HTTPS connection pin to it so a second DNS lookup cannot rebind to a
+    private or metadata address (TOCTOU mitigation).
+    """
     parsed = urlparse(endpoint)
     if parsed.scheme != "https":
         raise ProviderError("gateway endpoint must use https")
@@ -63,6 +70,7 @@ def validate_gateway_endpoint(endpoint: str, allowed_hosts: tuple[str, ...]) -> 
             raise ProviderError("gateway DNS resolution failed") from error
         if not infos:
             raise ProviderError("gateway DNS resolution returned no addresses")
+        pinned_ip = ""
         for info in infos:
             resolved_ip = info[4][0].split("%", 1)[0]
             try:
@@ -71,11 +79,55 @@ def validate_gateway_endpoint(endpoint: str, allowed_hosts: tuple[str, ...]) -> 
                 raise ProviderError("gateway DNS returned an invalid address") from error
             if _is_forbidden_ip(addr):
                 raise ProviderError("gateway host resolves to a forbidden IP range")
+            if not pinned_ip:
+                pinned_ip = str(addr)
+        return endpoint, host, port, pinned_ip
     else:
         if _is_forbidden_ip(literal):
             raise ProviderError("gateway IP is in a forbidden range")
+        return endpoint, host, port, str(literal)
 
-    return endpoint
+
+class _PinnedHTTPSConnection(http.client.HTTPSConnection):
+    """HTTPS connection pinned to a pre-validated IP while preserving TLS SNI/hostname verification."""
+
+    def __init__(self, host: str, port: int, pinned_ip: str, timeout: float, context: ssl.SSLContext | None = None):
+        super().__init__(host=host, port=port, timeout=timeout, context=context)
+        self._pinned_ip = pinned_ip
+
+    def connect(self) -> None:
+        raw_sock = socket.create_connection((self._pinned_ip, self.port), self.timeout, self.source_address)
+        try:
+            if self._tunnel_host:
+                self.sock = raw_sock
+                self._tunnel()
+            self.sock = self._context.wrap_socket(raw_sock, server_hostname=self.host)
+        except Exception:
+            raw_sock.close()
+            raise
+
+
+class _PinnedHTTPSHandler(HTTPSHandler):
+    def __init__(self, pinned_host: str, pinned_ip: str, context: ssl.SSLContext | None = None):
+        super().__init__(context=context or ssl.create_default_context())
+        self._pinned_host = pinned_host
+        self._pinned_ip = pinned_ip
+
+    def https_open(self, req):
+        def factory(host, **kwargs):
+            hostname = host.rsplit(":", 1)[0].strip("[]").lower().rstrip(".")
+            if hostname != self._pinned_host:
+                raise ProviderError("gateway host mismatch during pinned connect")
+            port = kwargs.pop("port", None)
+            if port is None:
+                if ":" in host and not host.endswith("]"):
+                    port = int(host.rsplit(":", 1)[1])
+                else:
+                    port = 443
+            timeout = kwargs.pop("timeout", socket._GLOBAL_DEFAULT_TIMEOUT)
+            return _PinnedHTTPSConnection(hostname, port, self._pinned_ip, timeout, context=self._context)
+
+        return self.do_open(factory, req)
 
 
 class TriageProvider(Protocol):
@@ -127,7 +179,8 @@ class JsonGatewayProvider:
 
     The gateway must return: {"queue": str, "summary": str, "confidence": number}.
     Outbound URLs are strictly validated against HTTPS, an explicit host allowlist,
-    non-private/non-link-local IP resolution, disabled redirects, and response size limits.
+    non-private/non-link-local IP resolution, DNS-rebinding-safe IP pinning with TLS SNI,
+    disabled redirects, and response size limits.
     """
 
     endpoint: str
@@ -141,7 +194,7 @@ class JsonGatewayProvider:
     def triage(self, complaint: Complaint, playbooks: list[Playbook]) -> tuple[Queue, str, float]:
         if not (0 < self.timeout_seconds <= 30.0):
             raise ProviderError("gateway timeout must be between 0 and 30 seconds")
-        safe_url = validate_gateway_endpoint(self.endpoint, self.allowed_hosts)
+        safe_url, pinned_host, _port, pinned_ip = validate_gateway_endpoint(self.endpoint, self.allowed_hosts)
         payload = {
             "model": self.model,
             "task": "route_complaint_with_grounded_summary",
@@ -158,7 +211,7 @@ class JsonGatewayProvider:
                 "authorization": f"Bearer {self.api_key}",
             },
         )
-        opener = build_opener(_NoRedirectHandler())
+        opener = build_opener(_PinnedHTTPSHandler(pinned_host, pinned_ip), _NoRedirectHandler())
         try:
             with opener.open(request, timeout=self.timeout_seconds) as response:  # noqa: S310
                 raw = response.read(self.max_response_bytes + 1)
