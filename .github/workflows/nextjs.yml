@@ -42,7 +42,9 @@ jobs:
         run: python -m pytest analytics/tests -q
       - name: Test complaint routing and escalation
         working-directory: ai_engineering/complaintflow
-        run: python -m pytest -q
+        run: |
+          python -m pip install --quiet -e ".[test]"
+          python -m pytest -q
       - name: Build CI analytics marts
         run: |
           mkdir -p target
