@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "caseId": "hotel-booking-cancellations",
+  "status": "verified",
+  "source": {
+    "publisher": "Data in Brief (Ant\u00f3nio, de Almeida & Nunes, 2019) via TidyTuesday",
+    "name": "Hotel booking demand datasets (City Hotel & Resort Hotel, Portugal)",
+    "url": "https://github.com/rfordatascience/tidytuesday/blob/main/data/2020/2020-02-11/readme.md",
+    "paperUrl": "https://doi.org/10.1016/j.dib.2018.11.126",
+    "license": "CC BY 4.0",
+    "sha256": "7c2ae42a7353905ea136e5c2287f17c92c5435826598bfbb8491c6f0c7b1fc06",
+    "rows": 119390,
+    "validCommercialRows": 117398,
+    "grain": "One row per hotel booking record across City Hotel and Resort Hotel (no unique reservation key).",
+    "analysisPeriod": [
+      "2015-07-01",
+      "2017-08-31"
+    ]
+  },
+  "validation": {
+    "checks": [
+      "Verified SHA-256 digest of hotels.csv against analysis_data/portfolio-sources/sources.json",
+      "Audited and excluded 1,992 non-commercial/anomalous rows (adr<=0, adr>1000, nights=0, guests=0)",
+      "Identified 14,587 Non Refund rows (99.4% canceled, 92.9% exact-duplicate PRT Groups/Offline TA/TO blocks)",
+      "Independently verified headline, Non Refund audit, segments, lead bands, split, and leakage counts in DuckDB SQL",
+      "Trained on resolved 2015-2016 No Deposit bookings only and evaluated out-of-time on 2017 arrivals with bootstrap 95% CIs"
+    ],
+    "metricsFile": "/data/hotel-cancellations-metrics.json",
+    "metricsSha256": "edf9ff18880f0d1677f72317574c3b343183f0b917e992a42e9465a40dd16557",
+    "analysisHashes": {
+      "analyze.py": "975c6ee9fad35c65e4698b61483333cefe88fd6ef73f3d55b11bdea068a9910e",
+      "check.py": "fb1806390a5a73861afa27623c34dd2b52f2272b45e5d530ef4127a5cb09c5b7",
+      "check.sql": "777d2c0afccd4bae80e75206a7f48cf14c0df6cdebb5b278fdddd656d270558b",
+      "publish.py": "e865528b0b7353407491e07b0ac20e9a809912fc5c4359665297b1e4dd80cd1d",
+      "PLAN.md": "e4ede3c96af1d07f37b7eeca41fd5478144d76b79340614c3f5d3dfc89f73cbb"
+    }
+  },
+  "artifacts": [
+    "/images/hotel-cancellations-exposure.png",
+    "/images/hotel-cancellations-seasonality-leadtime.png",
+    "/images/hotel-cancellations-backtest.png"
+  ],
+  "artifactHashes": {
+    "/images/hotel-cancellations-exposure.png": "e0aa3c1e81f0925edae7bf01ce9889e027abb15a266dc1d49974029f65956f9e",
+    "/images/hotel-cancellations-seasonality-leadtime.png": "3ed69e0a25e6f3682699678c710de042a171e06e450dc0ee23c67964af50aeff",
+    "/images/hotel-cancellations-backtest.png": "a6069e9a3d8f3d3999c0f989f21b5b5c0c0a1fbfc572f7e601009ad2b1c16476"
+  },
+  "evidenceBoundary": "Historical PMS booking logs for two Portuguese hotels (2015-07 to 2017-08). Omits checkout abandoners and room costs, so it cannot estimate causal price elasticity or realized net revenue lift without a controlled checkout experiment."
+}

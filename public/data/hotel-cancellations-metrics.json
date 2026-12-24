@@ -1,0 +1,596 @@
+{
+  "source": {
+    "file": "hotels.csv",
+    "sha256": "7c2ae42a7353905ea136e5c2287f17c92c5435826598bfbb8491c6f0c7b1fc06",
+    "rawRows": 119390,
+    "arrivalStart": "2015-07-01",
+    "arrivalEnd": "2017-08-31",
+    "validCommercialRows": 117398,
+    "excludedRows": 1992,
+    "exclusionBreakdown": {
+      "adrLeZero": 1960,
+      "adrGt1000": 1,
+      "zeroNights": 715,
+      "zeroGuests": 180
+    },
+    "exactDuplicateRawRows": 31994
+  },
+  "headline": {
+    "validBookings": 117398,
+    "validNights": 405786,
+    "totalBookedRevEur": 42708813.15,
+    "canceledBookedRevEur": 16721837.12,
+    "canceledRevSharePct": 39.15,
+    "bookingCancelRatePct": 37.49,
+    "lateCancelRevEur": 3287193.74,
+    "lateCancelShareOfCanceledRevPct": 19.66,
+    "noDepositBookings": 102650,
+    "noDepositBookedRevEur": 39043780.87,
+    "noDepositCanceledRevEur": 13102901.92,
+    "noDepositCancelRatePct": 28.72,
+    "noDepositLateCancelRevEur": 3148882.5
+  },
+  "nonRefundAudit": {
+    "rawRows": 14587,
+    "rawCanceled": 14494,
+    "rawCancelRatePct": 99.36,
+    "exactDuplicateRows": 13549,
+    "exactDuplicatePct": 92.88,
+    "prtCountryRows": 14176,
+    "prtCountryPct": 97.18,
+    "groupsAndOfflineTaRows": 14178,
+    "groupsAndOfflineTaPct": 97.2,
+    "medianDaysBeforeArrivalCanceled": 102.0,
+    "noDepositMedianDaysBeforeArrivalCanceled": 35.0,
+    "hotelDepositBreakdown": [
+      {
+        "hotel": "City Hotel",
+        "depositType": "No Deposit",
+        "bookings": 65204,
+        "cancelRatePct": 30.85,
+        "bookedRevEur": 22086701.05,
+        "canceledRevEur": 7708165.82,
+        "lateCancelRevEur": 2246521.67
+      },
+      {
+        "hotel": "City Hotel",
+        "depositType": "Non Refund",
+        "bookings": 12867,
+        "cancelRatePct": 99.81,
+        "bookedRevEur": 3166855.86,
+        "canceledRevEur": 3160872.84,
+        "lateCancelRevEur": 95159.57
+      },
+      {
+        "hotel": "City Hotel",
+        "depositType": "Refundable",
+        "bookings": 20,
+        "cancelRatePct": 70.0,
+        "bookedRevEur": 11444.87,
+        "canceledRevEur": 10621.12,
+        "lateCancelRevEur": 9751.12
+      },
+      {
+        "hotel": "Resort Hotel",
+        "depositType": "No Deposit",
+        "bookings": 37446,
+        "cancelRatePct": 25.01,
+        "bookedRevEur": 16957079.82,
+        "canceledRevEur": 5394736.1,
+        "lateCancelRevEur": 902360.83
+      },
+      {
+        "hotel": "Resort Hotel",
+        "depositType": "Non Refund",
+        "bookings": 1719,
+        "cancelRatePct": 95.99,
+        "bookedRevEur": 449191.04,
+        "canceledRevEur": 438064.19,
+        "lateCancelRevEur": 25022.5
+      },
+      {
+        "hotel": "Resort Hotel",
+        "depositType": "Refundable",
+        "bookings": 142,
+        "cancelRatePct": 15.49,
+        "bookedRevEur": 37540.51,
+        "canceledRevEur": 9377.05,
+        "lateCancelRevEur": 8378.05
+      }
+    ]
+  },
+  "segmentExposure": [
+    {
+      "segment": "Online TA",
+      "bookings": 56089,
+      "nights": 201256,
+      "meanAdrEur": 117.99,
+      "meanLeadDays": 83.4,
+      "cancelRatePct": 36.94,
+      "bookedRevEur": 23934785.2,
+      "canceledRevEur": 10227646.11,
+      "canceledRevSharePct": 61.16,
+      "noDepositCanceledRevEur": 10200797.1,
+      "noDepositCanceledRevSharePct": 77.85,
+      "nonRefundCanceledRevEur": 12670.48,
+      "lateCancelRevEur": 2121902.44,
+      "noDepositLateCancelRevEur": 2105160.93,
+      "noDepositLateCancelRevSharePct": 66.85,
+      "exactDedupBookings": 51245,
+      "exactDedupCancelRatePct": 35.57,
+      "exactDedupCanceledRevEur": 9292901.94,
+      "exactDedupCanceledRevSharePct": 80.96
+    },
+    {
+      "segment": "Groups",
+      "bookings": 19557,
+      "nights": 58583,
+      "meanAdrEur": 80.51,
+      "meanLeadDays": 187.9,
+      "cancelRatePct": 61.73,
+      "bookedRevEur": 4669673.5,
+      "canceledRevEur": 2800543.98,
+      "canceledRevSharePct": 16.75,
+      "noDepositCanceledRevEur": 642855.91,
+      "noDepositCanceledRevSharePct": 4.91,
+      "nonRefundCanceledRevEur": 2155089.07,
+      "lateCancelRevEur": 277553.97,
+      "noDepositLateCancelRevEur": 208557.08,
+      "noDepositLateCancelRevSharePct": 6.62,
+      "exactDedupBookings": 4720,
+      "exactDedupCancelRatePct": 27.86,
+      "exactDedupCanceledRevEur": 315619.75,
+      "exactDedupCanceledRevSharePct": 2.75
+    },
+    {
+      "segment": "Offline TA/TO",
+      "bookings": 23884,
+      "nights": 94017,
+      "meanAdrEur": 88.34,
+      "meanLeadDays": 136.0,
+      "cancelRatePct": 34.63,
+      "bookedRevEur": 8146250.09,
+      "canceledRevEur": 2486958.15,
+      "canceledRevSharePct": 14.87,
+      "noDepositCanceledRevEur": 1122198.13,
+      "noDepositCanceledRevSharePct": 8.56,
+      "nonRefundCanceledRevEur": 1363331.88,
+      "lateCancelRevEur": 379834.72,
+      "noDepositLateCancelRevEur": 345403.98,
+      "noDepositLateCancelRevSharePct": 10.97,
+      "exactDedupBookings": 13626,
+      "exactDedupCancelRatePct": 14.91,
+      "exactDedupCanceledRevEur": 815608.82,
+      "exactDedupCanceledRevSharePct": 7.11
+    },
+    {
+      "segment": "Direct",
+      "bookings": 12361,
+      "nights": 40025,
+      "meanAdrEur": 117.7,
+      "meanLeadDays": 50.2,
+      "cancelRatePct": 15.4,
+      "bookedRevEur": 5091252.22,
+      "canceledRevEur": 993409.82,
+      "canceledRevSharePct": 5.94,
+      "noDepositCanceledRevEur": 988625.72,
+      "noDepositCanceledRevSharePct": 7.55,
+      "nonRefundCanceledRevEur": 3465.6,
+      "lateCancelRevEur": 404799.55,
+      "noDepositLateCancelRevEur": 402865.45,
+      "noDepositLateCancelRevSharePct": 12.79,
+      "exactDedupBookings": 11572,
+      "exactDedupCancelRatePct": 14.79,
+      "exactDedupCanceledRevEur": 929714.23,
+      "exactDedupCanceledRevSharePct": 8.1
+    },
+    {
+      "segment": "Corporate",
+      "bookings": 5211,
+      "nights": 10892,
+      "meanAdrEur": 70.48,
+      "meanLeadDays": 22.3,
+      "cancelRatePct": 18.94,
+      "bookedRevEur": 774275.26,
+      "canceledRevEur": 196383.07,
+      "canceledRevSharePct": 1.17,
+      "noDepositCanceledRevEur": 131529.07,
+      "noDepositCanceledRevSharePct": 1.0,
+      "nonRefundCanceledRevEur": 64380.0,
+      "lateCancelRevEur": 86759.06,
+      "noDepositLateCancelRevEur": 70551.06,
+      "noDepositLateCancelRevSharePct": 2.24,
+      "exactDedupBookings": 4136,
+      "exactDedupCancelRatePct": 12.21,
+      "exactDedupCanceledRevEur": 110415.25,
+      "exactDedupCanceledRevSharePct": 0.96
+    },
+    {
+      "segment": "Aviation",
+      "bookings": 231,
+      "nights": 855,
+      "meanAdrEur": 102.74,
+      "meanLeadDays": 4.5,
+      "cancelRatePct": 22.08,
+      "bookedRevEur": 87446.36,
+      "canceledRevEur": 16578.0,
+      "canceledRevSharePct": 0.1,
+      "noDepositCanceledRevEur": 16578.0,
+      "noDepositCanceledRevSharePct": 0.13,
+      "nonRefundCanceledRevEur": 0.0,
+      "lateCancelRevEur": 16138.0,
+      "noDepositLateCancelRevEur": 16138.0,
+      "noDepositLateCancelRevSharePct": 0.51,
+      "exactDedupBookings": 222,
+      "exactDedupCancelRatePct": 19.82,
+      "exactDedupCanceledRevEur": 14065.0,
+      "exactDedupCanceledRevSharePct": 0.12
+    },
+    {
+      "segment": "Complementary",
+      "bookings": 63,
+      "nights": 155,
+      "meanAdrEur": 34.04,
+      "meanLeadDays": 37.7,
+      "cancelRatePct": 7.94,
+      "bookedRevEur": 5082.52,
+      "canceledRevEur": 269.99,
+      "canceledRevSharePct": 0.0,
+      "noDepositCanceledRevEur": 269.99,
+      "noDepositCanceledRevSharePct": 0.0,
+      "nonRefundCanceledRevEur": 0.0,
+      "lateCancelRevEur": 158.0,
+      "noDepositLateCancelRevEur": 158.0,
+      "noDepositLateCancelRevSharePct": 0.01,
+      "exactDedupBookings": 62,
+      "exactDedupCancelRatePct": 8.06,
+      "exactDedupCanceledRevEur": 269.99,
+      "exactDedupCanceledRevSharePct": 0.0
+    },
+    {
+      "segment": "Undefined",
+      "bookings": 2,
+      "nights": 3,
+      "meanAdrEur": 15.0,
+      "meanLeadDays": 1.5,
+      "cancelRatePct": 100.0,
+      "bookedRevEur": 48.0,
+      "canceledRevEur": 48.0,
+      "canceledRevSharePct": 0.0,
+      "noDepositCanceledRevEur": 48.0,
+      "noDepositCanceledRevSharePct": 0.0,
+      "nonRefundCanceledRevEur": 0.0,
+      "lateCancelRevEur": 48.0,
+      "noDepositLateCancelRevEur": 48.0,
+      "noDepositLateCancelRevSharePct": 0.0,
+      "exactDedupBookings": 2,
+      "exactDedupCancelRatePct": 100.0,
+      "exactDedupCanceledRevEur": 48.0,
+      "exactDedupCanceledRevSharePct": 0.0
+    }
+  ],
+  "leadTimeBands": [
+    {
+      "leadBand": "0-7d",
+      "bookings": 18474,
+      "nights": 37966,
+      "meanAdrEur": 95.52,
+      "cancelRatePct": 9.2,
+      "bookedRevEur": 3722740.56,
+      "canceledRevEur": 435238.93,
+      "cancelRevPct": 11.69,
+      "lateCancelRevEur": 435238.93,
+      "lateShareOfCancelsPct": 100.0
+    },
+    {
+      "leadBand": "8-30d",
+      "bookings": 18126,
+      "nights": 56625,
+      "meanAdrEur": 110.31,
+      "cancelRatePct": 26.3,
+      "bookedRevEur": 6264109.68,
+      "canceledRevEur": 1929089.44,
+      "cancelRevPct": 30.8,
+      "lateCancelRevEur": 1190175.51,
+      "lateShareOfCancelsPct": 65.41
+    },
+    {
+      "leadBand": "31-90d",
+      "bookings": 26881,
+      "nights": 98475,
+      "meanAdrEur": 108.62,
+      "cancelRatePct": 32.39,
+      "bookedRevEur": 10710740.28,
+      "canceledRevEur": 3708151.21,
+      "cancelRevPct": 34.62,
+      "lateCancelRevEur": 756246.88,
+      "lateShareOfCancelsPct": 24.72
+    },
+    {
+      "leadBand": "91-180d",
+      "bookings": 22125,
+      "nights": 95200,
+      "meanAdrEur": 111.39,
+      "cancelRatePct": 34.99,
+      "bookedRevEur": 10648916.62,
+      "canceledRevEur": 3906502.71,
+      "cancelRevPct": 36.68,
+      "lateCancelRevEur": 492565.79,
+      "lateShareOfCancelsPct": 17.44
+    },
+    {
+      "leadBand": "181d+",
+      "bookings": 17044,
+      "nights": 77329,
+      "meanAdrEur": 98.73,
+      "cancelRatePct": 38.52,
+      "bookedRevEur": 7697273.73,
+      "canceledRevEur": 3123919.63,
+      "cancelRevPct": 40.58,
+      "lateCancelRevEur": 274655.39,
+      "lateShareOfCancelsPct": 10.75
+    }
+  ],
+  "hotelSeasonality": [
+    {
+      "hotel": "City Hotel",
+      "season": "Peak (Jul-Aug)",
+      "bookings": 15286,
+      "nights": 49630,
+      "meanAdrEur": 118.34,
+      "cancelRatePct": 34.97,
+      "bookedRevEur": 5853233.17,
+      "canceledRevEur": 2194084.64,
+      "cancelRevPct": 37.49,
+      "lateCancelRevEur": 440277.19
+    },
+    {
+      "hotel": "City Hotel",
+      "season": "Shoulder (Apr-Jun, Sep-Oct)",
+      "bookings": 30175,
+      "nights": 88829,
+      "meanAdrEur": 117.44,
+      "cancelRatePct": 30.05,
+      "bookedRevEur": 10502159.59,
+      "canceledRevEur": 3500499.28,
+      "cancelRevPct": 33.33,
+      "lateCancelRevEur": 984102.29
+    },
+    {
+      "hotel": "City Hotel",
+      "season": "Off-peak (Nov-Mar)",
+      "bookings": 19743,
+      "nights": 62617,
+      "meanAdrEur": 91.09,
+      "cancelRatePct": 28.89,
+      "bookedRevEur": 5731308.29,
+      "canceledRevEur": 2013581.9,
+      "cancelRevPct": 35.13,
+      "lateCancelRevEur": 822142.19
+    },
+    {
+      "hotel": "Resort Hotel",
+      "season": "Peak (Jul-Aug)",
+      "bookings": 9313,
+      "nights": 49704,
+      "meanAdrEur": 173.59,
+      "cancelRatePct": 32.44,
+      "bookedRevEur": 8375088.79,
+      "canceledRevEur": 3022826.09,
+      "cancelRevPct": 36.09,
+      "lateCancelRevEur": 431515.44
+    },
+    {
+      "hotel": "Resort Hotel",
+      "season": "Shoulder (Apr-Jun, Sep-Oct)",
+      "bookings": 15404,
+      "nights": 70216,
+      "meanAdrEur": 86.4,
+      "cancelRatePct": 25.71,
+      "bookedRevEur": 6017571.03,
+      "canceledRevEur": 1766382.77,
+      "cancelRevPct": 29.35,
+      "lateCancelRevEur": 297282.33
+    },
+    {
+      "hotel": "Resort Hotel",
+      "season": "Off-peak (Nov-Mar)",
+      "bookings": 12729,
+      "nights": 44599,
+      "meanAdrEur": 57.54,
+      "cancelRatePct": 18.73,
+      "bookedRevEur": 2564420.0,
+      "canceledRevEur": 605527.24,
+      "cancelRevPct": 23.61,
+      "lateCancelRevEur": 173563.06
+    }
+  ],
+  "leakageAudit": {
+    "roomChanged": {
+      "rows": 14080,
+      "cancelRatePct": 5.45,
+      "unchangedRows": 103318,
+      "unchangedCancelRatePct": 41.85
+    },
+    "bookingChangesPositive": {
+      "rows": 17498,
+      "cancelRatePct": 16.04,
+      "zeroRows": 99900,
+      "zeroCancelRatePct": 41.25
+    }
+  },
+  "temporalBacktest": {
+    "splitRule": "Train: No Deposit valid bookings with arrival_date < 2017-01-01 and reservation_status_date < 2017-01-01. Test: 2017 No Deposit arrivals.",
+    "excludedUnresolvedPre2017": 388,
+    "trainRows": 66194,
+    "trainCancelRatePct": 27.09,
+    "testRows": 36068,
+    "testCancelRatePct": 32.02,
+    "testBookedRevEur": 15846114.74,
+    "testCanceledRevEur": 6037974.1,
+    "testLateCancelRevEur": 1019497.04,
+    "models": {
+      "policyBaseline": {
+        "rocAuc": 0.6965,
+        "avgPrecision": 0.4613,
+        "brierScore": 0.196,
+        "meanPredictedPct": 30.9,
+        "calibrationGapPp": -1.12
+      },
+      "bookingTimeLogistic": {
+        "rocAuc": 0.7761,
+        "avgPrecision": 0.5506,
+        "brierScore": 0.1814,
+        "meanPredictedPct": 26.55,
+        "calibrationGapPp": -5.47
+      },
+      "bookingTimeHgb": {
+        "rocAuc": 0.8166,
+        "avgPrecision": 0.6259,
+        "brierScore": 0.1631,
+        "meanPredictedPct": 27.05,
+        "calibrationGapPp": -4.97
+      },
+      "leakyHgbDiagnostic": {
+        "rocAuc": 0.8617,
+        "avgPrecision": 0.7024,
+        "brierScore": 0.1486,
+        "meanPredictedPct": 26.11,
+        "calibrationGapPp": -5.91
+      }
+    },
+    "bootstrap": {
+      "nBoot": 400,
+      "seed": 42,
+      "aucDiffHgbVsPolicy": {
+        "point": 0.1201,
+        "ciLow": 0.1152,
+        "ciHigh": 0.1256
+      },
+      "top20CaptureDiffPpHgbVsPolicy": {
+        "point": 4.54,
+        "ciLow": 3.84,
+        "ciHigh": 5.32
+      }
+    },
+    "queueCapture": {
+      "top10": {
+        "bookedValueOnly": {
+          "flaggedBookings": 3607,
+          "canceledRevEur": 2312827.65,
+          "canceledRevCapturePct": 38.3,
+          "actualCancelRatePct": 45.55,
+          "falsePositiveRatePct": 54.45,
+          "lateCancelRevEur": 297475.61,
+          "lateCancelCapturePct": 29.18
+        },
+        "policyBaselineExpectedLoss": {
+          "flaggedBookings": 3607,
+          "canceledRevEur": 2471045.61,
+          "canceledRevCapturePct": 40.93,
+          "actualCancelRatePct": 54.92,
+          "falsePositiveRatePct": 45.08,
+          "lateCancelRevEur": 250451.57,
+          "lateCancelCapturePct": 24.57
+        },
+        "bookingTimeHgbExpectedLoss": {
+          "flaggedBookings": 3607,
+          "canceledRevEur": 2631976.49,
+          "canceledRevCapturePct": 43.59,
+          "actualCancelRatePct": 63.68,
+          "falsePositiveRatePct": 36.32,
+          "lateCancelRevEur": 334594.84,
+          "lateCancelCapturePct": 32.82
+        }
+      },
+      "top20": {
+        "bookedValueOnly": {
+          "flaggedBookings": 7214,
+          "canceledRevEur": 3326865.07,
+          "canceledRevCapturePct": 55.1,
+          "actualCancelRatePct": 41.99,
+          "falsePositiveRatePct": 58.01,
+          "lateCancelRevEur": 453344.19,
+          "lateCancelCapturePct": 44.47
+        },
+        "policyBaselineExpectedLoss": {
+          "flaggedBookings": 7214,
+          "canceledRevEur": 3501509.48,
+          "canceledRevCapturePct": 57.99,
+          "actualCancelRatePct": 48.99,
+          "falsePositiveRatePct": 51.01,
+          "lateCancelRevEur": 390498.91,
+          "lateCancelCapturePct": 38.3
+        },
+        "bookingTimeHgbExpectedLoss": {
+          "flaggedBookings": 7214,
+          "canceledRevEur": 3775883.01,
+          "canceledRevCapturePct": 62.54,
+          "actualCancelRatePct": 59.62,
+          "falsePositiveRatePct": 40.38,
+          "lateCancelRevEur": 491299.17,
+          "lateCancelCapturePct": 48.19
+        }
+      },
+      "top30": {
+        "bookedValueOnly": {
+          "flaggedBookings": 10820,
+          "canceledRevEur": 4065071.34,
+          "canceledRevCapturePct": 67.33,
+          "actualCancelRatePct": 40.52,
+          "falsePositiveRatePct": 59.48,
+          "lateCancelRevEur": 563269.7,
+          "lateCancelCapturePct": 55.25
+        },
+        "policyBaselineExpectedLoss": {
+          "flaggedBookings": 10820,
+          "canceledRevEur": 4222465.28,
+          "canceledRevCapturePct": 69.93,
+          "actualCancelRatePct": 45.77,
+          "falsePositiveRatePct": 54.23,
+          "lateCancelRevEur": 507556.71,
+          "lateCancelCapturePct": 49.79
+        },
+        "bookingTimeHgbExpectedLoss": {
+          "flaggedBookings": 10820,
+          "canceledRevEur": 4565747.25,
+          "canceledRevCapturePct": 75.62,
+          "actualCancelRatePct": 56.75,
+          "falsePositiveRatePct": 43.25,
+          "lateCancelRevEur": 626085.42,
+          "lateCancelCapturePct": 61.41
+        }
+      }
+    },
+    "sensitivities": {
+      "bookedIn2017Only": {
+        "label": "Booked & arriving in 2017",
+        "rows": 24837,
+        "cancelRatePct": 28.38,
+        "policyAuc": 0.6968,
+        "hgbAuc": 0.8131,
+        "policyTop20CapturePct": 59.81,
+        "hgbTop20CapturePct": 65.32
+      },
+      "exactDedupTest": {
+        "label": "Exact-deduplicated 2017 arrivals",
+        "rows": 30896,
+        "cancelRatePct": 31.45,
+        "policyAuc": 0.7076,
+        "hgbAuc": 0.8045,
+        "policyTop20CapturePct": 58.28,
+        "hgbTop20CapturePct": 62.24
+      }
+    }
+  },
+  "pilotSizing": {
+    "alpha": 0.05,
+    "power": 0.8,
+    "cancelReductionTargetPp": 5.0,
+    "baselineTop20CancelRatePct": 59.62,
+    "sessionsPerArmForCancel5pp": 1537,
+    "checkoutConversionGuardrailDropPp": 2.0,
+    "assumedCheckoutConversionPct": 70.0,
+    "sessionsPerArmForGuardrail2pp": 8394
+  }
+}
