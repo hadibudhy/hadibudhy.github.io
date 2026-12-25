@@ -26,9 +26,9 @@
       "Trained on resolved 2015-2016 No Deposit bookings and tested out-of-time on 2017 arrivals with bootstrap 95% CIs"
     ],
     "metricsFile": "/data/hotel-cancellations-metrics.json",
-    "metricsSha256": "edf9ff18880f0d1677f72317574c3b343183f0b917e992a42e9465a40dd16557",
+    "metricsSha256": "1d3e04295cb0be296d9721eddfe5995f0eef326c77acb13e982eaef1e6a9fb11",
     "analysisHashes": {
-      "analyze.py": "4ae5d4bb25c99fe1a3719af9375cbec7b5a3f0d618e3f17da19ed758c362cba0",
+      "analyze.py": "2bbb047dc86d6969cb65ada7925eebdff0249db07529a5821ea1f19f56d0e2fc",
       "check.py": "f45a61166de04555ada68f457e4ca6663b879bd73c61c7a60eb63e383fcfd784",
       "check.sql": "eed24227a4d69db9380bbdf9b312dfe7239d1e8ae4cd7a78de5d9b1246c3d7b5",
       "publish.py": "74b0b008bc06af41ed6b35f2d599ac4a1dfe36702540d590ae1f3644ee4c30b1",

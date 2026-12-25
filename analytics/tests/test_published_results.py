@@ -101,6 +101,12 @@ def test_complaints_matched_windows():
     issue = "Incorrect information on your report"
     delta = sum(b["issues"][issue]-a["issues"][issue] for a, b in zip(prior, later))
     assert delta == 405137 and round(100*delta/(after-before), 1) == 60.6
+    pre = sorted(r["complaints"] for r in rows if r["month"] < "2026-03")
+    post = sorted(r["complaints"] for r in rows if r["month"] >= "2026-03")
+    assert len(pre) == 14 and len(post) == 7
+    assert pre[0] == 98710 and pre[-1] == 163786
+    assert post[0] == 203512 and post[-1] == 222879
+    assert (pre[6] + pre[7]) / 2 == 143972.5 and post[3] == 213483
 
 
 def test_search_ranking():
@@ -113,6 +119,12 @@ def test_search_ranking():
     old, new = data["test_top10_label_counts"].values()
     assert [new[k]["count"] - old[k]["count"] for k in ("E", "I")] == [264, 14]
     assert all(sum(v["count"] for v in group.values()) == 89468 for group in (old, new))
+    grid = data["model_selection"]["grid"]
+    assert len(grid) == 24
+    best = data["model_selection"]["tuning_ndcg"]
+    assert round(min(g["tuning_ndcg"] for g in grid), 4) == 0.7812
+    assert round(best, 4) == 0.7937
+    assert all(g["tuning_ndcg"] < best for g in grid if g["weights"][1] > 0 or g["weights"][2] > 0)
 
 
 def test_recommendation_scores():

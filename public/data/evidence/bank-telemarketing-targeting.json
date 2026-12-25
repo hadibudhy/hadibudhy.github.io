@@ -27,11 +27,11 @@
     "metricsFile": "/data/bank-telemarketing-metrics.json",
     "metricsSha256": "78e749564c6da24f3f02065cbe745c48bd2ebe8c06c059843593bbab11e1bd00",
     "analysisHashes": {
-      "analyze.py": "bc1fed565793dff924ee711ea251b6b348b3ba58f5346b1161fe89901a4774b0",
-      "check.py": "21ea0977b7e4ad9cdf8f7cfac33cd6d4bfd1049686860bd10fcf69004a65f43a",
-      "check.sql": "0bce389ff544e72f5ec9abcdb8e6902783da325c0a672184c65cd3e2c19d81ea",
-      "publish.py": "bf7582ad258616ae8dd4a118b63dbc25ee44cbfe18f17d4177d9158f5d50e443",
-      "PLAN.md": "eee7cf84488be8bbd8da927c96a2c2902276088cd41e4953b1b6238532c29099"
+      "analyze.py": "b577960b95b14ad91654d99df63a482b24bda854f9dfc4c16df473760f2497b8",
+      "check.py": "9d56952a22cedbfbf2c82413fc26522374d1a7e2193a3d7f150ac8167cae3ab3",
+      "check.sql": "b5b32134c2bcd3beb62f1dd78aa0a5f562c7c3e872ff2399ee3daef53ca3eb78",
+      "publish.py": "e570384e260615e543518a7e8087f0cf471c47a19e7e1e24e27a3f4192e41783",
+      "PLAN.md": "309f2b202dd0371103fce39daadd90c4283a53408f014b52bbe37181155d96bc"
     }
   },
   "artifacts": [
@@ -40,9 +40,9 @@
     "/images/bank-telemarketing-walkforward.png"
   ],
   "artifactHashes": {
-    "/images/bank-telemarketing-regime.png": "01d2af9b356919178af254586a5c5f67188545c01d03559f365667b2e89050cd",
-    "/images/bank-telemarketing-simpson-leakage.png": "b88c08b79956e872d01805e7707cf2f492aba7ea0402174e91c89c359c005882",
-    "/images/bank-telemarketing-walkforward.png": "d407ee48f300b0e32d231e59149da9d6eb027a3082e8f6045041d12471eab357"
+    "/images/bank-telemarketing-regime.png": "5ce493c3e948606f20d54631ca79b56323a621d1e60c59ae6be1711d8d0f3333",
+    "/images/bank-telemarketing-simpson-leakage.png": "c03d0ea7ea69af1785407f1a954cc4727d347b79a2a0557a6d25bf93b84e9c4d",
+    "/images/bank-telemarketing-walkforward.png": "c4e7f4702a4c6b65608d942fd9fe9b98bd9ec5cd7a8c376fe9e7579a3737daa0"
   },
   "evidenceBoundary": "Historical outbound call logs from one Portuguese bank (2008-05 to 2010-11). Logs omit agent costs, deposit balances, opt-outs, and uncalled prospects. This study cannot estimate net deposit profit or causal lift without a live holdout test."
 }

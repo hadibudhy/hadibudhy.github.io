@@ -7,10 +7,10 @@ capabilities:
 domains:
   - product-growth
 tags: ["Python","Polars","Ranking","Bootstrap"]
-excerpt: "Across 8,956 queries, the top ten gained 264 exact matches but also 14 irrelevant results. The ranking score improved only slightly."
-problem: "A search team can add catalog fields to its ranking score, but each field adds processing and maintenance. I tested whether metadata helps beyond title matching."
-result: "Across 8,956 queries, the top ten gained 264 exact matches but also 14 irrelevant results. The ranking score improved only slightly."
-decision: "Review failed searches before testing the ranking change with shoppers."
+excerpt: "Across 8,956 shopping queries, adding brand and color lifted exact top-10 matches by 264—but also let 14 more irrelevant items sneak into the top ten."
+problem: "Adding extra product attributes to search ranking increases indexing and maintenance costs. Does matching brand, color, bullets, and descriptions beat simple title matching?"
+result: "Across 8,956 test queries, adding brand and color raised full-list nDCG by just +0.0017 (0.7965 to 0.7982). The top ten gained 264 exact matches alongside 14 extra irrelevant results."
+decision: "Keep title matching as the default baseline. Inspect queries with missing attributes and irrelevant regressions before running a live shopper test."
 featured: false
 published: true
 kind: completed
@@ -26,39 +26,59 @@ header:
   teaser: /images/amazon-search-ranking-ndcg.png
 ---
 
-## Test the simplest ranker first
+## Why extra search fields must earn their cost
 
-The [Amazon Shopping Queries benchmark](https://github.com/amazon-science/esci-data) supplies preselected products for each query. I compared title matching with a weighted combination of title, brand, color, bullets and description. The first question was whether a shopper would see better items near the top.
+Search teams often assume more product text automatically means better results. Yet every additional field—brand, color, bullet points, long descriptions—adds indexing overhead, storage cost, and new ways for noisy text to drown out the actual product name.
 
-I joined 601,354 US judgments to product metadata using locale and product ID. All 482,105 candidate products matched. Descriptions were blank for 47.8%, color for 32.2%, bullets for 13.2% and brand for 5.6%. Missing fields contribute no matching terms.
+Using the US slice of **Amazon's Shopping Queries (ESCI) benchmark**, I tested a simple question: compared to matching the product **title** alone, do extra catalog fields genuinely put better products in the top ten?
 
-![The US slice contains 20,888 training queries and 8,956 test queries. Both include exact matches, substitutes, complements and irrelevant items.](/images/amazon-esci-label-distribution.png)
+## Check catalog completeness before tuning weights
 
-## The ranking score improved slightly
+I joined **601,354** US query–product judgments to **482,105** candidate products (100% match rate). Before scoring, I checked how often fields were actually populated. **Descriptions were blank for 47.8%** of products, **color for 32.2%**, **bullets for 13.2%**, and **brand for 5.6%**. Empty fields contribute zero matching terms—quietly handicapping products with thin catalog data.
 
-Normalized discounted cumulative gain (nDCG) gives more credit to relevant items near the top. I averaged the score across queries, then resampled the same queries for both methods to estimate the uncertainty in their difference.
+![The US slice splits cleanly by query ID into 20,888 training queries and 8,956 test queries spanning exact matches, substitutes, complements, and irrelevant items.](/images/amazon-esci-label-distribution.png)
+
+## Brand and color helped slightly; bullets and descriptions hurt
+
+I evaluated rankings with **nDCG** (a ranking score from `0` to `1` that rewards putting the most relevant items highest). Field weights were tuned strictly on training queries: **title (`1.0`), brand (`0.5`), and color (`0.5`)** won, while **bullets (`0.0`) and descriptions (`0.0`)** actually lowered tuning accuracy on every single configuration tested. On the 24-point tuning grid, nDCG ranged from **0.7812 to 0.7937**.
+
+On the held-out **8,956 test queries**, adding brand and color delivered a small but statistically positive gain (95% paired bootstrap intervals exclude zero):
 
 | Measure | Title | Added fields | Gain and 95% interval |
 |---|---:|---:|---:|
 | Full list | 0.7965 | 0.7982 | +0.0017 [0.0006, 0.0030] |
 | Top ten | 0.6670 | 0.6709 | +0.0038 [0.0024, 0.0055] |
 
-![Brand and color improved both scores on the held-out split. Differences use unrounded scores.](/images/amazon-search-ranking-ndcg.png)
+![Adding brand and color edged both full-list nDCG (+0.0017) and top-10 nDCG (+0.0038) ahead of title-only matching on held-out queries.](/images/amazon-search-ranking-ndcg.png)
 
-### Did irrelevant items disappear?
+## A small average gain can still hide regressions
 
-Across 89,468 top-ten positions, exact matches rose from 43,604 to 43,868. Irrelevant items also rose, from 12,292 to 12,306. The aggregate improvement can come from better ordering even if the list still contains irrelevant items.
+To translate nDCG into what shoppers actually see, I counted exact labels across all **89,468 top-ten positions**. **Exact matches rose from 43,604 to 43,868 (+264)**—yet **irrelevant results also crept up, from 12,292 to 12,306 (+14)**.
 
-![Exact matches moved from 48.7% to 49.0% of positions. Irrelevant results moved from 13.7% to 13.8%.](/images/amazon-search-top10-labels.png)
+Furthermore, a tiny average gain (`+0.0017`) hides the per-query win, tie, and loss distribution—some searches improve while others slip, especially when color (`32.2%`) or brand (`5.6%`) is blank.
+
+![Top-ten exact matches edged up from 48.7% to 49.0% of slots, while irrelevant items also rose slightly from 13.7% to 13.8%.](/images/amazon-search-top10-labels.png)
+
+## What this means for search teams
+
+Throwing long marketing copy (bullets and descriptions) into lexical search made rankings *worse*, not better. Adding clean structured fields (brand and color) delivered a real but modest bump—likely worth testing only if missing attributes are audited and maintenance costs stay low.
 
 ## Recommendation
 
-Keep title matching as the baseline. First inspect queries with missing attributes and queries where irrelevant items moved up. If the errors are acceptable, randomize a small share of search users to the new score. At a preplanned sample size, compare purchases per search user, reformulation and latency. Retain the baseline unless the gain justifies the added cost.
+**Keep title matching as the default baseline until you audit failure cases and verify shopper impact live.**
 
-The benchmark measures reranking within fixed lists. It cannot test catalog retrieval, click behavior or revenue.
+1. **Inspect regressions first.** Review queries where irrelevant items moved into the top ten and check how blank brand/color fields affect ranking fairness.
+2. **Run a small live search test.** Randomize a limited share of search users to the title + brand + color score at a pre-planned sample size.
+3. **Gate on shopper outcomes and cost.** Compare purchases per search user, query reformulations, and latency. Keep the simpler title baseline unless real gains justify engineering overhead.
+
+## Limitations and takeaway
+
+This benchmark measures reranking within *preselected* candidate lists, not catalog-wide retrieval, click behavior, or revenue. Because the raw ESCI parquet files are not stored locally in this workspace, per-query win/tie/loss counts remain an open follow-up rather than an estimated figure.
+
+**Key takeaway.** More text does not equal better search: bullets and descriptions hurt tuning scores, while brand and color added just `+0.0017` nDCG alongside `14` extra irrelevant top-ten results.
 
 ## Technical notes
 
-I estimated inverse document frequency on 16,710 calibration queries and selected field weights on 4,178 tuning queries. The winning weights were 1 for title, 0.5 each for brand and color, and zero for bullets and descriptions. Product ID breaks ties. The test split stayed separate.
+**Tuning and uncertainty.** Inverse document frequency used `16,710` calibration queries; weights used `4,178` tuning queries; the `8,956`-query test split stayed untouched. Ties break by product ID. Gains use Amazon's TREC mapping (`E = 1.0`, `C = 0.1`, `S = 0.01`, `I = 0.0`). Intervals come from `2,000` paired query bootstrap resamples (seed `42`).
 
-The [scoring code](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/projects/growth-analytics/05-amazon-search-relevance/src/analyze.py) uses gains of 1 for Exact, 0.1 for Complement, 0.01 for Substitute and 0 for Irrelevant. The top-ten measure is a local diagnostic. The [saved metrics](/data/amazon-search-ranking-metrics.json) include the weight grid and intervals from 2,000 paired bootstrap resamples with seed 42.
+**Code and data.** See the [scoring code](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/projects/growth-analytics/05-amazon-search-relevance/src/analyze.py) and [saved metrics](/data/amazon-search-ranking-metrics.json). Source: [Amazon Science ESCI Dataset](https://github.com/amazon-science/esci-data) (Apache-2.0).

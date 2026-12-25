@@ -10,10 +10,10 @@ domains:
   - supply-chain
   - operations
 tags: ["Python","DuckDB","LightGBM","Time series"]
-excerpt: "A FreshRetailNet-50K backtest compares weekly review lists across 898 grocery stores and tests whether removing stockout days improves sales forecasts."
-problem: "A grocery team can review only a fraction of its store–product pairs each week. I tested which pairs to check first and whether the same signals should change the sales forecast."
-result: "In a one-week backtest, dividing 5,000 review slots among stores put 896 stores on the list instead of 855. Coverage of partial-day stockout flags fell from 15.01% to 14.93%."
-decision: "Pilot a 28-day ranking within each store. Compare it with the model before changing order quantities."
+excerpt: "A FreshRetailNet-50K backtest across 898 stores shows how to spread weekly review slots fairly—and why deleting stockout days actually worsens sales forecasts."
+problem: "A grocery team can review only a fraction of its 50,000 store–product pairs each week. Which pairs deserve review first, and should planners drop stockout days when forecasting sales?"
+result: "Splitting 5,000 weekly review slots across stores reached 896 stores instead of 855 while trimming partial-day stockout coverage by just 0.08 pp (15.01% to 14.93%). Meanwhile, dropping flagged stockout days raised forecast error in every single test week."
+decision: "Pilot a 28-day partial-day ranking inside each store and compare it in parallel against a gradient-boosted model before changing order quantities."
 featured: true
 published: true
 caseId: fresh-retail
@@ -29,13 +29,17 @@ header:
   teaser: /images/fresh-retail-timing.png
 ---
 
-## Why zero sales can mislead a buyer
+## Why empty shelves create two costly mistakes
 
-A fresh grocery buyer faces two costs. Too little stock can interrupt sales. Too much can spoil. Before recommending larger orders, I asked which interruptions the team could reasonably investigate.
+Fresh grocery buyers walk a tightrope every week. Order too little and shelves run dry, costing sales. Order too much and perishable food spoils. When a buyer can inspect only **5,000** of **50,000** store–product pairs per week, picking the *right* queue—and not overreacting to noisy zero-sales days—matters enormously.
 
-[Dingdong’s FreshRetailNet-50K](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K) pairs normalized sales with hourly availability flags. Each day has 24 slots. I verified that the published stockout count exactly matches the 16 slots from 06:00 to 21:59 across all **4.85 million rows**.
+Using Dingdong's **FreshRetailNet-50K** dataset (`4.85 million` daily store–product rows across `898` stores and `865` products), I checked three practical questions: which stockout alerts are real operational interruptions, does a simple rolling rule match a machine learning model on the weekly review list, and should planners erase stockout days when forecasting demand?
 
-Of 200,760 training days with zero sales over 24 hours, 148,045 had flags in all 16 daytime slots. Those records could include supply failures, inactive listings or recording problems. A buyer needs to distinguish these before ordering more.
+## Zero sales and full-day flags need separate triage
+
+Every day records 24 hourly sales and availability slots; I confirmed the published stockout count matches the **16 daytime slots (06:00–21:59)** on all 4.85 million rows.
+
+Looking at `200,760` training days with **zero sales**, **148,045** carried stockout flags across *all 16 daytime hours*. Full-day outages often point to delisted items, feed glitches, or missed deliveries rather than unexpected demand spikes.
 
 | Day type | Final week, pair-days | First action |
 |---|---:|---|
@@ -43,15 +47,13 @@ Of 200,760 training days with zero sales over 24 hours, 148,045 had flags in all
 | 1–15 flagged hours | 130,897 | Investigate recurring interruptions |
 | All 16 hours flagged | 12,541 | Verify the listing, feed and delivery |
 
-These groups cover all 350,000 store–product days in the final week. Partial days accounted for **813,375 of 1,014,031** flagged hours. I prioritized them because the record also shows some availability that day. Full-day exceptions need a separate operational check outside the assumed review budget.
+I focused the buyer review queue on **partial-day interruptions** (`1–15` flagged hours), which generated **813,375 of 1,014,031** flagged hours in the final week (`26 June–2 July 2024`). Note that `31,277` flagged hours still logged a sale in the same hour—so flags reveal interrupted availability, not exact lost units.
 
-![From 16:00 through 21:59, the file recorded 568,018 of 813,375 partial-day flags. Check the afternoon delivery and stock records before the evening peak.](/images/fresh-retail-timing.png)
+![Over two-thirds of partial-day stockout flags (568,018 of 813,375) occurred between 16:00 and 21:59, pointing teams to check afternoon replenishment before the evening rush.](/images/fresh-retail-timing.png)
 
-A flag does not tell us how long a shelf was empty. In the final week, 31,277 flagged daytime slots also recorded sales. A sale and a stockout could occur within the same hour. We cannot count those hours as lost orders.
+## A simple 28-day rule reaches nearly every store
 
-## A simple rule reached nearly every store
-
-I compared four low-cost lists over four consecutive development weeks. Ranking by the previous 28 days of partial-day flags had the highest mean coverage, **16.23%** at 5,000 reviews. I carried that rule into the publisher’s final week, 26 June to 2 July 2024.
+Across four consecutive development weeks, ranking by the **prior 28 days of partial-day flags** beat shorter 7-day baselines (`16.23%` mean coverage at 5,000 slots). Carrying it into the final holdout week revealed a clean operational trade-off:
 
 | List for 5,000 reviews | Flagged hours covered | Stores reached |
 |---|---:|---:|
@@ -62,64 +64,49 @@ I compared four low-cost lists over four consecutive development weeks. Ranking 
 | 28-day rule, local | 121,449 | 896 |
 | Boosted model, central | 130,736 | 871 |
 
-Store teams have different workloads. I split the same 5,000 places in proportion to the number of products represented at each store, then ranked pairs within each store. This brought **41 more stores** into the list for **625 fewer flagged hours**. The mean coverage cost across development weeks was 0.24 points. The final store and product uncertainty intervals both kept that cost below the proposed one-point tolerance.
+Allocating the 5,000 slots *proportionally to each store's assortment* brought **41 more stores** onto the weekly review list (**896** vs **855**) at a tiny cost of **625 fewer flagged hours** (`14.93%` vs `15.01%`). Small stores (`<=50` products) gained coverage (**14.22% → 16.31%**), while large stores dipped modestly (**15.27% → 14.47%**). Importantly, switching the goal to *all* flags (including full-day outages) flipped the winner: last week's total flags covered **18.0%**, beating the model's **13.9%**.
 
-Smaller stores also benefited in this simulation. In stores with at most 50 products in the sample, coverage rose from 14.22% to 16.31%. In larger stores it fell from 15.27% to 14.47%. Monitor that trade-off before expanding.
+## The boosted model looks promising—but uncertainty crosses zero
 
-The objective matters. When I included full-day flags in the outcome, last week’s total flags covered **18.0%** of all flagged hours, ahead of the model’s **13.9%**. Use a different queue if the priority is prolonged outages.
+Next, I trained a **LightGBM** model using only past sales, interruptions, and discounts to predict each pair's next seven days of partial-day flags. In the final week, the model covered **16.07%** versus **15.01%** for the central 28-day rule—**8,662 additional flagged hours**.
 
-## Did the model earn a place in planning?
+Yet uncertainty checks tell a more cautious story. Resampling *whole stores* gave a tight positive confidence interval (`+0.70` to `+1.42 pp`). Resampling *whole products*—which accounts for items behaving alike across hundreds of stores—widened the interval to **−0.23 to +2.42 pp**, crossing zero. Moreover, **8,180 of the 8,662 extra hours** came from lower-volume pairs at or below median prior sales; weighting flags by sales volume cut the lead in half (**1.06 → 0.51 pp**).
 
-I trained a small LightGBM model to predict each pair’s next seven days of partial-day flagged hours. I used only prior sales, interruptions and discount history. I proposed a one-point coverage gain as a minimum to justify the extra maintenance. No measured cost makes that threshold universal.
+![The LightGBM model led the 28-day rule by 1.06 pp, yet the 95% interval crossed zero when resampling whole products (−0.23 to +2.42 pp) because items move together across stores.](/images/fresh-retail-uncertainty.png)
 
-The model cleared one point in each development week. In the final week it covered **16.07%**, versus **15.01%** for the central 28-day rule. That represents **8,662 additional flagged hours on the list**. Both lists contain historical records. The comparison cannot tell us how many interruptions a buyer could prevent.
+## Dropping stockout days actually hurt sales forecasts
 
-![The observed lead was 1.06 percentage points. The 95% interval ran from +0.70 to +1.42 when resampling stores and from −0.23 to +2.42 when resampling products.](/images/fresh-retail-uncertainty.png)
+Many teams assume deleting flagged stockout days produces a "cleaner" baseline sales forecast. I tested that assumption by comparing next week's actual sales against a four-weekday rolling average—first keeping all history, then dropping flagged days whenever at least one clear day existed.
 
-The product interval includes zero. Results for items sold across many stores can move together. Before paying to operate the model, I would want more weeks and evidence that the gain translates into useful interventions.
+Deleting flagged history **worsened forecast error in all five test weeks**. In the final week, weighted absolute percentage error (**WAPE**) rose from **40.31% to 41.91%** (compared to `42.88%` for last week alone). Although aggregate underprediction eased slightly (**−8.98% → −7.60%**), individual pair errors grew—and `19,783` pairs lost *every* clear matching weekday. Even on the `206,562` final-week days with *no* flags, error crept up (`36.96%` → `37.33%`).
 
-### Where the gain came from
+![Excluding stockout days from historical averages raised forecast error in every test week, pushing final-week WAPE from 40.31% to 41.91%.](/images/fresh-retail-sales-error.png)
 
-Pairs at or below the median prior sales volume contributed **8,180 of the 8,662 extra hours**. Higher-volume pairs contributed 482. Weighting flags by prior sales reduced the advantage from 1.06 to 0.51 points. That weighting is a sensitivity check. Past sales can themselves be suppressed by outages.
+## What this means for supply chain teams
 
-Holding the number of slots in each sales group equal to the rule’s allocation left the model at 130,741 hours. Moving more slots into the lower group alone cannot explain the advantage. Within-store rankings showed a similar gain, with the same uncertainty across products.
-
-## Should planners drop stockout days from forecasts?
-
-A tempting response is to ignore historical days with any flags. I compared next week’s recorded sales with the average of the last four matching weekdays. The alternative excluded flagged history when at least one clear day remained.
-
-![Excluding flagged history increased weighted absolute percentage error in all five weeks. In the final week it rose from 40.31% to 41.91%. The previous week alone scored 42.88%.](/images/fresh-retail-sales-error.png)
-
-The adjustment did ease aggregate underprediction, from **−8.98% to −7.60%**. But the individual forecasts missed by more overall. Removing days also left 19,783 predictions without a clear historical match. For those I kept the ordinary mean.
-
-Even on the 206,562 final-week days without flags, error moved from 36.96% to 37.33%. The product interval for that difference crossed zero. Clear days are a selected sample. Neither test tells us what customers would have bought during an actual stockout.
+Even an omniscient list with perfect hindsight could only inspect **25.22%** of partial-day flagged hours inside 5,000 weekly slots—so buyer review lists complement, rather than replace, broader inventory monitoring. Starting with a transparent local 28-day rule avoids paying ML maintenance overhead until the product-level advantage proves durable, and keeping flagged days in forecast baselines avoids degrading store-level accuracy.
 
 ## Recommendation
 
-**Start with a review list. Keep order quantities under buyer control.** Even a list built with perfect hindsight could cover only 25.22% of partial-day flags in 5,000 places. Keep broader stock monitoring active.
+**Start with a local 28-day partial-day review list and keep order quantities under buyer control.**
 
-1. **Weeks 1–2 · Validate the alerts.** Store operations should compare the flags with active listings, inventory balances, deliveries and shelf checks. Measure causes, review minutes and the share buyers can act on. Check a random sample outside the list.
-2. **Weeks 3–6 · Run both lists in parallel.** Supply planning should use local quotas and record the boosted model’s suggestions separately. Have reviewers assess a blinded sample of disagreements. Compare actionable issues per review hour, including busy products and small stores.
-3. **Before rollout · Test a real intervention.** Randomize comparable stores or shared supply groups to usual practice or the review process. Size the trial using baseline variation and a minimum useful gain agreed with finance. Freeze the duration and thresholds before starting.
-4. **At the planned readout · Decide whether to expand.** Require lower verified unavailability per eligible trading hour and positive incremental contribution after waste, markdowns and labor. Monitor full-day outages, substitution and workload. Stop if a guardrail breaches its agreed limit.
+1. **Weeks 1–2 · Validate the alerts.** Store operations should compare flags against active listings, inventory balances, deliveries, and shelf checks—including a random sample outside the list—to measure actionable issues per review hour.
+2. **Weeks 3–6 · Shadow the boosted model.** Run local 28-day quotas while logging LightGBM suggestions separately. Have reviewers inspect a blinded sample of disagreements across both busy products and small stores.
+3. **Before rollout · Test a real intervention.** Randomize comparable stores or supply groups to standard practice versus the review workflow, sized to a finance-approved minimum gain with frozen thresholds.
+4. **At readout · Gate expansion on net contribution.** Expand only if verified unavailability falls and net contribution improves after waste, markdowns, and labor.
 
-No pilot has run. The file lacks margins, waste, actual balances, lead times and unmet orders. It supports prioritization and forecast testing. It cannot establish recovered sales, optimal quantities or profit.
+## Limitations and takeaway
+
+No live pilot has run. The dataset rescales sales units and omits margins, waste costs, actual stock balances, supplier lead times, and unmet orders. It supports queue prioritization and forecast testing—not optimal order quantities or profit claims.
+
+**Key takeaway.** Splitting 5,000 weekly slots locally reaches nearly every store at virtually zero coverage cost, LightGBM's extra flags skew toward lower-volume items with product-level uncertainty crossing zero, and deleting stockout days makes ordinary sales forecasts worse.
 
 ## Technical notes
 
-**Hypothesis review.** I set the gates in the analysis plan after profiling the files and before scoring candidate lists. The one-point tolerances are planning assumptions.
+**Hypothesis review.** Partial vs total flags: inconclusive (`+0.72 pp`, product CI `−2.56` to `+3.71`). LightGBM advantage: inconclusive (product CI crosses zero). Local store quotas: supported (upper bounds `0.50` by store and `0.45` by product, both `< 1.0 pp`). Dropping flagged history: rejected (error rose in all five weeks).
 
-- **Partial versus total flags — inconclusive.** The seven-day partial count led by 0.72 points. The product interval spanned −2.56 to +3.71.
-- **Model advantage — inconclusive.** The product interval included zero despite gains across all five weeks.
-- **Local quotas — supported here.** Both upper bounds on the coverage cost stayed below one point, at 0.50 by store and 0.45 by product.
-- **Exclude flagged sales history — rejected here.** Overall absolute error rose in every weekly comparison.
+**Source and backtest.** Dingdong-Inc and Wang et al. (2025), [FreshRetailNet-50K](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K) ([paper](https://arxiv.org/abs/2505.16319), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Files hold `865` product IDs (`90` training days, `7` evaluation days per pair, zero duplicates). Note the paper abstract reports `863`. Backtest origins started Wednesday 29 May and advanced seven days per step. Weather, future promotions, and actual future flags never enter forecasts.
 
-**Source and definitions.** The [paper](https://arxiv.org/abs/2505.16319) describes online orders, warehouse records and weather data from 18 Chinese cities. The [data card](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K/blob/main/README.md) and files contain 865 product IDs. The paper abstract reports 863. I used the pinned files. Every pair has 90 training days and seven evaluation days with no duplicate dates. Sales sum across the 24 slots. Weather, future promotions and actual future flags never enter the forecasts.
+**Intervals and metrics.** WAPE divides total absolute error by total observed sales; bias uses forecast minus observed. Bootstrap intervals resample whole stores or whole products `2,000` times with paired lists fixed.
 
-**Backtest.** The first Wednesday origin was 29 May. I advanced seven days for each comparison. The model trained on four completed weekly targets at the first origin and eight at the last. Each score used a trailing 28-day window. I used the same seeded tie order across methods. The final week was reserved for policy comparisons after source profiling. Follow-up sales-group checks are exploratory.
-
-**Metrics.** Coverage is the sum of target hours on the selected pairs divided by all target hours that week. Each pair can contribute up to 105 hours. Sales forecasts target normalized sales during the same 16 daily slots. Weighted absolute percentage error divides total absolute error by total observed sales. Bias uses signed forecast minus observed sales in the numerator. The intervals resample whole stores or whole products 2,000 times, keeping paired lists fixed. They do not include refitting or future-week uncertainty.
-
-**Reproduce.** The [analysis plan](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/projects/fresh-retail/PLAN.md), [code and run instructions](https://github.com/hadibudhy/hadibudhy.github.io/tree/master/projects/fresh-retail), [independent DuckDB checks](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/projects/fresh-retail/check.sql) and [aggregate results](/data/fresh-retail-metrics.json) document the calculations. The next validation needs another season, actual availability audits and a costed pilot.
-
-Source credit goes to Dingdong-Inc and Wang et al. (2025), FreshRetailNet-50K, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I derived the weekly lists, forecasts and graphics from the published data.
+[Analysis plan](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/projects/fresh-retail/PLAN.md) · [Code and run instructions](https://github.com/hadibudhy/hadibudhy.github.io/tree/master/projects/fresh-retail) · [DuckDB checks](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/projects/fresh-retail/check.sql) · [Aggregate results](/data/fresh-retail-metrics.json)

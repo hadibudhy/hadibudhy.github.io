@@ -7,10 +7,10 @@ domains:
   - risk-fraud
   - operations
 tags: ["Python","scikit-learn","LightGBM"]
-excerpt: "On 3,576 test posts, LightGBM caught 126 scams in 130 alerts. Logistic regression caught 26 more scams but required 84 more reviews."
-problem: "A job platform must catch scams without overwhelming reviewers or delaying legitimate posts. I compared two screening policies against the same historical labels."
-result: "On 3,576 test posts, LightGBM caught 126 scams in 130 alerts. Logistic regression caught 26 more scams but required 84 more reviews."
-decision: "Choose the threshold against review capacity and audit unflagged posts."
+excerpt: "On 3,576 test job posts, LightGBM caught 126 scams in 130 alerts—while a grouped employer holdout exposed how much random splits overstate generalization."
+problem: "A job board must catch fraudulent postings without drowning reviewers or blocking legitimate employers. Which screening policy fits tight review capacity—and how well does it generalize to unseen companies?"
+result: "On 3,576 random-split test posts, LightGBM caught 126 scams in 130 alerts (96.9% precision). Text-only logistic regression caught 26 more scams but required 84 more reviews—and company-grouped testing lowered recall sharply."
+decision: "Run LightGBM in shadow human-review mode first, size the threshold to reviewer capacity, and evaluate on unseen employers and future months before automating any rejection."
 featured: true
 published: true
 caseId: fake-job-detection
@@ -27,9 +27,15 @@ header:
   teaser: /images/fake-job-all-models.png
 ---
 
-## What does another review buy?
+## Why accuracy is the wrong metric for scam detection
 
-Only 866 of the 17,880 posts in [EMSCAD](https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction) carry a fraud label. Calling every post legitimate would achieve 95.2% accuracy and miss every scam. I focused on the two costs the platform can influence, missed scams and review volume.
+In the **17,880** job postings from the public **EMSCAD** dataset, only **866 (4.8%)** are fraudulent. A lazy system that approves *every* post achieves **95.2% accuracy** while missing every single scam.
+
+For a trust-and-safety team, the real decision is a trade-off between **missed scams** and **human review workload**. I compared two screening models—a combined **LightGBM** model (text + structured fields) and a **text-only logistic regression**—and then stress-tested both against *unseen employers* so random-split optimism wouldn't fool the launch plan.
+
+## What does every extra review buy?
+
+I split the records into `10,728` training, `3,576` validation, and `3,576` test posts (`173` scams in each evaluation split). Thresholds were chosen strictly on validation data before touching test labels.
 
 | Model and threshold | Reviews | Scams caught | Missed | False alerts |
 |---|---:|---:|---:|---:|
@@ -37,30 +43,50 @@ Only 866 of the 17,880 posts in [EMSCAD](https://www.kaggle.com/datasets/shivamb
 | Combined, 0.30 | 130 | 126 | 47 | 4 |
 | Text only, 0.50 | 214 | 152 | 21 | 62 |
 
-The validation-selected combined model reached **96.9% precision and 72.8% recall**. The text model reached 87.9% recall. Compared with the combined model at 0.30, that means 58 additional legitimate posts flagged and about 3.2 additional reviews per net extra scam caught. The two queues may flag different posts.
+At its validation-selected `0.30` threshold, the combined **LightGBM** model reached **96.9% precision** and **72.8% recall**—catching **126 of 173 scams** while raising just **4 false alerts**. The text-only model pushed recall up to **87.9%** (`+26` extra scams caught), but flagged **58 more legitimate posts**—costing about **3.2 extra reviews per net additional scam caught**.
 
-![The text model led on recall and average precision. The tuned combined model led on F1, the harmonic mean of precision and recall.](/images/fake-job-all-models.png)
+![The text-only model led on recall and average precision, while the tuned combined LightGBM model achieved the best F1 balance of precision and recall.](/images/fake-job-all-models.png)
 
-## Separate threshold selection from evaluation
+![At threshold 0.30, combined LightGBM correctly approved 3,399 legitimate posts and flagged 130 total—catching 126 scams with only 4 false alerts.](/images/fake-job-threshold-cv.png)
 
-I split the 2012–2014 records into 10,728 training, 3,576 validation and 3,576 test posts, preserving class proportions. I chose the combined model’s threshold by maximizing validation F1 before inspecting the test labels. Each evaluation split had 173 scams.
+## Missing metadata and unseen employers expose hidden risk
 
-![At 0.30 the combined model correctly classified 3,399 legitimate posts and 126 scams. It missed 47 scams and raised four false alerts.](/images/fake-job-threshold-cv.png)
+Aggregate test scores hide *where* fraud actually lives. Checking subgroups across the full dataset shows fraud concentrates heavily in incomplete listings:
+- **No `company_profile` (`3,308` posts):** **17.74% fraud** (`587` of `866` scams, **67.8%**) versus **1.91%** with a profile (**9.3×** higher).
+- **No company logo (`3,660` posts):** **15.93% fraud** versus **1.99%** (**8.0×** higher).
+- **Telecommuting (`767` posts):** **8.34% fraud** versus **4.69%** for on-site listings.
 
-F1 gives a reproducible starting point. It does not encode reviewer capacity. Even the 96.9% precision estimate rests on just 130 alerts. A lower fraud rate in a new population could reduce it further.
+Even more importantly, a *random* split allows identical templates or employers to appear in both training and test sets. To measure that leakage directly, I re-ran both models on an **80/20 company-grouped holdout** (`4,856` groups built from normalized `company_profile`, fallback `title|location`; `4,034` test posts, `266` scams):
+
+| Grouped holdout (`4,034` test posts, `266` scams) | Reviews | Scams caught | False alerts | Precision | Recall |
+|---|---:|---:|---:|---:|---:|
+| Combined LightGBM, 0.30 | 156 | 136 | 20 | 87.2% | 51.1% |
+| Text-only Logistic, 0.50 | 312 | 172 | 140 | 55.1% | 64.7% |
+
+Both models dropped substantially on unseen employers: **LightGBM precision fell from `96.9%` to `87.2%` and recall fell from `72.8%` to `51.1%`**, while **text-only false alerts jumped to `140`**.
+
+## What this means for trust-and-safety teams
+
+Random-split metrics dramatically overstate how well a scam detector handles brand-new fraudsters. Even a strong `96.9%` random-split precision rests on just `130` alerts—and drops to `87.2%` when employers are held out together. Human review remains essential, and missing company profiles or logos already provide a strong, interpretable risk signal.
 
 ## Recommendation
 
-Start with human review in shadow mode. Use the combined model when capacity is tight and the text model as a challenger where missed scams carry greater cost. Neither result supports automatic rejection.
+**Launch in human-reviewed shadow mode—never automate rejections from these scores.**
 
-On a later month of postings, label a random sample of unflagged posts as well as the review queue. Measure missed scams, false alerts, review time and appeals by language and industry. Freeze the threshold before the next test. Keep manual routing if the queue exceeds capacity or the audited miss rate worsens.
+1. **Match the model to capacity.** Use the combined **LightGBM** model when reviewer queues are tight (`87%` grouped precision), or test the text-only model as a challenger where missed scams carry higher financial or safety cost.
+2. **Audit unflagged posts on future data.** On a newer month of postings, label a random sample of *unflagged* posts alongside the review queue to measure true missed scams, false alerts, review minutes, and appeals by language and industry.
+3. **Freeze thresholds and keep guardrails.** Revert to manual routing if review queues exceed staffing capacity or audited miss rates worsen.
+
+## Limitations and takeaway
+
+EMSCAD covers historical 2012–2014 English-dominant postings without explicit employer IDs or timestamps for a forward time split. Word patterns and split counts describe correlations inside this sample, not causes of fraud.
+
+**Key takeaway.** LightGBM offers far cleaner precision than text-only screening (`4` vs `62` random-split false alerts), yet holding out unseen employers dropped recall from `72.8%` to `51.1%`. Always stress-test fraud models on grouped holdouts and keep humans in the loop.
 
 ## Technical notes
 
-I fit a class-weighted logistic regression to TF-IDF unigrams and bigrams. The combined model joins 100 truncated SVD components with profile features for LightGBM. Encoders and text transforms fit on training rows only. Random splits can share templates and employers, and do not measure drift. A future evaluation should hold out both time and employer groups.
+![In development data, phrases like "data entry" appeared 16.6 percentage points more often in fake postings (each term counted once per post).](/images/fake-job-keywords.png)
 
-![In development data, “data entry” appeared in a 16.6 percentage point larger share of fake posts. Each term counts once per posting.](/images/fake-job-keywords.png)
+![In a profile-only LightGBM model, capitalization, text length, industry, and word count led split counts—descriptive signals, not proof of causation.](/images/fake-job-feature-importance.png)
 
-![A separate profile-only LightGBM split most often on capitalization, text length, industry and word count. Split frequency cannot establish a cause.](/images/fake-job-feature-importance.png)
-
-The [model script](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/projects/fake-job-detection/fake_job_ml_v2.py) pins the snapshot, uses split seeds 42 and 43, and prints each confusion matrix. Average precision summarizes the precision-recall curve across thresholds.
+**Pipeline and reproduction.** The text model fits class-weighted logistic regression on TF-IDF unigrams/bigrams. Combined LightGBM joins `100` truncated SVD components with profile features; all transforms fit on training rows only. See [fake_job_ml_v2.py](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/projects/fake-job-detection/fake_job_ml_v2.py) (seeds `42` and `43`) and the companion [check_grouped_holdout.py](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/projects/fake-job-detection/check_grouped_holdout.py) script for subgroup distributions and the company-grouped split.

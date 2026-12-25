@@ -7,10 +7,10 @@ capabilities:
 domains:
   - public-policy
 tags: ["Python","pandas","Data quality"]
-excerpt: "Only 25,283 of 67,212 US bachelor’s program records had a reportable earnings median. Public programs had higher coverage even after giving shared fields equal weight."
-problem: "A program review based only on published earnings can leave most degrees out. I checked whether duplicate campuses or the mix of fields could explain the coverage gap."
-result: "Only 25,283 of 67,212 US bachelor’s program records had a reportable earnings median. Public programs had higher coverage even after giving shared fields equal weight."
-decision: "Show coverage beside each earnings comparison and withhold broad rankings."
+excerpt: "Only 37.6% of US bachelor's program records report median earnings—and public programs remain more than twice as likely to report as private nonprofits even inside identical fields."
+problem: "Rankings built only on published graduate earnings silently drop most degrees. Do duplicate branch campuses or different mixes of majors explain the huge reporting gap?"
+result: "Only 25,283 of 67,212 US bachelor's programs (37.6%) report four-year earnings. Even across 338 identical fields, median coverage is 37.7% for public programs versus 13.2% for private nonprofits (+20.9 pp median gap)."
+decision: "Display reporting coverage beside every earnings comparison, match credential and field, and withhold broad institutional rankings."
 featured: false
 published: true
 caseId: college-program-outcome-coverage
@@ -26,17 +26,27 @@ header:
   teaser: /images/college-scorecard-earnings-coverage-credential.png
 ---
 
-## Count programs before ranking them
+## Why missing earnings distort university rankings
 
-The June 2026 [College Scorecard field-of-study file](https://collegescorecard.ed.gov/data/) contains 227,980 rows. A university system can repeat the same earnings and debt figures across campuses. Treating branches as independent observations would give some systems more weight than others.
+Students, policymakers, and reviewers regularly compare college degrees using federal graduate-earnings tables. When privacy rules hide small cohorts, however, most programs show **no number at all**. Ranking colleges solely on visible rows quietly rewards larger schools and masks what is missing.
 
-I checked that repeated outcomes agreed, then kept one observation per institution system, four-digit field and credential. The full file fell to 217,369 records. I focused on US bachelor’s programs to avoid mixing credentials.
+Using the June 2026 US **College Scorecard** field-of-study file (`227,980` rows), I checked two foundational questions before comparing any outcomes: how many rows are duplicated across branch campuses, and does a different mix of majors explain why public programs report earnings far more often than private nonprofits?
 
-![The bachelor’s comparison fell from 70,557 branch rows to 67,212 distinct records after removing 3,345 repeats.](/images/college-scorecard-branch-deduplication.png)
+## Deduplicate branch campuses before counting anything
 
-![Coverage varies by credential. Of the 67,212 bachelor’s records, 41,929 carry the privacy-suppression code PS.](/images/college-scorecard-earnings-coverage-credential.png)
+University systems frequently repeat identical earnings and debt figures across multiple branch campuses. Counting every row treats one system's program as several independent observations. After confirming repeated rows agreed on earnings and debt, I kept one unique record per institution system, four-digit field, and credential (`217,369` records total).
 
-## Could the field mix explain the gap?
+Focusing strictly on **US bachelor's programs** keeps credentials apples-to-apples and removes `3,345` branch repeats—leaving **67,212 distinct programs**.
+
+![Deduplicating branch campuses lowered bachelor's records from 70,557 rows to 67,212 unique programs, preventing multi-branch systems from getting double-counted.](/images/college-scorecard-branch-deduplication.png)
+
+Of those **67,212** bachelor's records, **41,929 (62.4%)** carry a privacy-suppression code (`PS`) and lack a reportable four-year median earnings figure. Only **25,283 (37.6%)** are visible.
+
+![Nearly two-thirds of bachelor's programs (41,929 of 67,212) carry privacy suppression, leaving wide missingness across every credential type.](/images/college-scorecard-earnings-coverage-credential.png)
+
+## Even inside the same 338 majors, public coverage is more than double
+
+At the overall level, **public** bachelor's programs report earnings more than twice as often as **private nonprofit** programs:
 
 | Institution type | Numeric medians | Programs | Coverage |
 |---|---:|---:|---:|
@@ -44,18 +54,36 @@ I checked that repeated outcomes agreed, then kept one observation per instituti
 | Private nonprofit | 9,257 | 37,394 | 24.8% |
 | Private for-profit | 611 | 1,372 | 44.5% |
 
-![Public bachelor’s programs were more than twice as likely to have a reportable median as private nonprofit programs in the full comparison.](/images/college-scorecard-earnings-coverage-control.png)
+![Public bachelor's programs report four-year earnings at 54.2%—more than double private nonprofits at 24.8%.](/images/college-scorecard-earnings-coverage-control.png)
 
-Different institutions offer different fields. I restricted the comparison to the **338 fields** present in both public and private nonprofit systems. I computed each group’s coverage within each field and averaged the fields equally.
+Could different majors explain that gap (for instance, if public universities offer larger engineering or nursing cohorts)? To test that, I isolated the **338 fields of study** offered by *both* sectors and weighted every field equally.
 
-The rates fell to **36.7% and 17.0%**, respectively. Public coverage was higher in 264 shared fields. The gap persists under a different weighting rule, although small fields now count as much as large ones. This check says nothing about the earnings of graduates in suppressed programs.
+The coverage gap survived—and showed wide skew across majors:
+- **Public programs:** mean **`36.7%`**, **median `37.7%`** (IQR `16.2%–54.5%`; `54` fields at `0%` and `107` at `50%+`).
+- **Private nonprofits:** mean **`17.0%`**, **median `13.2%`** (IQR `0.0%–25.0%`; `94` fields at `0%` and just `24` at `50%+`).
+- **Both sectors empty:** **`44` shared fields** had `0%` reportable earnings in either group.
+- **Field-level gap (public minus nonprofit):** public led in **264 of 338 fields**, with a **median gap of +20.9 pp** (IQR `+3.1` to `+32.7 pp`).
+
+## What this means for policy and program reviews
+
+A "top programs" list built from this file leaves out **three-quarters of private nonprofit bachelor's degrees** and nearly **half of public ones**—even inside the exact same majors. Small programs disappear disproportionately, creating a visibility bias that has nothing to do with teaching quality or graduate success.
 
 ## Recommendation
 
-Publish coverage with each comparison. Start with the same credential and field, display suppressed counts and block any overall ranking that treats unavailable values as zero. For the next program review, have institutional research reconcile these groups against internal enrollment and completion records. Compare conclusions with and without underrepresented groups before committing resources.
+**Publish reporting coverage alongside every earnings comparison and block overall rankings that hide or zero-fill suppressed degrees.**
+
+1. **Compare like with like.** Always group by credential and four-digit field, and show the count of suppressed (`PS`) programs right next to every numeric median.
+2. **Audit missingness internally.** For institutional reviews, reconcile suppressed groups against internal enrollment and completion records to see which student cohorts fall below federal privacy thresholds.
+3. **Stress-test decisions.** Check whether resource decisions change when underrepresented fields or sectors are excluded or highlighted separately.
+
+## Limitations and takeaway
+
+Federal earnings data covers only federally aided completers who were working and not enrolled during the measurement year. This audit describes *data availability*, not the actual earnings of graduates in suppressed programs, and cannot measure an individual student's return on tuition.
+
+**Key takeaway.** Only `37.6%` of US bachelor's program records show reportable earnings, and the public-vs-nonprofit gap persists (`+20.9 pp` median) across `338` identical majors. Showing *what is missing* must come before ranking *what is visible*.
 
 ## Technical notes
 
-The [technical documentation](https://collegescorecard.ed.gov/assets/FieldOfStudyDataDocumentation.pdf) defines the earnings population. It covers federally aided completers who worked and were not enrolled in the measurement year. These aggregate medians cannot estimate an individual’s return on tuition.
+**Definitions.** Deduplication keys on `OPEID6`, `CIPCODE`, and `CREDLEV`, preferring the main-campus record for control type. Reportable earnings count numeric `EARN_MDN_4YR` values with zero imputation. See the [College Scorecard documentation](https://collegescorecard.ed.gov/assets/FieldOfStudyDataDocumentation.pdf).
 
-I used `OPEID6`, `CIPCODE` and `CREDLEV` to identify a program. I preferred the main-campus record for control type and counted numeric `EARN_MDN_4YR` values without imputation. See [snapshot checks](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/docs/new-public-data-case-notes.md) and [the common-field comparison](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/scripts/recheck_sources.py).
+**Verification.** See [snapshot checks](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/docs/new-public-data-case-notes.md) and the [common-field comparison](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/scripts/recheck_sources.py). Equal field weighting counts small and large majors equally.

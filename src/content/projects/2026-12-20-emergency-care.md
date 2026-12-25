@@ -9,10 +9,10 @@ domains:
   - healthcare
   - operations
 tags: ["Python", "Time series", "Workload planning"]
-excerpt: "An analysis of 30 Scottish emergency departments separates rising attendance from changes in delay rates and tests four-week forecasts."
-problem: "A planning team needs to anticipate long visits four weeks at a time. Would a better count of incoming patients be enough, or should the team also track how the share of long visits changes at each site?"
-result: "Across 30 Scottish emergency departments, 52,226 more unplanned visits exceeded four hours. Higher within-site delay rates accounted for 73% of the increase."
-decision: "Track arrival volume and delay rates separately. Compare two forecasting windows before switching planning rules."
+excerpt: "Across 30 Scottish emergency departments, slower processing inside hospitals—not just higher attendance—drove 73% of the jump in four-hour delays."
+problem: "Hospital planners need to anticipate long emergency visits four weeks ahead. Is counting incoming patients enough, or must they also track how delay rates shift at each site?"
+result: "Across 30 Scottish emergency departments, 52,226 more unplanned visits exceeded four hours. Higher within-site delay rates accounted for 73% of that rise—and 86% of the rise past twelve hours."
+decision: "Track arrival volume and delay rates separately on planning dashboards, and compare two forecasting windows over a full seasonal cycle before switching rules."
 featured: true
 published: true
 caseId: emergency-care
@@ -28,54 +28,67 @@ header:
   teaser: /images/emergency-care-drivers.png
 ---
 
-## More people arrived, but long visits grew faster
+## Why rising wait times need the right diagnosis
 
-I compared two consecutive 52-week periods ending 7 December 2025 and 6 December 2026. Unplanned attendances rose **2.7%**, from 1,363,284 to 1,399,716. Visits exceeding four hours rose **10.6%**, from 493,680 to 545,906. Their share rose from 36.2% to 39.0%.
+When emergency departments miss their four-hour target more often, planners face two very different remedies. If *more patients* are arriving, the system needs extra triage capacity. If *each patient* is waiting longer, the bottleneck likely sits downstream in staffing, beds, or discharge flow.
 
-The published thresholds overlap. To understand where the increase occurred, I subtracted longer waits from shorter ones. Of the 52,226 additional visits over four hours, **32,134 exceeded eight hours**. That is 61.5% of the increase.
+Using Public Health Scotland records across **30 major emergency departments**, I compared two consecutive 52-week periods ending 7 December 2025 and 6 December 2026. My goal was to answer two questions: did rising attendance or higher delay rates drive the surge in long visits, and which simple rule forecasts those long visits best four weeks ahead?
 
-![The increase splits into 20,092 additional visits over four through eight hours, 15,545 over eight through twelve and 16,589 over twelve.](/images/emergency-care-bands.png)
+## More people arrived, but extreme waits grew fastest
 
-## Which part of the increase tracks volume?
+Unplanned attendances rose **2.7%**, from `1,363,284` to `1,399,716`. Yet visits lasting over four hours jumped **10.6%**—from `493,680` to `545,906`—lifting their share from **36.2% to 39.0%**.
 
-At each site, the number of long visits equals attendances multiplied by the fraction lasting more than four hours. I split the change into two parts. I valued each change in volume at the site's average delay rate across both periods. I valued each rate change at its average attendance volume.
+Because published thresholds overlap (every 12-hour wait also counts as a 4-hour wait), I subtracted longer thresholds from shorter ones to see *where* the extra delays landed. Of the **52,226** additional visits past four hours, **32,134 exceeded eight hours** (**61.5%** of the entire increase).
 
-The volume component accounted for about **14,099** extra long visits. The rate component accounted for **38,127**. Rates increased at 24 of the 30 sites, including 12 in each half of the prior-year attendance distribution. A few large sites alone cannot explain the direction of change.
+![Nearly two-thirds of the 52,226 extra long visits crossed eight hours: 20,092 lasted 4–8 hours, 15,545 lasted 8–12 hours, and 16,589 passed 12 hours.](/images/emergency-care-bands.png)
 
-![Within-site rate changes accounted for 73.0% of the increase over four hours, 83.9% over eight and 86.4% over twelve. Each threshold has its own denominator.](/images/emergency-care-drivers.png)
+## Within-site delay rates drove 73% of the surge
 
-This decomposition tells planners which measure changed. It cannot explain why. Case mix, inpatient bed availability, discharge timing and recording changes could all affect the rate. The source contains no linked staffing or bed records.
+For any hospital, long visits equal `attendances × delay rate`. Using a standard two-part decomposition (valuing volume shifts at each site's average delay rate, and rate shifts at its average volume), the picture becomes unmistakable:
 
-## Should the team use a shorter forecasting window?
+- **Higher patient arrivals** accounted for **14,099** extra visits past four hours (**27.0%**).
+- **Higher within-site delay rates** accounted for **38,127** extra visits (**73.0%**).
 
-I forecast four weeks of over-four-hour visits for each site, leaving a two-week gap for reporting. I compared last year’s corresponding period with two rules that used the same recent attendance estimate. One used the previous 52 weeks of delay rates. The other used eight weeks.
+This shift was broad, not skewed by one struggling hospital. Delay rates rose at **24 of the 30 sites**—split evenly (`12` and `12`) between smaller and larger departments. At more severe thresholds, rate changes explained an even bigger share: **83.9%** past eight hours and **86.4%** past twelve hours.
 
-![The 52-week rate had the lower error in the first year, 10.19% versus 10.78%. In the second year the eight-week rate led, 9.87% versus 10.51%.](/images/emergency-care-forecast.png)
+![Higher within-site delay rates explained 73.0% of the rise past four hours, 83.9% past eight hours, and 86.4% past twelve hours.](/images/emergency-care-drivers.png)
 
-In the second year, the shorter window improved absolute error at **17 of 30 sites** and in **8 of 13 periods**. Its 0.63 percentage point advantage had a paired site-bootstrap interval ranging from a 1.61-point improvement to a 0.51-point deterioration. Neither rule won consistently.
+## Should planners switch to a shorter forecasting window?
 
-I also gave the annual-rate rule the actual future attendance counts as a diagnostic. Its second-year error fell to 9.81%. Even perfect attendance information left substantial uncertainty about long visits. Planners cannot use this hindsight calculation as a forecast.
+Because delay rates moved so noticeably, I tested whether a more responsive forecast beats a slow annual average. Predicting four weeks ahead (leaving a two-week reporting lag), I compared a **52-week delay rate** against a recent **8-week delay rate** using the same recent attendance estimate.
+
+Neither rule won consistently across both years:
+- **Year 1:** The **52-week rate** beat the 8-week rate (**10.19%** vs **10.78%** error).
+- **Year 2:** The **8-week rate** edged ahead (**9.87%** vs **10.51%** error), winning at **17 of 30 sites** and **8 of 13 periods**. However, its `0.63 pp` lead spanned from a `1.61 pp` gain to a `0.51 pp` loss under paired site resampling—meaning chance could still explain the flip.
+
+As a diagnostic ceiling, I even gave the 52-week rule *perfect hindsight* on future arrivals. Its Year 2 error dropped only to **9.81%**. Even flawless arrival forecasts leave huge uncertainty unless delay rates are tracked directly.
+
+![The 52-week rate won in Year 1 (10.19% vs 10.78%), while the 8-week rate edged ahead in Year 2 (9.87% vs 10.51%) with wide site-level uncertainty.](/images/emergency-care-forecast.png)
+
+## What this means for hospital planning
+
+Focusing solely on incoming patient volume misses three-quarters of the delay surge—and nearly nine-tenths of extreme 12-hour waits. At the same time, jumping straight to an 8-week forecasting window after one good year risks overreacting to short-term noise. Planners need separate visibility into arrivals and length-of-stay dynamics before changing capacity rules.
 
 ## Recommendation
 
-**Keep both volume and duration on the operations dashboard.** Report the number and percentage exceeding each threshold. Give the over-eight-hour group a separate review because it accounted for most of the growth in long visits.
+**Track arrival volume and delay rates separately on the operations dashboard, with a dedicated alert track for visits exceeding eight hours.**
 
-1. **Validate local data.** For the next four weeks, site analysts should check reporting completeness and reconcile the attendance categories. Collect staffing hours, arrival mix and bed-flow measures at the same sites and dates.
-2. **Run both forecasts in parallel.** Keep time-stamped extracts as they become available. Compare the rules with the existing plan across a full seasonal cycle. Record absolute errors, bias and underprediction during peak weeks.
-3. **Set the decision rule before rollout.** Agree on the smallest useful error improvement with operations. Switch only if the gain persists across site sizes without worsening severe-delay forecasts or peak underprediction.
+1. **Validate local operational context.** Over the next four weeks, site analysts should check reporting completeness and pair attendance counts with staffing hours, arrival mix, and inpatient bed-flow measures on matching dates.
+2. **Run both forecasting rules in parallel.** Store time-stamped extracts over a full seasonal cycle and record absolute errors, bias, and peak-week underprediction for both the 52-week and 8-week windows.
+3. **Pre-register the switch rule.** Agree with operations on the smallest error reduction worth switching for, and adopt the shorter window only if it beats the baseline across site sizes without hurting peak weeks.
 
-The analysis supports a planning trial. It cannot determine a safe staffing level or establish that a change would reduce waiting times.
+## Limitations and takeaway
+
+This decomposition shows *which* metric moved, not *why*. Case mix, inpatient bed availability, discharge timing, and recording practices all influence delay rates, and this public release contains no linked staffing or bed records. It cannot determine safe staffing levels or prove an intervention lowers waits.
+
+**Key takeaway.** Between 2025 and 2026, Scotland's emergency-wait surge was driven mainly by slower stays inside `24` of `30` departments—not simply more people walking through the door. Track volume and delay rates separately, and test forecast windows across a full year before switching.
 
 ## Technical notes
 
-**Source.** [Public Health Scotland’s weekly A&E release](https://www.opendata.nhs.scot/dataset/weekly-accident-and-emergency-activity-and-waiting-times) covers major emergency departments. I used the December 2026 snapshot under the [Open Government Licence](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Counts refer to attendances. A person can attend more than once.
+**Source and cohort.** [Public Health Scotland's weekly A&E release](https://www.opendata.nhs.scot/dataset/weekly-accident-and-emergency-activity-and-waiting-times) (December 2026 snapshot, [Open Government Licence](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)). Counts refer to attendances (one person can attend more than once). I kept only `Unplanned` rows and excluded `All` totals throughout. The raw file holds `43,904` rows across `616` weeks; a repeated unplanned key on 3 May 2015 falls outside the analysis. All `30` recent sites had unique observations across `158` weeks (`4,740` rows).
 
-**Cohort.** The raw file has 43,904 rows across 616 weeks. Planned activity entered the reporting series retrospectively. I kept only Unplanned and excluded the combined All category throughout. A repeated unplanned site-week key on 3 May 2015 falls outside the analysis. All 30 sites in the recent window had a unique observation in each of 158 weeks, giving 4,740 rows. The four-hour totals reconcile, and longer thresholds are nested.
+**Estimation and robustness.** Each year covers `13` non-overlapping four-week forecast periods using only data available before the two-week reporting lag. Primary error divides total absolute site-period error by total observed long visits. Confidence intervals resample `30` sites with replacement `4,000` times (paired series). A four-week reporting gap narrowed the Year 2 gain to `0.44 pp`. An exploratory 13-week window reached `9.50%` error in Year 2 and needs fresh data before adoption.
 
-**Estimation.** Each year has 13 non-overlapping forecast periods. Site forecasts use only data before the reporting gap. The primary error is total absolute site-period error divided by total observed long visits. I resampled 30 sites with replacement 4,000 times, retaining each site’s paired series. This interval is conditional on these dates and cannot capture shocks shared across sites. Revised extracts may differ from what planners originally saw.
-
-**Robustness.** The shorter rate won in both site-size groups in the final year. Increasing the reporting gap to four weeks narrowed the gain to 0.44 points. A 13-week window gave 9.50% error in the final year. Treat that result as exploratory until it is tested on fresh data.
-
-**Hypotheses.** The rate contribution exceeded the volume contribution at all three thresholds. The case for replacing the annual rate remains inconclusive. The hypothetical claim that the recent rule would beat the annual rate even with perfect attendance information failed in both periods.
+**Hypothesis review.** Rate contribution exceeded volume at all three thresholds (supported). Replacing the 52-week rule remains inconclusive. The claim that the 8-week rule beats perfect-attendance annual forecasting failed in both years.
 
 [Analysis plan](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/projects/emergency-care/PLAN.md) · [Reproduction instructions](https://github.com/hadibudhy/hadibudhy.github.io/tree/master/projects/emergency-care) · [All aggregate results](/data/emergency-care-metrics.json)

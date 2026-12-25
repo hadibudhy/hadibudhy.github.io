@@ -33,6 +33,12 @@ def test_hotel_cancellations_metrics_and_hypotheses() -> None:
     assert by_seg["Online TA"]["noDepositCanceledRevSharePct"] > 75.0
     assert by_seg["Online TA"]["noDepositLateCancelRevSharePct"] > 60.0
     assert by_seg["Online TA"]["exactDedupCanceledRevSharePct"] > 80.0
+    ota = by_seg["Online TA"]
+    assert ota["p25AdrEur"] <= ota["medianAdrEur"] <= ota["p75AdrEur"]
+    assert ota["medianAdrEur"] < ota["meanAdrEur"]
+    resort_peak = next(r for r in m["hotelSeasonality"] if r["hotel"] == "Resort Hotel" and r["season"] == "Peak (Jul-Aug)")
+    assert resort_peak["p25AdrEur"] <= resort_peak["medianAdrEur"] <= resort_peak["p75AdrEur"]
+    assert resort_peak["medianAdrEur"] < resort_peak["meanAdrEur"]
 
     # H3 & H4: Out-of-time backtest, leakage diagnostic, queue capture, and calibration drift
     bt = m["temporalBacktest"]

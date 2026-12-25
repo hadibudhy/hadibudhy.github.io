@@ -7,10 +7,10 @@ domains:
   - operations
   - marketing-customer
 tags: ["FastAPI","Python","SQLite","pytest"]
-excerpt: "The service and its keyword baseline matched the same 20 synthetic labels. All three unknown cases escalated."
-problem: "Can support staff inspect a suggested queue and its source before acting? I built a routing prototype with playbook retrieval, fallback handling and a human review path."
-result: "The service and its keyword baseline matched the same 20 synthetic labels. All three unknown cases escalated."
-decision: "Keep human review until a separate holdout shows an advantage over the baseline."
+excerpt: "A working complaint-routing prototype with playbook citations, redaction, and safe escalation—tested honestly against a keyword baseline rather than hype."
+problem: "Can customer support staff inspect a suggested queue and its policy source before acting? I built a routing prototype with playbook retrieval, safe fallbacks, and human escalation."
+result: "The local service and its simple keyword baseline tied on all 20 synthetic test cases (1.00 macro-F1), escalating all 3 unknown cases safely without inventing citations."
+decision: "Keep human review in control until a privacy-reviewed real holdout proves an external model beats the keyword baseline."
 featured: false
 kind: completed
 published: true
@@ -26,38 +26,54 @@ header:
   teaser: /images/complaintflow-architecture.svg
 ---
 
-## A perfect score needs a baseline
+## Why an AI routing prototype needs guardrails before models
 
-A wrong route can delay a response. Unsupported guidance creates a separate risk even when the queue is correct. I tested routing, citations and escalation separately, starting with the simplest alternative to a hosted model.
+Routing customer complaints to the wrong queue delays resolution; handing an agent *fabricated* policy guidance creates compliance risk even when the queue is right. Before plugging in a paid large language model, support teams need dependable plumbing: input validation, identifier redaction, grounded citations, and a clean path to escalate uncertain cases to humans.
 
-The default local provider calls the **same keyword classifier** as the baseline. Both scored 1.00 macro-F1 across the five labels. The tie is expected. The experiment checks the service around the classifier and gives no evidence that a hosted model would improve routing.
+**ComplaintFlow** is a working FastAPI + SQLite prototype designed around those guardrails. I evaluated two disciplined questions: does the service safely route, cite, and escalate across tricky edge cases—and does a perfect score on a small test fixture actually prove AI superiority?
 
-![The fixture has 20 hand-written cases. The service cited a playbook on 17 of 17 routed cases, or 85% of all cases including escalations.](/images/portfolio-complaintflow-fixture.svg)
+## A perfect score means nothing without an honest baseline
 
-### Where the evidence is thin
+The default local provider calls the **exact same keyword classifier** as the baseline. Unsurprisingly, both scored **1.00 macro-F1** across five complaint categories on the `20` hand-written test cases. That tie is intentional and transparent: it validates the service *around* the classifier, while making **zero claim** that a hosted LLM would improve real-world accuracy.
 
-![The fixture covers four standard cases, three unknowns, two with personal information, eight paraphrases and three short cases.](/images/complaintflow-evaluation-slices.svg)
+![The service cited an approved playbook on all 17 routed synthetic cases (85% of all 20 cases) and escalated the remaining 3 unknowns without fabricating guidance.](/images/portfolio-complaintflow-fixture.svg)
 
-Three successful escalations leave many plausible failure modes untested. A citation confirms that a reference exists. A reviewer must still check that the guidance fits the case. The evaluation used no customer traffic or real complaint narratives.
+Look at how thin a 20-case fixture is: **4** standard messages, **3** unknowns, **2** containing personal information, **8** paraphrases, and **3** short notes. Three clean escalations do not cover real customer chaos. Crucially, the fixture **cannot show real production distributions** for confidence scores, response latency, or error rates by queue.
 
-## How a case moves through the service
+![Twenty synthetic test cases split across five slices verify workflow wiring—not real-world accuracy, tone, or latency variation.](/images/complaintflow-evaluation-slices.svg)
 
-![FastAPI validates inputs. The service redacts common identifiers, finds a candidate queue and retrieves approved playbooks before calling a provider.](/images/complaintflow-architecture.svg)
+## How a complaint moves safely through the service
 
-The local score is a keyword heuristic. Scores below 0.62 and unknown queues trigger escalation. A missing narrative goes directly to review. A failed provider call falls back to the baseline. If a provider changes the queue, the service withholds the original citation and escalates the case. The optional JSON gateway was outside this evaluation.
+Every request follows a strict fail-safe pipeline so no uncertain prediction bypasses a reviewer:
 
-![SQLite records the queue, score, citation, provider, latency and escalation reason. Reusing a complaint ID replaces its record.](/images/portfolio-complaintflow-log.svg)
+![FastAPI validates inputs, redacts common identifiers, picks a candidate queue, and retrieves approved playbooks before calling any model provider.](/images/complaintflow-architecture.svg)
+
+1. **Redaction & lookup:** Common email, phone, and account patterns are masked before retrieval or logging.
+2. **Confidence & fallback gates:** Scores below `0.62`, unknown queues, or missing narratives escalate straight to human review. Failed provider calls fall back to the keyword baseline.
+3. **Citation lock:** If an external provider overrides the queue, the service *withholds* the original playbook citation and escalates—stopping mismatched policy advice.
+
+![SQLite logs the queue, confidence score, playbook citation, provider, latency, and escalation reason—overwriting previous rows when a complaint ID is reused.](/images/portfolio-complaintflow-log.svg)
+
+## What this means for support teams
+
+Most AI-triage pilots skip the boring safety plumbing and demo a cherry-picked prompt. ComplaintFlow demonstrates the reverse: build the citation lock, fallback, audit log, and escalation threshold *first*, so swapping in a hosted model later is a controlled, measurable experiment rather than a compliance gamble.
 
 ## Recommendation
 
-Keep the baseline as the comparison and run any candidate in shadow mode. Have two reviewers label a privacy-reviewed, time-based holdout and resolve disagreements. Compare paired routing errors and escalation recall before measuring handling time.
+**Keep the keyword baseline as your yardstick and run any candidate LLM strictly in shadow mode before letting it route live tickets.**
 
-After the first review window, proceed to a small controlled trial only if routing and escalation match or beat the baseline without unsupported guidance or personal-data leaks. Pause on either failure. Track cost per correctly routed case, latency and reviewer corrections. No operational savings were measured.
+1. **Build a real holdout.** Have two reviewers label a privacy-approved, time-based sample of real complaints and resolve disagreements before testing any model.
+2. **Log full operational distributions.** Measure paired routing errors, escalation recall, confidence-score spread, latency tails, and cost per correctly routed case.
+3. **Gate rollout on safety.** Run a small live trial only if the candidate matches or beats the baseline with zero unsupported citations and zero personal-data leaks.
+
+## Limitations and takeaway
+
+No real customer traffic, hosted LLM gateway, or operational time savings were measured. Regex redaction covers common emails, phones, and account numbers—it cannot guarantee removal of indirect personal clues. A live deployment needs access controls, retention rules, and privacy review.
+
+**Key takeaway.** A tie on `20` synthetic cases validates safe architecture, not model intelligence. Guardrails, baselines, and shadow evaluation belong *before* a paid AI model ever touches customer tickets.
 
 ## Technical notes
 
-![The synthetic tests cover routing behavior and failure handling. They cannot establish production accuracy, privacy protection or customer outcomes.](/images/portfolio-complaintflow-boundary.svg)
+![Synthetic evaluation checks workflow behavior and failure handling; it does not establish production accuracy, privacy protection, or customer impact.](/images/portfolio-complaintflow-boundary.svg)
 
-Run `python -m evaluation.evaluate` and `python -m pytest -q` from [the service directory](https://github.com/hadibudhy/hadibudhy.github.io/tree/master/ai_engineering/complaintflow). The default retry wrapper makes at most two attempts on transient failures. Test data stays in an in-memory database during evaluation.
-
-The redaction rules cover common email, phone and account patterns. They cannot guarantee removal of indirect identifiers. A live pilot would require access controls, retention rules, privacy review and a record of reviewer outcomes.
+**Reproduction.** Run `python -m evaluation.evaluate` and `python -m pytest -q` from [the service directory](https://github.com/hadibudhy/hadibudhy.github.io/tree/master/ai_engineering/complaintflow). Evaluation uses an in-memory SQLite database. The retry wrapper caps transient retries at two attempts.

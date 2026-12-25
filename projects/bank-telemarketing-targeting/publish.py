@@ -78,7 +78,7 @@ def plot_regime(metrics: dict) -> None:
     ax2.set_xticklabels([f"{r['year']}\n({r['calls']:,} calls)" for r in yr_rows], fontsize=8.5)
     ax2.set_ylim(0, 62)
     ax2.set_ylabel("Percentage / scaled rate")
-    ax2.set_title("Regime shift from 2008 to 2010", loc="left", fontsize=11.0, color=ct.INK, pad=10)
+    ax2.set_title("Rates fell while prior-success share surged", loc="left", fontsize=11.0, color=ct.INK, pad=10)
     ax2.legend(frameon=False, loc="upper left", fontsize=7.8)
 
     ct.add_header(
@@ -109,8 +109,14 @@ def plot_simpson_and_leakage(metrics: dict) -> None:
     for label, rows, col, ls, mk in series:
         vals = [r["conversionRatePct"] for r in rows]
         ax1.plot(x1, vals, color=col, linestyle=ls, marker=mk, linewidth=2.0, markersize=5.5, label=label)
-        va_end = "bottom" if "Pooled" in label else ("top" if "2008" in label else "center")
-        y_end = vals[-1] + 0.6 if "Pooled" in label else (vals[-1] - 0.6 if "2008" in label else vals[-1])
+        if "2009" in label:
+            va_end, y_end = "bottom", vals[-1] + 1.0
+        elif "Pooled" in label:
+            va_end, y_end = "center", vals[-1] + 0.1
+        elif "2008" in label:
+            va_end, y_end = "top", vals[-1] - 0.8
+        else:
+            va_end, y_end = "center", vals[-1]
         ax1.text(x1[-1] + 0.08, y_end, f"{vals[-1]:.1f}%", va=va_end, ha="left", fontsize=7.8, fontweight="bold", color=col if col != ct.BORDER else ct.MUTED)
         ax1.text(x1[0] - 0.08, vals[0], f"{vals[0]:.1f}%", va="center", ha="right", fontsize=7.5, color=col if col != ct.BORDER else ct.MUTED)
     ax1.set_xticks(x1)
@@ -207,7 +213,7 @@ def plot_walkforward(metrics: dict) -> None:
     ax2.set_ylim(0, 50)
     ax2.set_xlabel("Monthly dial queue size (summed over 19 months)")
     ax2.set_ylabel("Share of subscriptions captured (%)")
-    ax2.set_title("Monthly queue capture & (precision)", loc="left", fontsize=11.0, color=ct.INK, pad=10)
+    ax2.set_title("3-field rule beats ML across monthly dial queues", loc="left", fontsize=11.0, color=ct.INK, pad=10)
     ax2.legend(frameon=False, loc="upper left", fontsize=8.0)
 
     ct.add_header(

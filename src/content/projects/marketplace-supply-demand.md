@@ -7,10 +7,10 @@ domains:
   - operations
   - product-growth
 tags: ["Python","SQL","Marketplace metrics"]
-excerpt: "Nearly five million trip records show when pickups peaked. The totals cannot tell us how many riders failed to find a driver."
-problem: "A busy hour could mean strong demand, plentiful drivers or both. I checked whether New York’s public trip and driver reports could locate a shortage before committing incentive spend."
-result: "Nearly five million trip records show when pickups peaked. The totals cannot tell us how many riders failed to find a driver."
-decision: "Measure unmet requests by zone and time before funding driver incentives."
+excerpt: "Nearly 5 million NYC ride-hail trips show when pickups peaked—and a flat annual driver average (-0.1%) hides a sharp first-half drop (-4.2%) and second-half recovery (+4.0%)."
+problem: "A busy hour can mean strong demand, plentiful drivers, or both. Do New York's public trip and driver reports actually prove a driver shortage worth funding incentives for?"
+result: "Pickups peaked at 18:00 (334,713 trips) and on Saturday (866,393), while flat 2024–2025 driver totals (-0.1%) hid an H1 drop (-4.2%) and H2 rebound (+4.0%). Neither dataset reveals unfulfilled rider requests."
+decision: "Hold incentive spending steady until zone-level requests, waits, cancellations, and live online driver minutes are logged together."
 featured: false
 kind: completed
 codePath: tree/master/projects/growth-analytics/02-marketplace-supply-demand
@@ -26,36 +26,54 @@ evidenceVisuals:
   - /images/portfolio-marketplace-measurement.svg
 ---
 
-## Start with the requests we cannot see
+## Why completed trips cannot prove a driver shortage
 
-A request can fail to match, match and cancel, or reach pickup. A dispatched-trip record tells us little about the first two paths. A quiet hour could have few requests or too few drivers. I checked whether the available activity data could distinguish those explanations.
+When a ride-hailing team sees a huge evening rush, it is tempting to launch driver bonuses immediately. Yet a completed trip only counts *successful* matches. It cannot show how many riders gave up when no driver arrived, or how many quiet hours had zero riders versus zero drivers.
 
-I grouped the [NYC high-volume for-hire records](https://data.cityofnewyork.us/resource/4p5c-cbgn.json) for 1–7 February 2019 by pickup hour and separately by weekday. All 24 hours and seven days were present. Both totals matched.
+Using two separate **New York City TLC** public datasets—`4,965,012` high-volume for-hire trips from **1–7 February 2019** and monthly citywide reports from **2024–2025**—I tested whether public data can locate a supply shortage, and checked whether annual averages hide seasonal swings.
 
-![Across seven days, 18:00 had the most recorded trips at 334,713. The low was 59,285 at 04:00.](/images/growth-hvf-hourly.png)
+## Pickups peak on evenings and weekends—but miss invisible demand
 
-![Saturday led with 866,393 records, followed by Friday with 860,161. Tuesday had 576,476.](/images/growth-hvf-weekday.png)
+Grouping the February 2019 week cleanly across all 24 hours and seven days reconciles to **4,965,012 recorded trips**. Activity peaks sharply during the **18:00 commute (334,713 trips)**—over `5.6×` the **04:00 low (59,285)**—and on **Saturday (866,393)** and **Friday (860,161)** versus **Tuesday (576,476)**.
 
-The evening peak suggests a window to investigate. One observation for each weekday cannot establish a recurring pattern or tell us how many requests went unserved.
+![Across 1–7 February 2019, recorded pickups peaked at 18:00 (334,713 trips)—over five times the 04:00 low of 59,285.](/images/growth-hvf-hourly.png)
 
-## Annual averages conceal a reversal
+![Saturday (866,393) and Friday (860,161) led the week by roughly 50% over Tuesday (576,476)—yet one week alone cannot measure recurring unmet demand.](/images/growth-hvf-weekday.png)
 
-The [TLC monthly reports](https://www.nyc.gov/site/tlc/about/aggregated-reports.page) cover a separate period. I kept the 2024–2025 series apart from the 2019 week. Average trips per day rose 2.0%, while the average monthly count of unique drivers fell just 0.1%.
+Those peaks flag *when* to investigate, not *where* to pay bonuses. A single winter week cannot prove recurring shortages or reveal failed requests.
 
-![Monthly reports averaged 654,410 trips per day in 2024 and 667,537 in 2025. Average daily hours per driver rose from 6.35 to 6.38.](/images/growth-hvf-monthly-supply.png)
+## Flat annual averages hide a dramatic mid-year reversal
 
-I paired each 2025 month with the same month in 2024 to reduce seasonal mismatch. Trips per day rose in both halves on average. Driver counts moved in opposite directions.
+Keeping the newer **2024–2025 TLC monthly reports** strictly separate from 2019 reveals a classic averaging trap. At the annual level, **daily trips rose 2.0%** (`654,410 → 667,537`) while **average monthly unique drivers slipped just 0.1%** (daily hours per driver edged up `6.35 → 6.38`).
 
-![From January to June, trips rose 0.7% and drivers fell 4.2%. From July to December, trips rose 3.3% and drivers rose 4.0%.](/images/growth-hvf-monthly-matched.png)
+![Annual citywide averages make 2024–2025 look nearly flat for supply: trips per day rose 2.0% while monthly unique drivers dipped just 0.1%.](/images/growth-hvf-monthly-supply.png)
+
+Pairing every 2025 month directly against the *exact same month* in 2024 blows that flat story apart:
+- **January–June 2025:** trips rose **+0.7%** while unique drivers **fell −4.2%**.
+- **July–December 2025:** trips rose **+3.3%** while unique drivers **rebounded +4.0%**.
+
+![Matched year-over-year months expose opposite supply regimes: drivers fell 4.2% in H1 2025, then jumped 4.0% in H2 2025—completely erased by the −0.1% annual mean.](/images/growth-hvf-monthly-matched.png)
+
+## What this means for marketplace operations
+
+Funding driver bonuses based on completed trips—or an annual citywide driver count—risks paying extra during periods when supply is already rebounding, while missing localized evening deficits where riders actually bounce.
 
 ## Recommendation
 
-Hold incentive spending steady on this evidence. Collect 28 days of requests, matches, cancellations, pickup waits, completed trips and online driver minutes by zone and 15-minute interval. Look first for repeated low fulfillment alongside long waits and limited online supply.
+**Hold incentive budgets steady until you measure the full request-to-pickup funnel at zone and 15-minute resolution.**
 
-If that pattern persists, alternate incentive and control periods across comparable zones with a washout between periods. Size the test for a minimum useful change in fulfilled requests. At the planned end, compare incremental contribution with incentive cost and check adjacent zones, driver earnings and wait times. Stop if trips merely move across boundaries.
+1. **Instrument the missing funnel.** Collect 28 days of rider requests, match rate, cancellations, pickup wait times, completed trips, and live online driver minutes by zone and 15-minute block.
+2. **Locate true deficits.** Target only recurring windows pairing *low fulfillment* with *long waits* and *thin online supply*.
+3. **Test with switchbacks.** Alternate incentive and control windows across comparable zones (with a washout gap). Judge on incremental contribution net of bonus cost, checking whether trips simply shifted from neighboring zones.
+
+## Limitations and takeaway
+
+![Public TLC releases record completed trips and monthly supply proxies—they omit unfulfilled requests, wait times, and simultaneous online drivers.](/images/portfolio-marketplace-measurement.svg)
+
+Without request-level records or real-time online supply, neither dataset can quantify unmet demand or prove that incentives add incremental trips.
+
+**Key takeaway.** Public trip counts reveal *when* New York rides, and matched months exposed a hidden `8.2 pp` swing in driver supply (`−4.2% → +4.0%`). Still, paying driver bonuses requires measuring the *unseen* requests first.
 
 ## Technical notes
 
-![The public reports provide activity and monthly supply proxies. They omit the complete request funnel and simultaneous online availability.](/images/portfolio-marketplace-measurement.svg)
-
-The [queries and chart code](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/projects/growth-analytics/02-marketplace-supply-demand/src/analyze_api.py) group the week twice. Annual comparisons average the 12 monthly reports equally. The half-year diagnostic averages six separate year-over-year percentage changes. The [snapshot check](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/scripts/recheck_sources.py) verifies all three input hashes.
+**Reconciliation and method.** The [analysis script](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/projects/growth-analytics/02-marketplace-supply-demand/src/analyze_api.py) reconciles both weekly groupings to `4,965,012`. Annual changes compare equal-weighted 12-month means; half-year figures average six matched month-over-month YoY percentages. All three input hashes pass [recheck_sources.py](https://github.com/hadibudhy/hadibudhy.github.io/blob/master/scripts/recheck_sources.py).
