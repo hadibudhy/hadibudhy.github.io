@@ -1,0 +1,1106 @@
+{
+  "caseId": "antisocial-punishment-cooperation",
+  "generated_at_utc": "2026-12-25T07:03:52+00:00",
+  "source": {
+    "name": "Herrmann, Thoni & Gachter (2008) \u2014 Antisocial Punishment Across Societies",
+    "citation": "Science 319(5868), 1362-1367 (2008), doi:10.1126/science.1153808",
+    "archive_url": "https://zenodo.org/records/4969858",
+    "download_url": "https://zenodo.org/api/records/4969858/files/HerrmannThoeniGaechter.zip/content",
+    "dryad_origin": "https://doi.org/10.5061/dryad.87301",
+    "license": "CC0-1.0",
+    "zip_file": "herrmann_thoeni_gaechter_2008.zip",
+    "zip_bytes": 578078,
+    "zip_sha256": "eb78d1128787355734ce05db8a9e0912a6eec5637adf00d278917f5a9dc4b2b0",
+    "csv_file": "herrmann_thoeni_gaechter_2008.csv",
+    "csv_bytes": 6088976,
+    "csv_sha256": "c37c4b66441e2f89b03e0b60be136c80325ea47a15281253c782e747143e76f7"
+  },
+  "audit": {
+    "dyadic_rows": 65880,
+    "columns": 22,
+    "player_periods": 21960,
+    "subjects_total": 1120,
+    "subjects_matched_both": 1076,
+    "subjects_only_p_zurich": 44,
+    "groups": 280,
+    "matching_groups": 288,
+    "cities": 16,
+    "n_experiment_dyads": 32280,
+    "p_experiment_dyads": 33600,
+    "muscat_civic_null_dyads": 3120,
+    "null_counts": {
+      "punishment": 32280,
+      "recpun": 32280,
+      "civic": 3120,
+      "age": 1800,
+      "numknown": 1980,
+      "singlechild": 6300,
+      "urbanbackground": 1740,
+      "middleclass": 5940,
+      "membership": 5940
+    }
+  },
+  "game_parameters": {
+    "endowment_tokens": 20,
+    "group_size": 4,
+    "mpcr": 0.4,
+    "nash_no_pun_contrib": 0,
+    "nash_no_pun_payoff": 20.0,
+    "social_opt_contrib": 20,
+    "social_opt_payoff": 32.0,
+    "punisher_cost_per_token": 1.0,
+    "target_penalty_per_token": 3.0,
+    "deadweight_multiplier": 4.0
+  },
+  "headline": {
+    "n_mean_contrib": 8.79,
+    "p_mean_contrib": 13.25,
+    "contrib_gain_pct": 50.8,
+    "contrib_diff_bootstrap": {
+      "diff": 4.4615,
+      "ci_low": 3.8236,
+      "ci_high": 5.0974,
+      "boot_p_two_sided": 0.0
+    },
+    "n_mean_payoff": 25.27,
+    "p_mean_payoff": 21.09,
+    "payoff_gain_pct": -16.6,
+    "payoff_diff_bootstrap": {
+      "diff": -4.1834,
+      "ci_low": -5.2997,
+      "ci_high": -3.1976,
+      "boot_p_two_sided": 0.0
+    },
+    "matched_contrib_diff_bootstrap": {
+      "diff": 4.3888,
+      "ci_low": 3.7269,
+      "ci_high": 5.0606,
+      "boot_p_two_sided": 0.0
+    },
+    "matched_payoff_diff_bootstrap": {
+      "diff": -4.2872,
+      "ci_low": -5.3247,
+      "ci_high": -3.2451,
+      "boot_p_two_sided": 0.0
+    },
+    "cities_p_hurt_10r": 13,
+    "cities_total": 16,
+    "total_anti_pun_tokens": 7572.0,
+    "total_pro_pun_tokens": 11637.0,
+    "total_anti_dwl_tokens": 30288.0,
+    "total_pro_dwl_tokens": 46548.0,
+    "anti_share_of_total_pun_pct": 39.4
+  },
+  "horizon_summary": [
+    {
+      "window": "Early (1-5)",
+      "cities_p_beats_n": 1,
+      "median_gain": -4.08,
+      "mean_gain": -6.74
+    },
+    {
+      "window": "Late (6-10)",
+      "cities_p_beats_n": 9,
+      "median_gain": 0.41,
+      "mean_gain": -2.24
+    },
+    {
+      "window": "Final (10)",
+      "cities_p_beats_n": 7,
+      "median_gain": -1.68,
+      "mean_gain": -3.04
+    }
+  ],
+  "order_sensitivity": [
+    {
+      "experiment": "N-experiment",
+      "secseq": 0,
+      "player_periods": 9200,
+      "mean_contrib": 8.67,
+      "mean_net_payoff": 25.2
+    },
+    {
+      "experiment": "N-experiment",
+      "secseq": 1,
+      "player_periods": 1560,
+      "mean_contrib": 9.44,
+      "mean_net_payoff": 25.67
+    },
+    {
+      "experiment": "P-experiment",
+      "secseq": 0,
+      "player_periods": 2000,
+      "mean_contrib": 13.73,
+      "mean_net_payoff": 21.11
+    },
+    {
+      "experiment": "P-experiment",
+      "secseq": 1,
+      "player_periods": 9200,
+      "mean_contrib": 13.14,
+      "mean_net_payoff": 21.08
+    }
+  ],
+  "cities": [
+    {
+      "city": "Boston",
+      "regime": "Civic",
+      "subjects": 56,
+      "n_contrib": 9.33,
+      "p_contrib": 17.98,
+      "contrib_gain": 8.65,
+      "n_payoff": 25.6,
+      "p_payoff": 27.91,
+      "payoff_gain": 2.31,
+      "early_payoff_gain": 0.23,
+      "late_payoff_gain": 4.4,
+      "final_period_gain": 2.12,
+      "pro_pun_mean": 1.579,
+      "anti_pun_mean": 0.081,
+      "anti_pun_share_pct": 30.3,
+      "anti_dwl_tokens": 488.0,
+      "pro_dwl_tokens": 1124.0,
+      "anti_dwl_per_player_round": 0.87,
+      "pro_dwl_per_player_round": 2.01,
+      "civic_norms": 8.65,
+      "rule_of_law": 1.54
+    },
+    {
+      "city": "Copenhagen",
+      "regime": "Civic",
+      "subjects": 68,
+      "n_contrib": 11.53,
+      "p_contrib": 17.75,
+      "contrib_gain": 6.21,
+      "n_payoff": 26.92,
+      "p_payoff": 27.61,
+      "payoff_gain": 0.69,
+      "early_payoff_gain": -1.59,
+      "late_payoff_gain": 2.98,
+      "final_period_gain": 2.5,
+      "pro_pun_mean": 1.354,
+      "anti_pun_mean": 0.106,
+      "anti_pun_share_pct": 37.0,
+      "anti_dwl_tokens": 764.0,
+      "pro_dwl_tokens": 1300.0,
+      "anti_dwl_per_player_round": 1.12,
+      "pro_dwl_per_player_round": 1.91,
+      "civic_norms": 9.27,
+      "rule_of_law": 1.94
+    },
+    {
+      "city": "Melbourne",
+      "regime": "Civic",
+      "subjects": 40,
+      "n_contrib": 4.93,
+      "p_contrib": 14.12,
+      "contrib_gain": 9.19,
+      "n_payoff": 22.96,
+      "p_payoff": 23.03,
+      "payoff_gain": 0.07,
+      "early_payoff_gain": -4.15,
+      "late_payoff_gain": 4.3,
+      "final_period_gain": 0.43,
+      "pro_pun_mean": 1.075,
+      "anti_pun_mean": 0.2,
+      "anti_pun_share_pct": 31.4,
+      "anti_dwl_tokens": 684.0,
+      "pro_dwl_tokens": 1492.0,
+      "anti_dwl_per_player_round": 1.71,
+      "pro_dwl_per_player_round": 3.73,
+      "civic_norms": 9.02,
+      "rule_of_law": 1.79
+    },
+    {
+      "city": "Nottingham",
+      "regime": "Civic",
+      "subjects": 56,
+      "n_contrib": 6.95,
+      "p_contrib": 15.01,
+      "contrib_gain": 8.06,
+      "n_payoff": 24.17,
+      "p_payoff": 24.04,
+      "payoff_gain": -0.13,
+      "early_payoff_gain": -4.01,
+      "late_payoff_gain": 3.76,
+      "final_period_gain": 2.45,
+      "pro_pun_mean": 1.295,
+      "anti_pun_mean": 0.101,
+      "anti_pun_share_pct": 18.0,
+      "anti_dwl_tokens": 500.0,
+      "pro_dwl_tokens": 2280.0,
+      "anti_dwl_per_player_round": 0.89,
+      "pro_dwl_per_player_round": 4.07,
+      "civic_norms": 8.65,
+      "rule_of_law": 1.72
+    },
+    {
+      "city": "Zurich",
+      "regime": "Civic",
+      "subjects": 92,
+      "n_contrib": 9.33,
+      "p_contrib": 16.15,
+      "contrib_gain": 6.82,
+      "n_payoff": 25.6,
+      "p_payoff": 25.09,
+      "payoff_gain": -0.51,
+      "early_payoff_gain": -2.89,
+      "late_payoff_gain": 1.88,
+      "final_period_gain": -0.42,
+      "pro_pun_mean": 1.092,
+      "anti_pun_mean": 0.133,
+      "anti_pun_share_pct": 25.6,
+      "anti_dwl_tokens": 1084.0,
+      "pro_dwl_tokens": 3148.0,
+      "anti_dwl_per_player_round": 1.18,
+      "pro_dwl_per_player_round": 3.42,
+      "civic_norms": 8.58,
+      "rule_of_law": 1.96
+    },
+    {
+      "city": "St. Gallen",
+      "regime": "Civic",
+      "subjects": 96,
+      "n_contrib": 10.12,
+      "p_contrib": 16.73,
+      "contrib_gain": 6.62,
+      "n_payoff": 26.07,
+      "p_payoff": 25.41,
+      "payoff_gain": -0.66,
+      "early_payoff_gain": -1.66,
+      "late_payoff_gain": 0.33,
+      "final_period_gain": -2.94,
+      "pro_pun_mean": 1.311,
+      "anti_pun_mean": 0.15,
+      "anti_pun_share_pct": 31.0,
+      "anti_dwl_tokens": 1380.0,
+      "pro_dwl_tokens": 3068.0,
+      "anti_dwl_per_player_round": 1.44,
+      "pro_dwl_per_player_round": 3.2,
+      "civic_norms": 8.58,
+      "rule_of_law": 1.96
+    },
+    {
+      "city": "Seoul",
+      "regime": "Civic",
+      "subjects": 84,
+      "n_contrib": 7.92,
+      "p_contrib": 14.65,
+      "contrib_gain": 6.73,
+      "n_payoff": 24.75,
+      "p_payoff": 23.87,
+      "payoff_gain": -0.89,
+      "early_payoff_gain": -3.75,
+      "late_payoff_gain": 1.98,
+      "final_period_gain": 4.6,
+      "pro_pun_mean": 0.994,
+      "anti_pun_mean": 0.182,
+      "anti_pun_share_pct": 31.8,
+      "anti_dwl_tokens": 1316.0,
+      "pro_dwl_tokens": 2820.0,
+      "anti_dwl_per_player_round": 1.57,
+      "pro_dwl_per_player_round": 3.36,
+      "civic_norms": 8.83,
+      "rule_of_law": 0.73
+    },
+    {
+      "city": "Chengdu",
+      "regime": "Civic",
+      "subjects": 96,
+      "n_contrib": 7.95,
+      "p_contrib": 13.88,
+      "contrib_gain": 5.93,
+      "n_payoff": 24.77,
+      "p_payoff": 23.8,
+      "payoff_gain": -0.97,
+      "early_payoff_gain": -3.87,
+      "late_payoff_gain": 1.94,
+      "final_period_gain": 1.94,
+      "pro_pun_mean": 0.946,
+      "anti_pun_mean": 0.15,
+      "anti_pun_share_pct": 28.6,
+      "anti_dwl_tokens": 1240.0,
+      "pro_dwl_tokens": 3100.0,
+      "anti_dwl_per_player_round": 1.29,
+      "pro_dwl_per_player_round": 3.23,
+      "civic_norms": 9.34,
+      "rule_of_law": -0.41
+    },
+    {
+      "city": "Bonn",
+      "regime": "Civic",
+      "subjects": 60,
+      "n_contrib": 9.16,
+      "p_contrib": 14.49,
+      "contrib_gain": 5.32,
+      "n_payoff": 25.5,
+      "p_payoff": 24.02,
+      "payoff_gain": -1.48,
+      "early_payoff_gain": -3.45,
+      "late_payoff_gain": 0.49,
+      "final_period_gain": 0.41,
+      "pro_pun_mean": 0.975,
+      "anti_pun_mean": 0.128,
+      "anti_pun_share_pct": 22.7,
+      "anti_dwl_tokens": 636.0,
+      "pro_dwl_tokens": 2168.0,
+      "anti_dwl_per_player_round": 1.06,
+      "pro_dwl_per_player_round": 3.61,
+      "civic_norms": 8.89,
+      "rule_of_law": 1.73
+    },
+    {
+      "city": "Minsk",
+      "regime": "Retaliatory",
+      "subjects": 68,
+      "n_contrib": 10.52,
+      "p_contrib": 12.92,
+      "contrib_gain": 2.4,
+      "n_payoff": 26.31,
+      "p_payoff": 19.55,
+      "payoff_gain": -6.76,
+      "early_payoff_gain": -8.22,
+      "late_payoff_gain": -5.29,
+      "final_period_gain": -6.67,
+      "pro_pun_mean": 1.079,
+      "anti_pun_mean": 0.473,
+      "anti_pun_share_pct": 45.3,
+      "anti_dwl_tokens": 2524.0,
+      "pro_dwl_tokens": 3052.0,
+      "anti_dwl_per_player_round": 3.71,
+      "pro_dwl_per_player_round": 4.49,
+      "civic_norms": 6.91,
+      "rule_of_law": -1.23
+    },
+    {
+      "city": "Istanbul",
+      "regime": "Retaliatory",
+      "subjects": 64,
+      "n_contrib": 5.43,
+      "p_contrib": 7.13,
+      "contrib_gain": 1.7,
+      "n_payoff": 23.26,
+      "p_payoff": 16.41,
+      "payoff_gain": -6.85,
+      "early_payoff_gain": -10.44,
+      "late_payoff_gain": -3.26,
+      "final_period_gain": -3.3,
+      "pro_pun_mean": 1.214,
+      "anti_pun_mean": 0.367,
+      "anti_pun_share_pct": 36.9,
+      "anti_dwl_tokens": 1860.0,
+      "pro_dwl_tokens": 3176.0,
+      "anti_dwl_per_player_round": 2.91,
+      "pro_dwl_per_player_round": 4.96,
+      "civic_norms": 9.79,
+      "rule_of_law": 0.02
+    },
+    {
+      "city": "Dnipropetrovs'k",
+      "regime": "Retaliatory",
+      "subjects": 44,
+      "n_contrib": 10.61,
+      "p_contrib": 10.88,
+      "contrib_gain": 0.27,
+      "n_payoff": 26.37,
+      "p_payoff": 18.49,
+      "payoff_gain": -7.87,
+      "early_payoff_gain": -9.26,
+      "late_payoff_gain": -6.49,
+      "final_period_gain": -8.44,
+      "pro_pun_mean": 1.193,
+      "anti_pun_mean": 0.359,
+      "anti_pun_share_pct": 33.6,
+      "anti_dwl_tokens": 1188.0,
+      "pro_dwl_tokens": 2348.0,
+      "anti_dwl_per_player_round": 2.7,
+      "pro_dwl_per_player_round": 5.34,
+      "civic_norms": 7.61,
+      "rule_of_law": -0.74
+    },
+    {
+      "city": "Samara",
+      "regime": "Retaliatory",
+      "subjects": 152,
+      "n_contrib": 9.66,
+      "p_contrib": 11.72,
+      "contrib_gain": 2.06,
+      "n_payoff": 25.8,
+      "p_payoff": 17.11,
+      "payoff_gain": -8.69,
+      "early_payoff_gain": -12.0,
+      "late_payoff_gain": -5.37,
+      "final_period_gain": -6.26,
+      "pro_pun_mean": 1.187,
+      "anti_pun_mean": 0.601,
+      "anti_pun_share_pct": 44.6,
+      "anti_dwl_tokens": 6724.0,
+      "pro_dwl_tokens": 8360.0,
+      "anti_dwl_per_player_round": 4.42,
+      "pro_dwl_per_player_round": 5.5,
+      "civic_norms": 8.05,
+      "rule_of_law": -0.88
+    },
+    {
+      "city": "Riyadh",
+      "regime": "Retaliatory",
+      "subjects": 48,
+      "n_contrib": 7.63,
+      "p_contrib": 6.91,
+      "contrib_gain": -0.71,
+      "n_payoff": 24.58,
+      "p_payoff": 13.17,
+      "payoff_gain": -11.4,
+      "early_payoff_gain": -11.45,
+      "late_payoff_gain": -11.36,
+      "final_period_gain": -11.72,
+      "pro_pun_mean": 1.242,
+      "anti_pun_mean": 0.667,
+      "anti_pun_share_pct": 41.6,
+      "anti_dwl_tokens": 2192.0,
+      "pro_dwl_tokens": 3076.0,
+      "anti_dwl_per_player_round": 4.57,
+      "pro_dwl_per_player_round": 6.41,
+      "civic_norms": 8.32,
+      "rule_of_law": 0.22
+    },
+    {
+      "city": "Athens",
+      "regime": "Retaliatory",
+      "subjects": 44,
+      "n_contrib": 6.36,
+      "p_contrib": 5.7,
+      "contrib_gain": -0.65,
+      "n_payoff": 23.81,
+      "p_payoff": 11.27,
+      "payoff_gain": -12.55,
+      "early_payoff_gain": -14.38,
+      "late_payoff_gain": -10.72,
+      "final_period_gain": -6.86,
+      "pro_pun_mean": 1.004,
+      "anti_pun_mean": 1.018,
+      "anti_pun_share_pct": 62.1,
+      "anti_dwl_tokens": 3320.0,
+      "pro_dwl_tokens": 2028.0,
+      "anti_dwl_per_player_round": 7.55,
+      "pro_dwl_per_player_round": 4.61,
+      "civic_norms": 7.46,
+      "rule_of_law": 0.71
+    },
+    {
+      "city": "Muscat",
+      "regime": "Retaliatory",
+      "subjects": 52,
+      "n_contrib": 9.98,
+      "p_contrib": 9.9,
+      "contrib_gain": -0.09,
+      "n_payoff": 25.99,
+      "p_payoff": 9.79,
+      "payoff_gain": -16.2,
+      "early_payoff_gain": -16.93,
+      "late_payoff_gain": -15.46,
+      "final_period_gain": -16.44,
+      "pro_pun_mean": 1.553,
+      "anti_pun_mean": 1.199,
+      "anti_pun_share_pct": 52.3,
+      "anti_dwl_tokens": 4388.0,
+      "pro_dwl_tokens": 4008.0,
+      "anti_dwl_per_player_round": 8.44,
+      "pro_dwl_per_player_round": 7.71,
+      "civic_norms": null,
+      "rule_of_law": 0.75
+    }
+  ],
+  "correlations": {
+    "anti_pun_vs_payoff_gain": {
+      "n": 16,
+      "pearson_r": -0.9547,
+      "spearman_rho": -0.8859
+    },
+    "rule_of_law_vs_anti_pun": {
+      "n": 16,
+      "pearson_r": -0.3911,
+      "spearman_rho": -0.5677
+    },
+    "rule_of_law_vs_payoff_gain": {
+      "n": 16,
+      "pearson_r": 0.5408,
+      "spearman_rho": 0.6137
+    },
+    "civic_norms_vs_anti_pun": {
+      "n": 15,
+      "pearson_r": -0.5926,
+      "spearman_rho": -0.4969
+    },
+    "civic_norms_vs_payoff_gain": {
+      "n": 15,
+      "pearson_r": 0.5604,
+      "spearman_rho": 0.5009
+    }
+  },
+  "period_trajectories": [
+    {
+      "regime": "Civic (9 cities)",
+      "experiment": "N-experiment",
+      "period": 1,
+      "mean_contrib": 11.31,
+      "mean_net_payoff": 26.79,
+      "mean_pun_sent": 0.0
+    },
+    {
+      "regime": "Civic (9 cities)",
+      "experiment": "N-experiment",
+      "period": 2,
+      "mean_contrib": 11.19,
+      "mean_net_payoff": 26.72,
+      "mean_pun_sent": 0.0
+    },
+    {
+      "regime": "Civic (9 cities)",
+      "experiment": "N-experiment",
+      "period": 3,
+      "mean_contrib": 11.01,
+      "mean_net_payoff": 26.6,
+      "mean_pun_sent": 0.0
+    },
+    {
+      "regime": "Civic (9 cities)",
+      "experiment": "N-experiment",
+      "period": 4,
+      "mean_contrib": 10.42,
+      "mean_net_payoff": 26.25,
+      "mean_pun_sent": 0.0
+    },
+    {
+      "regime": "Civic (9 cities)",
+      "experiment": "N-experiment",
+      "period": 5,
+      "mean_contrib": 9.88,
+      "mean_net_payoff": 25.93,
+      "mean_pun_sent": 0.0
+    },
+    {
+      "regime": "Civic (9 cities)",
+      "experiment": "N-experiment",
+      "period": 6,
+      "mean_contrib": 8.73,
+      "mean_net_payoff": 25.24,
+      "mean_pun_sent": 0.0
+    },
+    {
+      "regime": "Civic (9 cities)",
+      "experiment": "N-experiment",
+      "period": 7,
+      "mean_contrib": 8.06,
+      "mean_net_payoff": 24.84,
+      "mean_pun_sent": 0.0
+    },
+    {
+      "regime": "Civic (9 cities)",
+      "experiment": "N-experiment",
+      "period": 8,
+      "mean_contrib": 7.45,
+      "mean_net_payoff": 24.47,
+      "mean_pun_sent": 0.0
+    },
+    {
+      "regime": "Civic (9 cities)",
+      "experiment": "N-experiment",
+      "period": 9,
+      "mean_contrib": 6.15,
+      "mean_net_payoff": 23.69,
+      "mean_pun_sent": 0.0
+    },
+    {
+      "regime": "Civic (9 cities)",
+      "experiment": "N-experiment",
+      "period": 10,
+      "mean_contrib": 3.39,
+      "mean_net_payoff": 22.04,
+      "mean_pun_sent": 0.0
+    },
+    {
+      "regime": "Civic (9 cities)",
+      "experiment": "P-experiment",
+      "period": 1,
+      "mean_contrib": 12.41,
+      "mean_net_payoff": 20.62,
+      "mean_pun_sent": 1.71
+    },
+    {
+      "regime": "Civic (9 cities)",
+      "experiment": "P-experiment",
+      "period": 2,
+      "mean_contrib": 14.23,
+      "mean_net_payoff": 23.08,
+      "mean_pun_sent": 1.36
+    },
+    {
+      "regime": "Civic (9 cities)",
+      "experiment": "P-experiment",
+      "period": 3,
+      "mean_contrib": 15.22,
+      "mean_net_payoff": 24.41,
+      "mean_pun_sent": 1.18
+    },
+    {
+      "regime": "Civic (9 cities)",
+      "experiment": "P-experiment",
+      "period": 4,
+      "mean_contrib": 15.62,
+      "mean_net_payoff": 24.72,
+      "mean_pun_sent": 1.16
+    },
+    {
+      "regime": "Civic (9 cities)",
+      "experiment": "P-experiment",
+      "period": 5,
+      "mean_contrib": 16.11,
+      "mean_net_payoff": 25.7,
+      "mean_pun_sent": 0.99
+    },
+    {
+      "regime": "Civic (9 cities)",
+      "experiment": "P-experiment",
+      "period": 6,
+      "mean_contrib": 16.49,
+      "mean_net_payoff": 26.4,
+      "mean_pun_sent": 0.87
+    },
+    {
+      "regime": "Civic (9 cities)",
+      "experiment": "P-experiment",
+      "period": 7,
+      "mean_contrib": 16.74,
+      "mean_net_payoff": 26.65,
+      "mean_pun_sent": 0.85
+    },
+    {
+      "regime": "Civic (9 cities)",
+      "experiment": "P-experiment",
+      "period": 8,
+      "mean_contrib": 16.83,
+      "mean_net_payoff": 27.57,
+      "mean_pun_sent": 0.63
+    },
+    {
+      "regime": "Civic (9 cities)",
+      "experiment": "P-experiment",
+      "period": 9,
+      "mean_contrib": 17.0,
+      "mean_net_payoff": 27.47,
+      "mean_pun_sent": 0.68
+    },
+    {
+      "regime": "Civic (9 cities)",
+      "experiment": "P-experiment",
+      "period": 10,
+      "mean_contrib": 15.9,
+      "mean_net_payoff": 23.19,
+      "mean_pun_sent": 1.59
+    },
+    {
+      "regime": "Retaliatory (7 cities)",
+      "experiment": "N-experiment",
+      "period": 1,
+      "mean_contrib": 10.19,
+      "mean_net_payoff": 26.11,
+      "mean_pun_sent": 0.0
+    },
+    {
+      "regime": "Retaliatory (7 cities)",
+      "experiment": "N-experiment",
+      "period": 2,
+      "mean_contrib": 10.46,
+      "mean_net_payoff": 26.28,
+      "mean_pun_sent": 0.0
+    },
+    {
+      "regime": "Retaliatory (7 cities)",
+      "experiment": "N-experiment",
+      "period": 3,
+      "mean_contrib": 10.46,
+      "mean_net_payoff": 26.27,
+      "mean_pun_sent": 0.0
+    },
+    {
+      "regime": "Retaliatory (7 cities)",
+      "experiment": "N-experiment",
+      "period": 4,
+      "mean_contrib": 9.92,
+      "mean_net_payoff": 25.95,
+      "mean_pun_sent": 0.0
+    },
+    {
+      "regime": "Retaliatory (7 cities)",
+      "experiment": "N-experiment",
+      "period": 5,
+      "mean_contrib": 9.38,
+      "mean_net_payoff": 25.63,
+      "mean_pun_sent": 0.0
+    },
+    {
+      "regime": "Retaliatory (7 cities)",
+      "experiment": "N-experiment",
+      "period": 6,
+      "mean_contrib": 8.82,
+      "mean_net_payoff": 25.29,
+      "mean_pun_sent": 0.0
+    },
+    {
+      "regime": "Retaliatory (7 cities)",
+      "experiment": "N-experiment",
+      "period": 7,
+      "mean_contrib": 8.14,
+      "mean_net_payoff": 24.89,
+      "mean_pun_sent": 0.0
+    },
+    {
+      "regime": "Retaliatory (7 cities)",
+      "experiment": "N-experiment",
+      "period": 8,
+      "mean_contrib": 7.8,
+      "mean_net_payoff": 24.68,
+      "mean_pun_sent": 0.0
+    },
+    {
+      "regime": "Retaliatory (7 cities)",
+      "experiment": "N-experiment",
+      "period": 9,
+      "mean_contrib": 7.33,
+      "mean_net_payoff": 24.4,
+      "mean_pun_sent": 0.0
+    },
+    {
+      "regime": "Retaliatory (7 cities)",
+      "experiment": "N-experiment",
+      "period": 10,
+      "mean_contrib": 5.71,
+      "mean_net_payoff": 23.43,
+      "mean_pun_sent": 0.0
+    },
+    {
+      "regime": "Retaliatory (7 cities)",
+      "experiment": "P-experiment",
+      "period": 1,
+      "mean_contrib": 9.11,
+      "mean_net_payoff": 14.04,
+      "mean_pun_sent": 2.86
+    },
+    {
+      "regime": "Retaliatory (7 cities)",
+      "experiment": "P-experiment",
+      "period": 2,
+      "mean_contrib": 9.71,
+      "mean_net_payoff": 13.84,
+      "mean_pun_sent": 3.0
+    },
+    {
+      "regime": "Retaliatory (7 cities)",
+      "experiment": "P-experiment",
+      "period": 3,
+      "mean_contrib": 9.99,
+      "mean_net_payoff": 14.32,
+      "mean_pun_sent": 2.92
+    },
+    {
+      "regime": "Retaliatory (7 cities)",
+      "experiment": "P-experiment",
+      "period": 4,
+      "mean_contrib": 10.15,
+      "mean_net_payoff": 14.2,
+      "mean_pun_sent": 2.97
+    },
+    {
+      "regime": "Retaliatory (7 cities)",
+      "experiment": "P-experiment",
+      "period": 5,
+      "mean_contrib": 10.15,
+      "mean_net_payoff": 15.35,
+      "mean_pun_sent": 2.68
+    },
+    {
+      "regime": "Retaliatory (7 cities)",
+      "experiment": "P-experiment",
+      "period": 6,
+      "mean_contrib": 10.28,
+      "mean_net_payoff": 17.0,
+      "mean_pun_sent": 2.29
+    },
+    {
+      "regime": "Retaliatory (7 cities)",
+      "experiment": "P-experiment",
+      "period": 7,
+      "mean_contrib": 10.17,
+      "mean_net_payoff": 17.79,
+      "mean_pun_sent": 2.08
+    },
+    {
+      "regime": "Retaliatory (7 cities)",
+      "experiment": "P-experiment",
+      "period": 8,
+      "mean_contrib": 10.25,
+      "mean_net_payoff": 17.97,
+      "mean_pun_sent": 2.04
+    },
+    {
+      "regime": "Retaliatory (7 cities)",
+      "experiment": "P-experiment",
+      "period": 9,
+      "mean_contrib": 9.98,
+      "mean_net_payoff": 17.36,
+      "mean_pun_sent": 2.16
+    },
+    {
+      "regime": "Retaliatory (7 cities)",
+      "experiment": "P-experiment",
+      "period": 10,
+      "mean_contrib": 9.64,
+      "mean_net_payoff": 15.57,
+      "mean_pun_sent": 2.55
+    }
+  ],
+  "dynamic_transitions": {
+    "n_transitions": 10080,
+    "cells": [
+      {
+        "role": "Free-rider (< others avg)",
+        "punished": false,
+        "transitions": 881,
+        "delta_contrib": {
+          "mean": 1.3916,
+          "ci_low": 1.0849,
+          "ci_high": 1.7297
+        },
+        "next_pun_sent": {
+          "mean": 1.1067,
+          "ci_low": 0.8658,
+          "ci_high": 1.3847
+        }
+      },
+      {
+        "role": "Free-rider (< others avg)",
+        "punished": true,
+        "transitions": 2612,
+        "delta_contrib": {
+          "mean": 3.0123,
+          "ci_low": 2.7602,
+          "ci_high": 3.2886
+        },
+        "next_pun_sent": {
+          "mean": 2.2707,
+          "ci_low": 1.9361,
+          "ci_high": 2.6423
+        }
+      },
+      {
+        "role": "Cooperator (>= others avg)",
+        "punished": false,
+        "transitions": 4826,
+        "delta_contrib": {
+          "mean": -0.8108,
+          "ci_low": -0.9628,
+          "ci_high": -0.6737
+        },
+        "next_pun_sent": {
+          "mean": 1.0868,
+          "ci_low": 0.9366,
+          "ci_high": 1.2535
+        }
+      },
+      {
+        "role": "Cooperator (>= others avg)",
+        "punished": true,
+        "transitions": 1761,
+        "delta_contrib": {
+          "mean": -1.5179,
+          "ci_low": -1.8095,
+          "ci_high": -1.2247
+        },
+        "next_pun_sent": {
+          "mean": 2.6139,
+          "ci_low": 2.2778,
+          "ci_high": 2.9594
+        }
+      }
+    ],
+    "ols_delta_contrib_key": {
+      "got_pun_num": {
+        "coef": 1.4745,
+        "cluster_se": 0.2087,
+        "t_stat": 7.06,
+        "ci_low": 1.0654,
+        "ci_high": 1.8836,
+        "p_value_approx": 0.0
+      },
+      "coop_num": {
+        "coef": -2.6136,
+        "cluster_se": 0.2179,
+        "t_stat": -12.0,
+        "ci_low": -3.0406,
+        "ci_high": -2.1865,
+        "p_value_approx": 0.0
+      },
+      "coop_x_pun": {
+        "coef": -1.7264,
+        "cluster_se": 0.2739,
+        "t_stat": -6.3,
+        "ci_low": -2.2634,
+        "ci_high": -1.1895,
+        "p_value_approx": 0.0
+      },
+      "period": {
+        "coef": -0.1301,
+        "cluster_se": 0.0173,
+        "t_stat": -7.52,
+        "ci_low": -0.164,
+        "ci_high": -0.0962,
+        "p_value_approx": 0.0
+      },
+      "others_mean": {
+        "coef": 0.067,
+        "cluster_se": 0.0093,
+        "t_stat": 7.21,
+        "ci_low": 0.0488,
+        "ci_high": 0.0852,
+        "p_value_approx": 0.0
+      },
+      "secseq": {
+        "coef": 0.2968,
+        "cluster_se": 0.1252,
+        "t_stat": 2.37,
+        "ci_low": 0.0514,
+        "ci_high": 0.5422,
+        "p_value_approx": 0.017762
+      }
+    },
+    "ols_next_pun_key": {
+      "got_pun_num": {
+        "coef": 1.1843,
+        "cluster_se": 0.188,
+        "t_stat": 6.3,
+        "ci_low": 0.8159,
+        "ci_high": 1.5528,
+        "p_value_approx": 0.0
+      },
+      "coop_num": {
+        "coef": 0.5433,
+        "cluster_se": 0.1539,
+        "t_stat": 3.53,
+        "ci_low": 0.2416,
+        "ci_high": 0.8449,
+        "p_value_approx": 0.000415
+      },
+      "coop_x_pun": {
+        "coef": -0.422,
+        "cluster_se": 0.2237,
+        "t_stat": -1.89,
+        "ci_low": -0.8605,
+        "ci_high": 0.0165,
+        "p_value_approx": 0.059242
+      },
+      "period": {
+        "coef": -0.0267,
+        "cluster_se": 0.0168,
+        "t_stat": -1.59,
+        "ci_low": -0.0595,
+        "ci_high": 0.0061,
+        "p_value_approx": 0.111057
+      },
+      "others_mean": {
+        "coef": -0.0515,
+        "cluster_se": 0.0189,
+        "t_stat": -2.73,
+        "ci_low": -0.0885,
+        "ci_high": -0.0145,
+        "p_value_approx": 0.006319
+      },
+      "secseq": {
+        "coef": 0.1035,
+        "cluster_se": 0.2982,
+        "t_stat": 0.35,
+        "ci_low": -0.481,
+        "ci_high": 0.688,
+        "p_value_approx": 0.728556
+      }
+    }
+  },
+  "archetypes": {
+    "total_subjects": 1120,
+    "kmeans_k4_silhouette": 0.4345,
+    "kmeans_k4_sizes": [
+      582,
+      352,
+      46,
+      140
+    ],
+    "groups": [
+      {
+        "archetype": "Civic Cooperator",
+        "subjects": 146,
+        "share_pct": 13.04,
+        "mean_contrib": 18.47,
+        "mean_pro_pun": 0.0,
+        "mean_anti_pun": 0.006,
+        "civic_share_pct": 17.6,
+        "retaliatory_share_pct": 6.8
+      },
+      {
+        "archetype": "Prosocial Enforcer",
+        "subjects": 337,
+        "share_pct": 30.09,
+        "mean_contrib": 17.97,
+        "mean_pro_pun": 1.792,
+        "mean_anti_pun": 0.01,
+        "civic_share_pct": 41.2,
+        "retaliatory_share_pct": 14.8
+      },
+      {
+        "archetype": "Antisocial Retaliator",
+        "subjects": 357,
+        "share_pct": 31.88,
+        "mean_contrib": 10.27,
+        "mean_pro_pun": 1.531,
+        "mean_anti_pun": 1.021,
+        "civic_share_pct": 19.1,
+        "retaliatory_share_pct": 49.4
+      },
+      {
+        "archetype": "Passive / Opportunistic",
+        "subjects": 280,
+        "share_pct": 25.0,
+        "mean_contrib": 8.64,
+        "mean_pro_pun": 0.616,
+        "mean_anti_pun": 0.019,
+        "civic_share_pct": 22.1,
+        "retaliatory_share_pct": 29.0
+      }
+    ]
+  },
+  "counterfactual": {
+    "modeled_assumption": true,
+    "note": "Exact accounting bound removes direct 4x deadweight tokens from antisocial punishment while holding contributions fixed. Actual behavioral response could be larger if retaliation spirals weaken.",
+    "regimes": [
+      {
+        "regime": "Civic (9 cities)",
+        "n_payoff": 25.26,
+        "p_actual_payoff": 24.98,
+        "anti_dwl_per_player_round": 1.25,
+        "pro_dwl_per_player_round": 3.16,
+        "p_no_anti_accounting_payoff": 26.23,
+        "gain_vs_n_actual": -0.28,
+        "gain_vs_n_no_anti_accounting": 0.97
+      },
+      {
+        "regime": "Retaliatory (7 cities)",
+        "n_payoff": 25.29,
+        "p_actual_payoff": 15.74,
+        "anti_dwl_per_player_round": 4.7,
+        "pro_dwl_per_player_round": 5.52,
+        "p_no_anti_accounting_payoff": 20.45,
+        "gain_vs_n_actual": -9.55,
+        "gain_vs_n_no_anti_accounting": -4.84
+      }
+    ]
+  }
+}

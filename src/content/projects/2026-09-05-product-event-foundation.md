@@ -8,8 +8,8 @@ capabilities:
 domains:
   - product-growth
 tags: ["SQL","dbt","DuckDB","Python"]
-excerpt: "Modeling 885,129 e-commerce events showed how funnel rules change conversion—and how a replay test caught a refresh bug that credited the wrong buyer."
-problem: "Product teams disagree on conversion when event definitions and incremental refreshes drift. Which purchases belong in a funnel, and how do we ensure pipeline refreshes never credit the wrong customer?"
+excerpt: "Checking 885,129 shopping events showed how funnel rules change conversion—and caught a refresh bug that credited the wrong buyer."
+problem: "Product teams disagree on conversion when step rules and partial updates drift. Which purchases count in a funnel, and how do we keep data updates accurate?"
 result: "Of 24,348 purchasing sessions, 20,699 followed an ordered view → cart → purchase path. A replay test caught a refresh bug that kept the purchase total right while attributing the sale to the wrong user."
 decision: "Define ordered session funnels explicitly, pair session IDs with user IDs, and rebuild reporting tables when full snapshot files change."
 featured: true
@@ -30,7 +30,7 @@ header:
 
 ## Why "simple" conversion metrics quietly break
 
-Every product team asks the same basic question: *"What share of visitors bought something?"* Yet two analysts querying the exact same event log can deliver different numbers—and even worse, an incremental pipeline refresh can pass a row-count check while secretly crediting revenue to the wrong shopper.
+Every product team asks the same basic question: *"What share of visitors bought something?"* Yet two analysts reading the same event log can get different numbers. Even worse, a partial data update can pass a row-count check while secretly crediting a sale to the wrong shopper.
 
 Using the public **REES46 electronics event log** (`885,129` events from 24 September 2020 to 28 February 2021), I built a clean **dbt + DuckDB** event pipeline to answer two questions: how much do funnel rules change reported conversion, and how do we prove data refreshes stay accurate when upstream snapshots revise history?
 
@@ -57,7 +57,7 @@ Before aggregating, I audited event mix, missing keys, and session activity. Vie
 Two data-quality checks proved essential:
 - **Shared session IDs:** `214` session IDs appeared across *multiple user IDs*. Pairing `(user_id, user_session)` gives **490,633** clean user-sessions instead of `490,398`, preventing one person's view from linking to another person's purchase.
 - **Missing keys kept visible:** `165` events lacked a session ID. The quality mart preserves them for monitoring while the funnel excludes them.
-- **Heavily skewed activity:** While the mean sits at **`1.80` events per session**, **71.33%** of user-sessions contain just **1 event** (`median = 1`, `P75 = 2`, `P90 = 3`, `P95 = 5`, `P99 = 11`, `max = 572`).
+- **Uneven visit sizes:** While the average is **`1.80` events per session**, **71.33%** of visits contain just **1 event** (typical value `1`, `P75 = 2`, `P90 = 3`, `P95 = 5`, `P99 = 11`, `max = 572`).
 
 ![The quality mart retains all 885,129 events—isolating 165 records missing a session ID so the conversion funnel excludes them cleanly.](/images/rees46-quality-checks.svg)
 
@@ -76,19 +76,19 @@ Switching staging to a **full rebuild** fixed every mismatch and became an autom
 
 ## What this means for data teams
 
-At 885k rows, a full DuckDB rebuild runs fast and eliminates silent drift from late events, deletions, or retroactive edits. Moving to incremental loads at larger scale only makes sense *after* the source guarantees a stable primary key and an explicit deletion feed. Meanwhile, reporting both the ordered funnel and the "any purchase" count side by side lets product teams diagnose missing tracking steps instead of hiding them.
+At 885k rows, a full DuckDB rebuild runs fast and stops silent mistakes from late events, deletions, or price edits. Using partial updates at larger scale only makes sense *after* the source gives fixed IDs and clear delete notices. Meanwhile, showing both the ordered funnel and the "any purchase" count side by side helps product teams spot missing tracking steps.
 
 ## Recommendation
 
-**Rebuild event tables on every replaced snapshot, verify buyer attribution alongside totals, and keep both funnel definitions visible.**
+**Rebuild event tables on every replaced snapshot, check buyer IDs alongside totals, and keep both funnel definitions visible.**
 
-1. **Block release on identity bugs.** Reconcile purchase events to payment/order IDs for one full reporting week before launching a dashboard. Halt on mixed-user keys, unexplained order gaps, or impossible step counts.
-2. **Monitor missing keys over time.** Track the share of events lacking a session ID against the historical `165 / 885,129` baseline and investigate sudden jumps before reading conversion shifts.
-3. **Require change feeds before incrementalizing.** Stay on full rebuilds until upstream systems supply immutable keys and deletion tombstones.
+1. **Block release on identity bugs.** Match purchase events to payment or order IDs for one full week before launching a dashboard. Stop on mixed-user keys, unexplained order gaps, or impossible step counts.
+2. **Monitor missing keys over time.** Track the share of events lacking a session ID against the historical `165 / 885,129` baseline and inspect sudden jumps before reading conversion shifts.
+3. **Require change notices before partial updates.** Stay on full rebuilds until upstream systems provide fixed IDs and clear delete records.
 
 ## Limitations and takeaway
 
-Clickstream purchase events alone cannot confirm settled payments or refunds. Ties sharing the exact same timestamp use source row order for reproducibility, which cannot guarantee true millisecond sequence.
+Clickstream purchase events alone cannot confirm settled payments or refunds. Events sharing the exact same timestamp keep source row order so results stay repeatable, though true millisecond order is unknown.
 
 **Key takeaway.** Reliable analytics starts beneath the dashboard: requiring ordered steps shifted conversion from `4.96%` to `4.22%`, `71%` of sessions stopped after one event, and a simple replay test caught a refresh bug that fooled row-count monitoring.
 

@@ -70,7 +70,7 @@ Allocating the 5,000 slots *proportionally to each store's assortment* brought *
 
 Next, I trained a **LightGBM** model using only past sales, interruptions, and discounts to predict each pair's next seven days of partial-day flags. In the final week, the model covered **16.07%** versus **15.01%** for the central 28-day rule—**8,662 additional flagged hours**.
 
-Yet uncertainty checks tell a more cautious story. Resampling *whole stores* gave a tight positive confidence interval (`+0.70` to `+1.42 pp`). Resampling *whole products*—which accounts for items behaving alike across hundreds of stores—widened the interval to **−0.23 to +2.42 pp**, crossing zero. Moreover, **8,180 of the 8,662 extra hours** came from lower-volume pairs at or below median prior sales; weighting flags by sales volume cut the lead in half (**1.06 → 0.51 pp**).
+Yet uncertainty checks tell a more cautious story. Resampling *whole stores* gave a tight positive range (`+0.70` to `+1.42 pp`). Resampling *whole products*—which accounts for items moving alike across hundreds of stores—widened the range to **−0.23 to +2.42 pp**, crossing zero. Also, **8,180 of the 8,662 extra hours** came from slower-selling pairs at or below typical past sales. Weighting flags by sales cut the lead in half (**1.06 → 0.51 pp**).
 
 ![The LightGBM model led the 28-day rule by 1.06 pp, yet the 95% interval crossed zero when resampling whole products (−0.23 to +2.42 pp) because items move together across stores.](/images/fresh-retail-uncertainty.png)
 
@@ -84,7 +84,7 @@ Deleting flagged history **worsened forecast error in all five test weeks**. In 
 
 ## What this means for supply chain teams
 
-Even an omniscient list with perfect hindsight could only inspect **25.22%** of partial-day flagged hours inside 5,000 weekly slots—so buyer review lists complement, rather than replace, broader inventory monitoring. Starting with a transparent local 28-day rule avoids paying ML maintenance overhead until the product-level advantage proves durable, and keeping flagged days in forecast baselines avoids degrading store-level accuracy.
+Even a perfect hindsight list could only inspect **25.22%** of partial-day flagged hours inside 5,000 weekly slots—so review lists support, rather than replace, broader stock checks. Starting with a simple local 28-day rule avoids ML upkeep until any product-level edge proves real, and keeping flagged days in forecast averages protects store accuracy.
 
 ## Recommendation
 

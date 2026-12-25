@@ -84,7 +84,7 @@ This pilot proves price sensitivity is real, but it cannot set a commercial reta
 **Do not set a retail price from this study. Run an ungifted multi-arm operational pricing trial before committing a subsidy budget.**
 
 1. **Size the trial properly.** Remove the cash participation gift. Using `alpha = 0.05` and `80%` power to detect a **10 pp minimum useful effect** around a `45%–55%` baseline requires **392 households per arm** (`1,568` across four arms), with one pre-registered interim check at 50% enrollment.
-2. **Capture full commercial telemetry.** Log the exact quoted offer, household eligibility, timestamped payment completion, 30-day cancellations or returns, fulfillment cost, and gross contribution net of subsidy.
+2. **Track full sales data.** Record the exact offer price, household group, payment time, 30-day cancellations or returns, delivery cost, and net profit after subsidy.
 3. **Set clear stopping rules.** Halt any arm early if unit contribution net of subsidy breaches the budget floor or 30-day cancellation/default exceeds **10%**.
 
 ## Limitations and takeaway

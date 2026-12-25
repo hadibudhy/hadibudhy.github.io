@@ -11,7 +11,7 @@ tags: ["Python","pandas","Geographic joins"]
 excerpt: "Joining US business counts with FEMA hazard ratings flags 179 higher-risk counties—where inland floods affect over half of rated establishments and the top 10 counties hold ~25–28%."
 problem: "A multisite operator cannot audit every location for disaster resilience at once. How does the shortlist change across industries, hazards, and risk thresholds?"
 result: "The 179 counties rated Relatively High or Very High held 46.2%–52.4% of tracked establishments—and the top 10 counties alone contained 24.6%–28.2% of that flagged footprint."
-decision: "Use the two highest risk tiers to narrow the initial shortlist, screen inland flooding separately, and verify real site dependencies before spending mitigation dollars."
+decision: "Use the two highest risk tiers for the first shortlist, check inland floods separately, and verify real site needs before spending protection money."
 featured: false
 published: true
 kind: completed
@@ -46,7 +46,7 @@ I compared two ways to define a "priority county": FEMA's **two highest categori
 ![FEMA's two highest risk tiers capture roughly half of tracked establishments, whereas a top-quarter cutoff flags 76%–82% and stops working as a filter.](/images/business-risk-rating-establishment-share.png)
 
 The broader top-quarter rule flags roughly four out of five establishments—far too broad for a practical review queue. Even inside the **179 higher-risk counties**, business activity is heavily right-skewed rather than spread evenly:
-- **Median vs mean establishments:** Retail `2,030` vs `2,819`; Accommodation & food `1,590` vs `2,295`; Manufacturing `497` vs `734`.
+- **Typical vs average business count:** Retail `2,030` vs `2,819`; Accommodation & food `1,590` vs `2,295`; Manufacturing `497` vs `734`.
 - **Top-county concentration:** Just the **top 10 counties** hold **24.6% to 28.2%** of flagged establishments (**41.8% to 45.7%** in the top 25).
 
 ## One hazard changes the denominator completely
@@ -69,11 +69,11 @@ County-level counts represent regional density, *not* where one specific company
 
 1. **Map real site exposure.** Have operations overlay actual facilities, key suppliers, and transport corridors against the 179 higher-risk counties—and include a small sample below the cutoff so critical single-site bottlenecks are not missed.
 2. **Keep denominators explicit.** Report both "% of *rated* sites" and "% of *all* sites" for each hazard so unrated areas are never mistaken for low-risk locations.
-3. **Measure real readiness.** At the next continuity drill, compare site-level gaps found per review hour and recovery times against the existing plan before committing capital mitigation funds.
+3. **Measure real readiness.** At the next safety drill, compare site gaps found per review hour and recovery times against the current plan before spending money on upgrades.
 
 ## Limitations and takeaway
 
-County-level scores cannot estimate site-specific downtime, avoided losses, or return on mitigation spending. The two public sources also come from different release years (`2023` business patterns vs `2025` FEMA risk index).
+County-level scores cannot measure a single site's downtime, avoided losses, or payback on safety spending. The two public files also come from different years (`2023` business counts vs `2025` FEMA risk index).
 
 **Key takeaway.** A broader risk threshold flags `80%` of sites and stalls triage. Focusing on the `179` higher-risk counties—with inland floods tracked separately and unrated counties kept explicit—creates an actionable starting map where just `10` counties hold a quarter of flagged business density.
 

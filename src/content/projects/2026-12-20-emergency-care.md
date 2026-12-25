@@ -73,9 +73,9 @@ Focusing solely on incoming patient volume misses three-quarters of the delay su
 
 **Track arrival volume and delay rates separately on the operations dashboard, with a dedicated alert track for visits exceeding eight hours.**
 
-1. **Validate local operational context.** Over the next four weeks, site analysts should check reporting completeness and pair attendance counts with staffing hours, arrival mix, and inpatient bed-flow measures on matching dates.
-2. **Run both forecasting rules in parallel.** Store time-stamped extracts over a full seasonal cycle and record absolute errors, bias, and peak-week underprediction for both the 52-week and 8-week windows.
-3. **Pre-register the switch rule.** Agree with operations on the smallest error reduction worth switching for, and adopt the shorter window only if it beats the baseline across site sizes without hurting peak weeks.
+1. **Check local site context.** Over the next four weeks, site analysts should check data completeness and pair visits with staff hours, patient mix, and hospital bed flow on matching dates.
+2. **Run both forecast rules side by side.** Save dated snapshots across a full year of seasons and track average error, bias, and peak-week misses for both the 52-week and 8-week windows.
+3. **Set the switch rule in advance.** Agree on the smallest error drop worth switching for, and adopt the shorter window only if it wins across site sizes without hurting peak weeks.
 
 ## Limitations and takeaway
 

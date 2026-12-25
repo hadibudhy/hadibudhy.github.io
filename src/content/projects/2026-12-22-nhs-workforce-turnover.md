@@ -34,7 +34,7 @@ When national healthcare turnover rises, the instinct is to launch retention rev
 
 Using 17 years of NHS England workforce statistics (`2009-10` to `2025-26`) plus organization-level benchmarking for **253** entities, I tested three questions: which staff groups drove the latest uptick, whether workforce mix explains gaps between trust types, and how well historical averages forecast next year's exits.
 
-## How I separated restructuring from real attrition
+## How I separated office changes from staff leaving
 
 I tracked **full-time equivalent (FTE)** turnover (`Leavers ÷ Mean(Start, End)`) rather than mixing FTE with headcount. In the organization benchmark, I separated merging Integrated Care Boards (ICBs) from **201 matched provider trusts** (`133` Acute, `46` Mental Health, `12` Community, `10` Ambulance).
 
@@ -57,7 +57,7 @@ By contrast, frontline clinical groups barely shifted: `Nurses & health visitors
 
 At the organization level, crude rankings are badly distorted by restructuring. Of **253** organizations, **22** lacked matched start-and-end counts (`16` start-only, `6` end-only—mostly merging ICBs), and **30** matched ICBs averaged **34.44%** FTE turnover due to administrative reorganization. Setting those aside left **201 matched provider trusts** averaging **8.74%** FTE turnover (excluding Resident doctors).
 
-Across those trusts, Mental Health (**10.38%**) exceeded Acute (**8.34%**) by **2.04 pp**. Staff-group mix explained only **0.41 pp (20%)** of that gap, while **within-group leaving explained 1.63 pp (80%)** (`SMR = 1.143` vs `0.961`). At the individual trust level, the Top-20 crude and mix-adjusted excess lists overlapped **20 of 20** (Spearman $\rho = 0.97$). Overall, **25** trusts (`>=500` FTE) exceeded **+2.0 pp** mix-adjusted excess turnover.
+Across those trusts, Mental Health (**10.38%**) beat Acute (**8.34%**) by **2.04 pp**. Staff job mix explained only **0.41 pp (20%)** of that gap. **People leaving inside the same job groups explained 1.63 pp (80%)** (`SMR = 1.143` vs `0.961`). At the trust level, the Top-20 raw and mix-adjusted lists matched **20 of 20** (rank match `0.97`). In total, **25** trusts (`>=500` FTE) sat **+2.0 pp** or more above expected leaving.
 
 ![Mental Health trusts lost staff at 10.38% versus 9.08% expected from their staff mix, and 25 provider trusts exceeded +2.0 pp mix-adjusted excess turnover.](/images/nhs-turnover-mix-adjustment.png)
 
@@ -65,7 +65,7 @@ Across those trusts, Mental Health (**10.38%**) exceeded Acute (**8.34%**) by **
 
 Turnover in `2025-26` follows a sharp U-shaped curve by age. Early-career staff leave fastest—`Under 25` (**15.97%**) and `25–34` (**15.12%**, `355,062` FTE)—roughly double the `35–44` rate (**7.74%**) and triple the `45–54` rate (**4.62%**), before retirement pushes `65+` back up to **22.62%**.
 
-For budgeting, I tested whether a 3-year trailing average beats last year's rate across `77` `region × staff group` series over a 5-year holdout (`2021-22` to `2025-26`). Using **weighted absolute percentage error (WAPE)**, the 3-year mean won in only **1 of 5 years** (`11.55%` vs `11.13%` pooled error). Multi-year smoothing lags sharp regime shifts like post-pandemic normalization.
+For budgeting, I tested whether a 3-year average beats last year's rate across `77` `region × staff group` lines over 5 test years (`2021-22` to `2025-26`). Using **weighted percentage error (WAPE)**, the 3-year average won in only **1 of 5 years** (`11.55%` vs `11.13%` overall error). Multi-year averages fall behind during sudden shifts like post-pandemic change.
 
 ![Turnover follows a sharp U-shape peaking at 22.6% for age 65+ and ~15–16% for under-35s (left). Last year's rate outperformed a 3-year average in 4 of 5 holdout years (right).](/images/nhs-turnover-age-backtest.png)
 
@@ -85,7 +85,7 @@ Reacting to raw NHS-wide headlines would misdirect funding toward clinical wards
 
 Aggregate counts cannot tell why individual staff left, separate voluntary resignations from redundancy or retirement, or prove that any retention program will reduce exits. Also note that organization benchmarking excludes Resident doctors and counts inter-trust moves, so its `8.74%` provider average is not interchangeable with the `9.78%` national NHS-sector exit rate.
 
-**Key takeaway.** Separating reorganizations from within-group attrition turns a noisy national headline into a focused 25-trust review list—while showing that the latest uptick came from management roles, not frontline clinics.
+**Key takeaway.** Separating office reorganizations from real staff leaving turns a noisy headline into a focused 25-trust review list. It also shows the latest rise came from managers, not frontline clinics.
 
 ## Technical notes
 

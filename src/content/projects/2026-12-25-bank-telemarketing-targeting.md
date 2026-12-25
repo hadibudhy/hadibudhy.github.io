@@ -44,7 +44,7 @@ I compared a smoothed **3-field contact rule** (prior outcome, age band, and pho
 
 The bank's campaign changed sharply between 2008 and 2010. In **2008**, the bank placed **27,690** calls (**67.23%** of the file) at an average **4.82%** Euribor rate. Only **0.13%** of those calls followed a prior success, and **4.84%** converted. In **2010**, the bank placed **2,058** calls at a **0.81%** Euribor rate. Prior successes jumped to **31.49%**, and **52.14%** converted.
 
-That regime shift broke standard evaluation. On random 5-fold cross-validation, a pre-call model with economic indicators (`macro HGB`) scored **0.8018** AUC. On the 19 future months of the walk-forward test, its pooled AUC fell to **0.6013**. That **−0.2005** collapse shows why random splits overestimate real-world performance during economic change.
+That economic shift broke standard testing. On random 5-fold cross-validation, a pre-call model with economic data (`macro HGB`) scored **0.8018** AUC. On the 19 future months of the walk-forward test, its overall AUC fell to **0.6013**. That **−0.2005** drop shows why random splits look too good when the economy changes.
 
 ![Conversion surged from 4.8% in 2008 to 52.1% in 2010 as call volume shrank, interest rates fell, and prior-success leads grew from 0.1% to 31.5%.](/images/bank-telemarketing-regime.png)
 
@@ -63,7 +63,7 @@ Finally, I evaluated every model on **13,498** future calls across `2009-01` to 
 | Model (`2009–2010` walk-forward) | Pooled AUC | Within-Mo AUC | Mean Pred vs Actual (`24.46%`) | Top-20% Cap |
 |---|---:|---:|---:|---:|
 | **3-field rule** (`poutcome × age × contact`) | **0.7117** | **0.6179** | 12.19% (−12.27 pp) | **30.08%** |
-| Pre-dial Logistic (no macro) | 0.7094 | 0.6062 | 13.41% (−11.05 pp) | 29.08% |
+| Pre-dial simple linear model (no macro) | 0.7094 | 0.6062 | 13.41% (−11.05 pp) | 29.08% |
 | Pre-dial HGB (no macro) | 0.7093 | 0.6042 | 13.82% (−10.63 pp) | 29.17% |
 | Pre-dial + `campaign` HGB* | 0.7163 | 0.6121 | 13.81% (−10.64 pp) | 29.90% |
 | Macro + client HGB | 0.6013 | 0.5864 | 34.96% (+10.51 pp) | 27.33% |
@@ -94,9 +94,9 @@ Sales leaders should use historical rates to *rank* prospects, not to *forecast*
 
 ## Limitations and takeaway
 
-Call logs omit agent costs, deposit balances, opt-out rates, and uncalled prospects. This study therefore cannot estimate net deposit profit or causal lift without a live holdout test.
+Call logs leave out agent costs, deposit balances, opt-out rates, and uncalled prospects. This study cannot prove true profit or real sales lift without a live test.
 
-**Key takeaway.** A model that shines on random cross-validation can fail in real future months. Across 19 shifting months, a 3-field rule beat gradient boosting and avoided leakage. Sales teams can inspect every rule directly.
+**Key takeaway.** A model that looks great on random splits can fail in future months. Across 19 changing months, a 3-field rule beat complex tree models and avoided hidden future data. Sales teams can read every rule directly.
 
 ## Technical notes
 

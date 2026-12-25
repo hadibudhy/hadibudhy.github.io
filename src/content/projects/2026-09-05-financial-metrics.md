@@ -31,7 +31,7 @@ header:
 
 Public companies include two or three prior years of comparative numbers inside every annual `10-K` filing. When an API flattens all those filings into one table, a single fiscal year appears multiple times. Summing or joining casually can silently multiply revenue—or pair last year's revenue with a restated net income from a different filing.
 
-Using Microsoft's **SEC Company Facts API** snapshot (`32,671` raw facts), I built a reconciled **dbt + DuckDB** financial mart to answer two questions: were repeated FY2024 rows accounting revisions or exact copies, and how do we guarantee every reported margin pairs facts from the exact same filing and period?
+Using Microsoft's **SEC Company Facts API** snapshot (`32,671` raw facts), I built a verified **dbt + DuckDB** financial table to answer two questions: were repeated FY2024 rows accounting updates or exact copies, and how do we guarantee every reported margin pairs facts from the exact same filing and period?
 
 ## Three filings reported the exact same fiscal year
 
@@ -47,9 +47,9 @@ To prevent both duplicate summing and cross-filing mismatches, the model pairs U
 
 ![Keeping each fact's concept, unit, period, and filing accession explicit prevents mixing FY2024 revenue from one filing with restated income from another.](/images/portfolio-sec-fact-grain.svg)
 
-## Reconciled growth—and what company totals still hide
+## Checked growth—and what company totals still hide
 
-Once reconciled cleanly, Microsoft's three-year headline trajectory is unambiguous: reported **revenue climbed from $211.9B in FY2023 to $281.7B in FY2025**, while **net income grew from $72.4B to $101.8B**.
+Once matched cleanly, Microsoft's three-year path is clear: reported **revenue climbed from $211.9B in FY2023 to $281.7B in FY2025**, while **net income grew from $72.4B to $101.8B**.
 
 ![Reconciled annual totals rose steadily across all three fiscal years: revenue reached $281.7B and net income reached $101.8B in FY2025.](/images/sec-revenue-net-income.png)
 
@@ -61,11 +61,11 @@ Notice, however, what a single company-wide ratio *cannot* show. These totals av
 
 ## Recommendation
 
-**Use the filing-paired mart for company-level reporting and gate every new filing refresh behind a reconciliation check.**
+**Use the filing-paired table for company reporting and check every new filing before updating dashboards.**
 
-1. **Audit every refresh.** Whenever a new `10-K` or `10-K/A` arrives, have finance compare the selected period, filing accession, revenue, and net income against the previous snapshot.
-2. **Hold publication on anomalies.** Block dashboard updates automatically if either metric is missing, periods disagree, or a prior-year amount shifts without sign-off.
-3. **Add segment detail for operating decisions.** Keep these reconciled totals strictly for historical executive summaries; pull segment-level filings before evaluating product-line investment.
+1. **Check every update.** Whenever a new `10-K` or `10-K/A` arrives, have finance compare the period, filing ID, revenue, and net income against the last snapshot.
+2. **Pause updates on errors.** Stop dashboard updates automatically if either number is missing, periods disagree, or a past-year amount changes without sign-off.
+3. **Add unit detail for business decisions.** Keep these totals for high-level summaries only. Pull product-line filings before choosing where to invest.
 
 ## Limitations and takeaway
 

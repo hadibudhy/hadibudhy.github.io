@@ -9,7 +9,7 @@ domains:
 tags: ["Python","scikit-learn","LightGBM"]
 excerpt: "On 3,576 test job posts, LightGBM caught 126 scams in 130 alerts—while a grouped employer holdout exposed how much random splits overstate generalization."
 problem: "A job board must catch fraudulent postings without drowning reviewers or blocking legitimate employers. Which screening policy fits tight review capacity—and how well does it generalize to unseen companies?"
-result: "On 3,576 random-split test posts, LightGBM caught 126 scams in 130 alerts (96.9% precision). Text-only logistic regression caught 26 more scams but required 84 more reviews—and company-grouped testing lowered recall sharply."
+result: "On 3,576 random-split test posts, LightGBM caught 126 scams in 130 alerts (96.9% precision). A simpler text-only model caught 26 more scams but needed 84 more reviews—and testing on new employers lowered detection sharply."
 decision: "Run LightGBM in shadow human-review mode first, size the threshold to reviewer capacity, and evaluate on unseen employers and future months before automating any rejection."
 featured: true
 published: true
@@ -31,7 +31,7 @@ header:
 
 In the **17,880** job postings from the public **EMSCAD** dataset, only **866 (4.8%)** are fraudulent. A lazy system that approves *every* post achieves **95.2% accuracy** while missing every single scam.
 
-For a trust-and-safety team, the real decision is a trade-off between **missed scams** and **human review workload**. I compared two screening models—a combined **LightGBM** model (text + structured fields) and a **text-only logistic regression**—and then stress-tested both against *unseen employers* so random-split optimism wouldn't fool the launch plan.
+For a trust-and-safety team, the real choice is **missed scams** versus **staff review workload**. I compared two screening models—a combined **LightGBM** model (text + listing fields) and a simpler **text-only model**—then tested both on *unseen employers* so random splits wouldn't make results look too good.
 
 ## What does every extra review buy?
 

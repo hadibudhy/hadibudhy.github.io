@@ -62,15 +62,15 @@ Funding driver bonuses based on completed trips—or an annual citywide driver c
 
 **Hold incentive budgets steady until you measure the full request-to-pickup funnel at zone and 15-minute resolution.**
 
-1. **Instrument the missing funnel.** Collect 28 days of rider requests, match rate, cancellations, pickup wait times, completed trips, and live online driver minutes by zone and 15-minute block.
-2. **Locate true deficits.** Target only recurring windows pairing *low fulfillment* with *long waits* and *thin online supply*.
-3. **Test with switchbacks.** Alternate incentive and control windows across comparable zones (with a washout gap). Judge on incremental contribution net of bonus cost, checking whether trips simply shifted from neighboring zones.
+1. **Track the missing steps.** Collect 28 days of rider requests, match rate, cancellations, pickup wait times, completed trips, and live online driver minutes by zone and 15-minute block.
+2. **Find real shortages.** Target only repeat windows with *low fill rates*, *long waits*, and *few online drivers*.
+3. **Test by rotating hours.** Alternate bonus and normal windows across similar zones (with a short gap between). Judge on net profit after bonus cost, checking whether trips simply moved from nearby zones.
 
 ## Limitations and takeaway
 
 ![Public TLC releases record completed trips and monthly supply proxies—they omit unfulfilled requests, wait times, and simultaneous online drivers.](/images/portfolio-marketplace-measurement.svg)
 
-Without request-level records or real-time online supply, neither dataset can quantify unmet demand or prove that incentives add incremental trips.
+Without request logs or live online driver counts, neither dataset can measure unmet demand or prove that bonuses create extra trips.
 
 **Key takeaway.** Public trip counts reveal *when* New York rides, and matched months exposed a hidden `8.2 pp` swing in driver supply (`−4.2% → +4.0%`). Still, paying driver bonuses requires measuring the *unseen* requests first.
 

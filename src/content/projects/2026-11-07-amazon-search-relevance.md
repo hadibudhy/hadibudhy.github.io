@@ -42,7 +42,7 @@ I joined **601,354** US query–product judgments to **482,105** candidate produ
 
 I evaluated rankings with **nDCG** (a ranking score from `0` to `1` that rewards putting the most relevant items highest). Field weights were tuned strictly on training queries: **title (`1.0`), brand (`0.5`), and color (`0.5`)** won, while **bullets (`0.0`) and descriptions (`0.0`)** actually lowered tuning accuracy on every single configuration tested. On the 24-point tuning grid, nDCG ranged from **0.7812 to 0.7937**.
 
-On the held-out **8,956 test queries**, adding brand and color delivered a small but statistically positive gain (95% paired bootstrap intervals exclude zero):
+On the held-out **8,956 test queries**, adding brand and color gave a small but real gain (95% resampling ranges stay above zero):
 
 | Measure | Title | Added fields | Gain and 95% interval |
 |---|---:|---:|---:|

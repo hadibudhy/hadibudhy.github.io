@@ -77,7 +77,7 @@ Matching the ranking rule to the business goal avoids wasted outreach. **Past sp
 **Use the spend list to monitor account health and service risk, and test retention offers against a holdout.**
 
 1. **Agree on the minimum worthwhile lift.** Partner with finance to define the contribution margin needed to justify outreach costs.
-2. **Run a stratified holdout test.** Randomize eligible accounts inside each spend band to outreach versus no outreach over a six-month window.
+2. **Run a balanced holdout test.** Split eligible accounts fairly inside each spend group into offer versus no offer over six months.
 3. **Evaluate net contribution.** Compare contribution per *assigned* buyer (including zero-order accounts, discounts, and support labor). Expand only if the lower confidence bound is positive and complaints stay inside limits.
 
 ## Limitations and takeaway

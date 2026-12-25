@@ -38,9 +38,9 @@ Using **3.44 million** public complaints filed against TransUnion Intermediate H
 
 Comparing the first month (`115,860` in January 2025) to the last month (`219,349` in September 2026) produces a dramatic **+89.3%** headline spike. Yet single-month endpoints are sensitive to seasonality and one-off swings. Matching the exact same nine calendar months—**January–September 2025** versus **January–September 2026**—shows volume rose **58.0%** (**+669,000** complaints), still a major surge but far cleaner to track.
 
-Equally important, the 21-month average (`163,824` per month) conceals a **bimodal step-change** with zero overlap:
-- **14 months before March 2026:** `98,710` to `163,786` complaints (median **`143,972.5`**).
-- **7 months from March–September 2026:** `203,512` to `222,879` complaints (median **`213,483`**).
+Equally important, the 21-month average (`163,824` per month) hides a **two-level jump** with zero overlap:
+- **14 months before March 2026:** `98,710` to `163,786` complaints (typical **`143,972.5`**).
+- **7 months from March–September 2026:** `203,512` to `222,879` complaints (typical **`213,483`**).
 
 ![Monthly volume stepped sharply from 155,043 in February 2026 to 203,512 in March, staying above 203,000 through September with zero months between the two regimes.](/images/cfpb-transunion-monthly-volume.png)
 
@@ -66,7 +66,7 @@ Two separate storylines sit inside the same dataset: a genuine step-change in su
 
 **Focus operational audits on incorrect-information disputes first, and verify trends per active customer before adding staff.**
 
-1. **Normalize by customer base.** Have operations reconcile the March 2026 jump against internal complaints *per active account* to separate growth in dispute rate from business growth.
+1. **Adjust for customer count.** Match the March 2026 jump against internal complaints *per active account* to separate higher dispute rates from simple customer growth.
 2. **Audit the coding shift.** Pull a balanced sample of cases from before and after July–August 2025 to check whether response-label guidelines or workflow routing changed.
 3. **Track downstream quality metrics.** At the next monthly review, expand staffing only if internal complaint rates, repeat contacts, resolution time, or reopen rates also worsened.
 

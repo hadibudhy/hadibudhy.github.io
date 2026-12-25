@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "caseId": "antisocial-punishment-cooperation",
+  "status": "verified",
+  "source": {
+    "name": "Herrmann, Thoni & Gachter (2008) \u2014 Antisocial Punishment Across Societies",
+    "citation": "Science 319(5868), 1362-1367 (2008), doi:10.1126/science.1153808",
+    "url": "https://zenodo.org/records/4969858",
+    "license": "CC0-1.0",
+    "sha256": {
+      "herrmann_thoeni_gaechter_2008.zip": "eb78d1128787355734ce05db8a9e0912a6eec5637adf00d278917f5a9dc4b2b0",
+      "herrmann_thoeni_gaechter_2008.csv": "c37c4b66441e2f89b03e0b60be136c80325ea47a15281253c782e747143e76f7"
+    },
+    "rows": 65880
+  },
+  "validation": {
+    "sqlCrossCheck": "projects/antisocial-punishment-cooperation/check.py (21 exact checks)",
+    "checks": [
+      "dyadic_balance_3_per_player_period",
+      "within_subject_matched_sensitivity_1076",
+      "sequence_order_secseq_check",
+      "matching_group_cluster_bootstrap_2000",
+      "cr1_cluster_robust_ols_controls",
+      "duckdb_sql_21_exact_matches"
+    ]
+  },
+  "artifacts": [
+    "/images/antisocial-punishment-regime-gap.png",
+    "/images/antisocial-punishment-systems-game.png",
+    "/images/antisocial-punishment-dynamics.png",
+    "/images/antisocial-punishment-segments.png"
+  ],
+  "artifactHashes": {
+    "/images/antisocial-punishment-regime-gap.png": "2256243d934644f08d1819e069af064dc4d1bc2852bb3c445960618d579cb57f",
+    "/images/antisocial-punishment-systems-game.png": "572f5897bf0de6738775e057a653290ad39dc8123f24232825ee7ad849f6894b",
+    "/images/antisocial-punishment-dynamics.png": "cf5d91da7b5b78614b32c8d0913913ea41f53b2ee614e4211d7958b132cd2e9a",
+    "/images/antisocial-punishment-segments.png": "0690169fd1f590081b4b162d522f10eba045da279102b7bbb9fb43a4a8cfc2f0"
+  },
+  "evidenceBoundary": "All game payoffs, horizon flips, dynamic t->t+1 transitions, CR1 cluster-robust OLS coefficients, correlations, and MECE archetype shares come from the real peer-reviewed Herrmann, Thoni & Gachter (2008) laboratory dataset (65,880 dyads, 1,120 university students, 16 cities). Behavioral/psychological interpretations describe observable choice patterns rather than measured internal emotions, and the asymmetric-ban counterfactual is an exact static accounting bound holding contributions fixed."
+}

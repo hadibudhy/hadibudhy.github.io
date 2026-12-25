@@ -41,7 +41,7 @@ Plotted relative to the week immediately before launch (`week −1`), the traffi
 
 ## Changing the lookback window flipped the trend—and intervals stayed wide
 
-To test stability formally, I fit a linear pre-policy slope (with **HAC standard errors** that account for week-to-week autocorrelation) over two lookback windows:
+To test stability, I drew a straight trend line before launch (using error bars adjusted for linked week-to-week swings) over two time windows:
 
 | Weeks before launch | Annual slope in log points | 95% interval | p-value |
 |---|---:|---:|---:|
@@ -71,15 +71,15 @@ Reporting a confident "% drop caused by congestion pricing" from this comparator
 
 1. **Pre-test any replacement baseline.** Define a tolerable pre-trend threshold in advance, run placebo launch dates, check whether traffic diverted *onto* comparison crossings, and control for weather, construction, and transit outages.
 2. **Pair with platform-level economics.** Before tuning ride fares or incentives, link route-level toll exposure to requests, cancellations, passenger prices, driver pay, and net contribution.
-3. **Refuse weak attribution.** Block causal claims whenever placebo tests or spillovers exceed the agreed tolerance.
+3. **Refuse weak claims.** Block cause-and-effect claims whenever fake launch-date tests or traffic spillovers go past the agreed limit.
 
 ## Limitations and takeaway
 
 ![Facility car counts cannot identify who paid a toll, which trips were ride-hails, or whether a passenger abandoned a request.](/images/portfolio-mta-causal-boundary.svg)
 
-This audit evaluates *comparator credibility only*—it deliberately reports no causal estimate of congestion pricing's effect.
+This audit checks *baseline fairness only*—it purposely reports no claim about congestion pricing's real effect.
 
-**Key takeaway.** Sometimes the most valuable senior analysis is stopping a bad causal claim before it drives a pricing mistake. Unstable windows, wide intervals, and one-bridge sensitivity show these crossings are not a reliable counterfactual on their own.
+**Key takeaway.** Sometimes the most helpful analysis stops a weak claim before it causes a pricing mistake. Shifting windows, wide error ranges, and single-bridge swings show these crossings are not a safe comparison on their own.
 
 ## Technical notes
 

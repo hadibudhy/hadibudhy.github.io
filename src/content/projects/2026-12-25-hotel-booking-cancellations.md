@@ -36,15 +36,15 @@ This study answers three practical questions for revenue managers. First, do hea
 
 ## How I approached the problem
 
-I removed **1,992** non-commercial or anomalous rows from **119,390** raw records (overlapping flags: `adr <= 0` in `1,960`, `adr > 1,000` in `1` outlier at €5,400, `zero nights` in `715`, and `zero guests` in `180`). I checked deposit codes and duplicate blocks before modeling.
+I removed **1,992** invalid rows from **119,390** raw records (overlapping flags: `adr <= 0` in `1,960`, `adr > 1,000` in `1` outlier at €5,400, `zero nights` in `715`, and `zero guests` in `180`). I checked deposit codes and copy blocks before modeling.
 
-For prediction, I trained only on resolved **2015–2016** flexible bookings (`n = 66,194`) and scored **2017** arrivals out-of-time (`n = 36,068`). **ROC-AUC** measures ranking skill (`0.5` equals chance, `1.0` equals perfect separation). **IQR** shows the middle half of prices (25th to 75th percentile).
+For testing, I trained only on past **2015–2016** flexible bookings (`n = 66,194`) and scored **2017** arrivals (`n = 36,068`). **ROC-AUC** shows ranking skill (`0.5` is random, `1.0` is perfect). **IQR** shows the middle half of prices (25th to 75th percentile).
 
 ## Non-refund deposit rates hide duplicate block artifacts
 
 At first glance, **Non Refund** bookings look alarming. Across `14,587` raw rows, **99.36%** ended in cancellation. Closer inspection shows those rows do not reflect individual travelers forfeiting cash.
 
-Of those `14,587` rows, **92.88%** (`13,549`) are exact duplicates, **97.18%** (`14,176`) come from Portugal (`PRT`), and **97.20%** (`14,178`) belong to `Groups` or `Offline TA/TO`. They cancel a median **102 days** before arrival, versus **35 days** for `No Deposit`. Removing exact duplicates drops `Groups` cancellation from **61.73%** to **27.86%** and `Offline TA/TO` from **34.63%** to **14.91%**. `Online TA` stays steady (**36.94%** to **35.57%**) and rises to **80.96%** of exact-deduplicated canceled revenue.
+Of those `14,587` rows, **92.88%** (`13,549`) are exact copies, **97.18%** (`14,176`) come from Portugal (`PRT`), and **97.20%** (`14,178`) belong to `Groups` or `Offline TA/TO`. They cancel at a typical **102 days** before arrival, versus **35 days** for `No Deposit`. Removing exact copies drops `Groups` cancellation from **61.73%** to **27.86%** and `Offline TA/TO` from **34.63%** to **14.91%**. `Online TA` stays steady (**36.94%** to **35.57%**) and rises to **80.96%** of non-duplicate canceled revenue.
 
 ![Online TA drives €10.23M (61.2%) of canceled revenue, while Groups and Offline TA/TO collapse once duplicate allotment blocks come out (right).](/images/hotel-cancellations-exposure.png)
 
@@ -54,7 +54,7 @@ After separating allotment artifacts, I focused on **102,650** actionable **No D
 
 Cancellation rates climb with lead time, from **9.2%** (`0–7d`) to **38.5%** (`181d+`). Total canceled revenue peaks in `31–90d` (**€3.71M**) and `91–180d` (**€3.91M**). Late cancellations (`<= 14 days` before arrival) are the hardest nights to resell. They concentrate in `8–30d` (**€1.19M**) and `31–90d` (**€0.76M**).
 
-Across all six `hotel × season` cells, **City Shoulder** (`Apr–Jun, Sep–Oct`, **€3.50M**) carries the largest loss. Its median ADR is **€112.67** (IQR `€93.68–€135.90`, mean `€117.44`). **Resort Peak** (`Jul–Aug`, **€3.02M**) ranks second. Its median ADR is **€170.00** (IQR `€131.00–€211.00`, mean `€173.59`). For `Online TA`, median ADR is **€110.00** (IQR `€85.50–€142.20`, mean `€117.99`).
+Across all six `hotel × season` groups, **City Shoulder** (`Apr–Jun, Sep–Oct`, **€3.50M**) carries the largest loss. Its typical daily rate (ADR) is **€112.67** (middle half `€93.68–€135.90`, average `€117.44`). **Resort Peak** (`Jul–Aug`, **€3.02M**) ranks second. Its typical ADR is **€170.00** (middle half `€131.00–€211.00`, average `€173.59`). For `Online TA`, typical ADR is **€110.00** (middle half `€85.50–€142.20`, average `€117.99`).
 
 ![Mid-lead bookings carry the largest flexible dollar loss, while 8–30 day leads drive late cancellations (left). City Shoulder and Resort Peak dominate seasonal exposure (right).](/images/hotel-cancellations-seasonality-leadtime.png)
 
@@ -65,13 +65,13 @@ I next tested whether a risk score beats a simple rule book in **2017 `No Deposi
 | Model (2017 `No Deposit` test) | ROC-AUC | Avg Precision | Brier | Mean Pred vs Actual (`32.02%`) |
 |---|---:|---:|---:|---:|
 | Policy baseline (`hotel × segment × lead_band`) | 0.6965 | 0.4613 | 0.1960 | 30.90% (−1.12 pp) |
-| Booking-time Logistic (scaled) | 0.7761 | 0.5506 | 0.1814 | 26.55% (−5.47 pp) |
+| Booking-time simple linear model | 0.7761 | 0.5506 | 0.1814 | 26.55% (−5.47 pp) |
 | **Booking-time HGB** | **0.8166** | **0.6259** | **0.1631** | **27.05% (−4.97 pp)** |
 | Leaky HGB (+ post-booking fields)* | 0.8617 | 0.7024 | 0.1486 | 26.11% (−5.91 pp) |
 
 *\*Diagnostic only. It adds `room_changed` (5.45% vs 41.85% cancel rate), `booking_changes` (16.04% vs 41.25%), parking spaces, and special requests. Those fields create an illusory +0.0451 AUC gain unavailable at booking time.*
 
-Booking-time HGB beat the policy table by **+0.1201 ROC-AUC** (bootstrap 95% CI `+0.1152` to `+0.1256`). I ranked bookings by expected canceled revenue (`p × booked_value`). The **Top 20%** HGB queue (`7,214` bookings) captured **62.54%** (**€3.78M**) of 2017 canceled revenue. It reached **59.62%** precision (**40.38%** false-positive rate) and **48.19%** late-cancel capture.
+Booking-time HGB beat the policy table by **+0.1201 ROC-AUC** (95% range `+0.1152` to `+0.1256`). I ranked bookings by expected lost revenue (`p × booked_value`). The **Top 20%** HGB queue (`7,214` bookings) captured **62.54%** (**€3.78M**) of 2017 canceled revenue. It reached **59.62%** hit rate (**40.38%** false alarms) and **48.19%** late-cancel capture.
 
 That beat the policy table (**57.99%**, **48.99%** precision, **38.30%** late) by **+4.54 pp** (95% CI `+3.84` to `+5.32 pp`). It also beat booked-value sorting (**55.10%**, **41.99%** precision).
 
@@ -92,11 +92,11 @@ At the same time, the `No Deposit` cancel rate rose from **27.09%** (`2015–201
 1. **Run a checkout A/B test.** Target eligible Top-20% expected-loss `No Deposit` bookings in `Online TA` during Resort Peak and City Shoulder. Assign bookings randomly to current terms or a lightweight deposit prompt. Measure **net retained room revenue per checkout session**.
 2. **Meet sample-size targets.** Use `alpha = 0.05` and `80%` power. To detect a **5.0 pp** drop from `59.62%` canceled, collect **1,537** bookings per arm. To detect a **2.0 pp** checkout conversion drop from `70%`, collect **8,394** sessions per arm.
 3. **Enforce rollback rules.** Stop the test arm if checkout conversion drops over `2.0 pp`. Also stop if walk rates breach target or complaints spike.
-4. **Recalibrate and clean PMS data.** Recalibrate model probabilities each month on resolved bookings. Separate group allotment blocks from individual reservations at PMS ingestion.
+4. **Recalibrate and clean booking data.** Update model odds each month on finished bookings. Keep group room blocks separate from individual guest bookings when loading data.
 
 ## Limitations and takeaway
 
-PMS booking logs omit checkout abandoners and room costs. This study cannot estimate causal price elasticity or net revenue lift without a live checkout test.
+Hotel booking logs leave out checkout drop-offs and room costs. This study cannot prove how prices change guest demand without a live checkout test.
 
 **Key takeaway.** Separating allotment artifacts from flexible bookings turns a messy `39%` loss figure into a clear target. Ranking by booking-time expected loss focuses friction on `20%` of bookings and captures `63%` of canceled revenue.
 

@@ -71,7 +71,7 @@ Compare **paid search** and **organic search** more closely and the apparent win
 
 ![Channel rankings depend on timing: organic search led at 14 days, paid search edged ahead at 30 days, and widened to 4.06% vs 3.17% at 60 days.](/images/olist-windows.png)
 
-Even that 30-day lead disappears after controlling for *when* leads arrived. Weighting both channels to the same five-month contact mix flipped the ranking to **1.965%** for organic versus **1.937%** for paid—a tiny `0.028 pp` gap whose **95% bootstrap interval** (a resampling range measuring chance variation) ran from **−1.04 to +1.07 pp**. Similarly, paid led in January–March while organic led in April–May.
+Even that 30-day lead disappears after adjusting for *when* leads arrived. Weighting both channels to the same five-month contact mix flipped the ranking to **1.965%** for organic versus **1.937%** for paid—a tiny `0.028 pp` gap whose **95% range** (from repeated resampling) ran from **−1.04 to +1.07 pp**. Similarly, paid led in January–March while organic led in April–May.
 
 ## Higher recorded order value still leaves budgets unsettled
 
@@ -87,18 +87,18 @@ This dataset cannot tell a VP of Growth to move ad dollars from organic to paid 
 
 ## Recommendation
 
-**Keep search budgets steady and treat the 241 unlinked search wins as a reconciliation and onboarding priority.**
+**Keep search budgets steady and fix the 241 unlinked search wins before moving ad money.**
 
-1. **Weeks 1–2 · Revenue operations.** Reconcile unmatched sellers against CRM and order ledgers. Separate duplicate leads, broken ID links, catalog delays, and live sellers with zero orders, and verify why the two extracts end on different dates.
-2. **Weeks 3–4 · Sales and finance.** Agree on one seller ID, first-order definition, delivery confirmation window, and net contribution metric. Record channel spend and support time, and audit social lead qualification separately.
-3. **After validation · Seller success.** Randomize newly won search sellers (stratified by source and week) to standard onboarding versus assisted catalog setup. Size the trial around the minimum activation gain needed to pay back support costs.
-4. **At the fixed readout.** Compare 30-day first qualifying orders after delivery statuses mature, plus 60-day contribution, refunds, and support hours. Expand only if incremental value beats cost inside agreed guardrails.
+1. **Weeks 1–2 · Revenue operations.** Match unmatched sellers against CRM and order records. Separate duplicate leads, broken ID links, catalog delays, and live sellers with zero orders, and check why the two exports end on different dates.
+2. **Weeks 3–4 · Sales and finance.** Agree on one seller ID, first-order rule, delivery window, and net profit metric. Record channel spend and support time, and review social lead quality separately.
+3. **After checks · Seller success.** Split newly won search sellers fairly (balanced by source and week) into normal onboarding versus hands-on setup help. Size the trial around the smallest activation gain needed to cover support costs.
+4. **At the fixed readout.** Compare 30-day first delivered orders, plus 60-day profit, refunds, and support hours. Expand only if extra value beats cost inside agreed safety limits.
 
 ## Limitations and takeaway
 
-Because the files lack commission rates, ad spend, refund ledgers, and complete late-2018 orders, this study cannot calculate platform profit or return on ad spend. Olist also allows repeat leads per business, so lead counts may exceed unique prospects.
+Because the files lack commission rates, ad spend, refunds, and complete late-2018 orders, this study cannot calculate platform profit or return on ad spend. Olist also allows repeat leads per business, so lead counts may exceed unique prospects.
 
-**Key takeaway.** Checking data cutoffs and contact timing stopped a premature budget shift. Neither search channel beat the other decisively, leaving onboarding follow-through—not ad reallocation—as the highest-leverage next test.
+**Key takeaway.** Checking data cutoffs and contact timing stopped a rushed budget shift. Neither search channel clearly beat the other, making onboarding follow-through—not ad changes—the best next test.
 
 ## Technical notes
 

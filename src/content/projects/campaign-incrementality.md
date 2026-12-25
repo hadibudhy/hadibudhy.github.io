@@ -28,7 +28,7 @@ evidenceVisuals:
 
 Measuring ad performance by looking only at users who *saw* an ad mixes ad impact with reachability—active, likely-to-buy users see more ads in the first place. A fair budget decision requires a **randomized holdout**, comparing *everyone assigned* to ads against *everyone kept in control* (**intention-to-treat**).
 
-Using the **Criteo uplift benchmark** (**13,979,592** randomized records, zero control users exposed), I asked three practical questions: how many incremental conversions did ads truly drive, why can't we treat "exposed-only" rates or extra visits as ROI, and how big must the *next* live test be?
+Using the **Criteo ad dataset** (**13,979,592** random users, zero control users shown an ad), I asked three questions: how many extra sales did ads cause, why shouldn't teams trust "saw-the-ad" rates, and how big must the *next* live test be?
 
 ## Counting everyone assigned isolates the true lift
 
@@ -69,13 +69,13 @@ A statistically significant lift is **not** automatically profitable. Using the 
 | Full benchmark difference, 0.1152 points | 29,663 | 59,326 |
 | Half the difference, 0.0576 points | 105,089 | 210,178 |
 
-3. **Gate expansion on net profit.** Scale only if the lower bound on incremental contribution beats incremental spend, with complaints, frequency, and retention inside agreed guardrails.
+3. **Only grow spend if profit wins.** Scale up only when the lower estimate of extra profit beats extra ad spend, while complaints, ad frequency, and repeat orders stay healthy.
 
 ## Limitations and takeaway
 
-The Criteo benchmark pools historical anonymized tests without media prices, product margins, or modern privacy rules. Household-level repeat exposures, attrition, or early stopping require larger samples than the simple independent-user formula.
+The Criteo dataset mixes older anonymous tests with no ad prices, product margins, or modern privacy rules. Repeat household views, drop-offs, or stopping early mean a live test needs more users than the simple formula above.
 
-**Key takeaway.** Evaluating *assigned* users (not just exposed users) uncovered a real `+115` conversions per `100,000`—yet turning lift into profit still requires pairing the conservative lower bound with actual margin and ad spend.
+**Key takeaway.** Counting *every assigned* user (not just users who saw the ad) found `+115` extra conversions per `100,000`. Turning that gain into profit still needs real profit margins and ad costs.
 
 ## Technical notes
 
