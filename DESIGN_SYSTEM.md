@@ -1,24 +1,26 @@
-# Portfolio design system
+# Portfolio design system — Swiss Editorial Research Monograph
 
-The homepage pairs the candidate’s role and experience with a working example. The project library leads with the business question, measured result and tools. Each study makes the decision and its evidence accessible on the same page.
+The portfolio adopts an editorial research-monograph system aligned directly with the data visualization palette (`CHART_STYLE_GUIDE.md`). Every surface avoids decorative clutter in favor of hairline structure, deliberate typographic hierarchy, and decision-first analytical framing.
 
 ## Type and color
 
 | Element | Treatment |
 |---|---|
-| Page and cards | Warm white `#f9f9f4` and white surfaces with `#d6ded6` borders |
-| Headings | Georgia with a system serif fallback, dark green `#102f2a` |
-| Body | Locally hosted IBM Plex Sans, default 16px, case copy up to 17.6px |
-| Labels and axes | Locally hosted IBM Plex Mono, with mixed-case text for chart data |
-| Actions and links | `#096353` with visible keyboard focus and text labels |
-| Interactive graph | `#103f39` background, mint line and an outlined yellow selection with a dashed guide |
+| Page canvas & subtle wash | Warm archival paper `#F8F7F3` and stone `#F1EFE9` |
+| Plates & chart frames | Crisp white `#FFFFFF` with `#FAFAF8` chart mats and `1px` `#D6DCE0` hairline borders |
+| Headings & display | `Newsreader` (bundled via `next/font/google`, optical serif with italic emphasis) in `#182228` |
+| Body & prose | Locally hosted `IBM Plex Sans` (`16px` UI, `1.04rem` monograph prose capped at `68ch`) |
+| Labels, indices & tabular numerals | Locally hosted `IBM Plex Mono` (`tabular-nums` across metrics, ledger rows, and axes) |
+| Primary action & analytical links | Prussian slate `#1D526B` (harmonizing with chart accent `#225B73`) |
+| Editorial emphasis & decision cues | Terracotta `#A84628` (harmonizing with chart highlight `#B45435`) |
+| Dark empirical plates | `#152229` slate canvas with `#7EC4DC` data series and `#F0B96B` selection guide (no glow halos) |
 
 ## Layout and interaction
 
-- The main shell has a maximum width of 72rem. The case layout has a reading column and a sticky rail for links.
-- On small screens, the rail moves before the content. Charts stay visible with captions and direct links to the original graphics.
-- The retail chart reads 12 complete months of invoice data. Select sales, orders or customers and use touch, the pointer or arrow keys to inspect one month.
-- The project library reads the same published Markdown as the sitemap. The homepage selects projects with `featured: true`. Each card pairs a technical capability with a business domain. The library uses two labeled menus and displays the number of matching studies. Case pages place links to related studies below the key finding.
-- The site uses native disclosure controls for technical notes and local scrolling for tables. Reduced motion disables smooth scrolling.
+- Main shell width is `min(100% - 3rem, 76rem)`. Case study monographs cap prose at `68ch` beside a sticky `15.5rem` right rail.
+- Homepage architecture pairs an asymmetric Hero + interactive 12-month `RetailChart` specimen with a curated Flagship Dossier (1 full-width lead spread, balanced 2×3 visual plates, compact 6-row ledger for remaining featured studies), a 2×3 Capabilities Matrix with live counts, 4 numbered Working Standards, and a dark Contact Colophon.
+- Project cards lead with capability, domain, optional `Flagship` indicator, and structured **Problem → Discovery → Decision** briefs before tooling metadata.
+- The library retains two accessible labeled menus with contextual match counts, URL query syncing, and a static no-JS fallback.
+- Native `<details>` disclosures hold technical notes, tables scroll locally with keyboard focus, and `prefers-reduced-motion: reduce` disables smooth scrolling and transitions.
 
-See [responsive checks](RESPONSIVE_BEHAVIOR.md) and the [chart guide](CHART_STYLE_GUIDE.md).
+See [chart style guide](CHART_STYLE_GUIDE.md).

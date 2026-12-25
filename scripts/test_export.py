@@ -249,7 +249,7 @@ def fresh_review(page, origin):
     for width in WIDTHS:
         page.set_viewport_size({"width": width, "height": 850})
         page.goto(origin + "/", wait_until="networkidle")
-        page.locator('.lead-project a[href*="fresh-retail"]').click()
+        page.locator('#proof a[href*="fresh-retail"]').click()
         page.wait_for_url(origin + "/projects/2026-12-19-fresh-retail-stockouts/")
         page.locator('a[href="#review-capacity"]').click()
         local = page.get_by_role("checkbox", name="Allocate reviews by store assortment size")
@@ -285,11 +285,9 @@ def hiring_paths(page, origin):
     for width in (320, 390, 1440):
         page.set_viewport_size({"width": width, "height": 890})
         page.goto(origin + "/", wait_until="networkidle")
-        assert page.locator(".project-card .section-kicker").all_text_contents() == [
-            "Data analytics", "Data engineering", "Data science", "Data science", "Data science", "Data analytics", "Business intelligence", "Data analytics",
-            "Data science", "Data engineering", "Data science", "Business intelligence", "Data analytics"
-        ]
-        assert "From data engineering to data science." == " ".join(page.locator("h1").inner_text().split())
+        assert page.locator("#proof article a[href^='/projects/'], #proof li a[href^='/projects/']").count() == 13
+        assert page.locator("#capabilities .capability-cell").count() == 6
+        assert "Turning messy data into defensible decisions." == " ".join(page.locator("h1").inner_text().split())
         assert page.locator('meta[property="og:title"]').get_attribute("content") == page.title()
         assert "Data Engineering, Analytics & Data Science" in page.title()
         assert page.locator(".chart-explanation").inner_text() == "Orders up 37.7% · Sales per order down 18.8%"
@@ -335,7 +333,9 @@ def touch(browser, origin):
     page = browser.new_page(viewport={"width": 390, "height": 856}, is_mobile=True, has_touch=True)
     page.goto(origin + "/", wait_until="networkidle")
     page.get_by_role("button", name="Customers").tap()
-    box = page.get_by_role("slider").bounding_box()
+    slider = page.get_by_role("slider")
+    slider.scroll_into_view_if_needed()
+    box = slider.bounding_box()
     page.touchscreen.tap(box["x"] + box["width"] * 3 / 11, box["y"] + 30)
     assert page.locator(".chart-value strong").inner_text() == "974"
     page.locator(".chart-source a").tap()

@@ -1,9 +1,18 @@
 import type { Metadata, Viewport } from "next";
+import { Newsreader } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { cn } from "@/lib/utils";
-import { portfolioTitle, positioning } from "@/lib/profile";
+import { githubProfile, portfolioTitle, positioning } from "@/lib/profile";
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hadibudhy.github.io"),
@@ -46,7 +55,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cn("h-full antialiased")}>
+    <html lang="en" className={cn("h-full antialiased", newsreader.variable)}>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <a href="#main-content" className="skip-link">Skip to content</a>
         <Navbar />
@@ -62,7 +71,7 @@ export default function RootLayout({
               url: "https://hadibudhy.github.io",
               description: positioning,
               knowsAbout: ["Data engineering", "Analytics engineering", "Business intelligence", "Product analytics", "Statistics", "Data science", "Machine learning", "Data automation", "Experimentation", "Data reliability"],
-              sameAs: ["https://github.com/hadibudhy"],
+              sameAs: [githubProfile],
             })}
         </script>
       </body>
