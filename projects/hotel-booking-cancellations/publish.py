@@ -70,8 +70,8 @@ def plot_exposure(metrics: dict) -> None:
 
     ct.add_header(
         fig,
-        "Online TA drives €10.2M of canceled bookings; Non Refund hides block artifacts",
-        "Valid commercial bookings (n = 117,398, €42.71M booked); Non Refund is 92.9% exact-duplicate PRT allotments",
+        "Online TA drives €10.2M in canceled revenue, not Non Refund blocks",
+        "Commercial bookings (n = 117,398, €42.71M booked). Non Refund is 92.9% duplicate PRT allotments.",
     )
     ct.add_source(fig, "António, de Almeida & Nunes (2019), Data in Brief / TidyTuesday hotels.csv (CC BY 4.0).")
     fig.savefig(IMG_EXPOSURE, dpi=ct.DPI)
@@ -135,8 +135,8 @@ def plot_seasonality_and_leadtime(metrics: dict) -> None:
 
     ct.add_header(
         fig,
-        "Mid-lead bookings and peak/shoulder seasons carry the heaviest flexible risk",
-        "Actionable No Deposit bookings only (n = 102,650; €13.10M canceled, €3.15M late-canceled ≤14 days before arrival)",
+        "Mid-lead bookings and peak or shoulder seasons carry the most flexible risk",
+        "Actionable No Deposit bookings (n = 102,650): €13.10M canceled, €3.15M within 14 days of arrival.",
     )
     ct.add_source(fig, "António, de Almeida & Nunes (2019), hotels.csv (CC BY 4.0). Late cancel uses days between arrival and reservation_status_date.")
     fig.savefig(IMG_SEASON, dpi=ct.DPI)
@@ -202,8 +202,8 @@ def plot_backtest(metrics: dict) -> None:
 
     ct.add_header(
         fig,
-        "Booking-time HGB beats the policy table (+0.120 AUC) without post-booking leakage",
-        f"Train: resolved 2015–2016 No Deposit (n = {metrics['temporalBacktest']['trainRows']:,}) → Test: 2017 No Deposit arrivals (n = {metrics['temporalBacktest']['testRows']:,}; €{metrics['temporalBacktest']['testCanceledRevEur']/1e6:.2f}M canceled)",
+        "Booking-time HGB beats the policy table (+0.120 AUC) without leakage",
+        f"Train: resolved 2015–2016 No Deposit (n = {metrics['temporalBacktest']['trainRows']:,}). Test: 2017 arrivals (n = {metrics['temporalBacktest']['testRows']:,}, €{metrics['temporalBacktest']['testCanceledRevEur']/1e6:.2f}M canceled).",
     )
     ct.add_source(fig, "António, de Almeida & Nunes (2019), hotels.csv (CC BY 4.0). *Leaky HGB adds assigned room, changes, parking & special requests.")
     fig.savefig(IMG_BACKTEST, dpi=ct.DPI)
@@ -247,11 +247,11 @@ def main() -> None:
         },
         "validation": {
             "checks": [
-                "Verified SHA-256 digest of hotels.csv against analysis_data/portfolio-sources/sources.json",
-                "Audited and excluded 1,992 non-commercial/anomalous rows (adr<=0, adr>1000, nights=0, guests=0)",
-                "Identified 14,587 Non Refund rows (99.4% canceled, 92.9% exact-duplicate PRT Groups/Offline TA/TO blocks)",
-                "Independently verified headline, Non Refund audit, segments, lead bands, split, and leakage counts in DuckDB SQL",
-                "Trained on resolved 2015-2016 No Deposit bookings only and evaluated out-of-time on 2017 arrivals with bootstrap 95% CIs",
+                "Checked SHA-256 hash of hotels.csv against analysis_data/portfolio-sources/sources.json",
+                "Removed 1,992 non-commercial or anomalous rows (adr<=0, adr>1000, nights=0, guests=0)",
+                "Flagged 14,587 Non Refund rows (99.4% canceled, 92.9% duplicate PRT Groups and Offline TA/TO blocks)",
+                "Reproduced headline, Non Refund audit, segments, lead bands, split, and leakage counts in DuckDB SQL",
+                "Trained on resolved 2015-2016 No Deposit bookings and tested out-of-time on 2017 arrivals with bootstrap 95% CIs",
             ],
             "metricsFile": "/data/hotel-cancellations-metrics.json",
             "metricsSha256": sha256_file(METRICS_PATH),
@@ -265,7 +265,7 @@ def main() -> None:
         },
         "artifacts": artifacts,
         "artifactHashes": artifact_hashes,
-        "evidenceBoundary": "Historical PMS booking logs for two Portuguese hotels (2015-07 to 2017-08). Omits checkout abandoners and room costs, so it cannot estimate causal price elasticity or realized net revenue lift without a controlled checkout experiment.",
+        "evidenceBoundary": "Historical PMS booking logs for two Portuguese hotels (2015-07 to 2017-08). Logs omit checkout abandoners and room costs. This study cannot estimate causal price elasticity or net revenue lift without a live checkout test.",
     }
     MANIFEST_PATH.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print("Wrote charts and manifest:", MANIFEST_PATH)

@@ -19,20 +19,20 @@
   },
   "validation": {
     "checks": [
-      "Verified SHA-256 digest of hotels.csv against analysis_data/portfolio-sources/sources.json",
-      "Audited and excluded 1,992 non-commercial/anomalous rows (adr<=0, adr>1000, nights=0, guests=0)",
-      "Identified 14,587 Non Refund rows (99.4% canceled, 92.9% exact-duplicate PRT Groups/Offline TA/TO blocks)",
-      "Independently verified headline, Non Refund audit, segments, lead bands, split, and leakage counts in DuckDB SQL",
-      "Trained on resolved 2015-2016 No Deposit bookings only and evaluated out-of-time on 2017 arrivals with bootstrap 95% CIs"
+      "Checked SHA-256 hash of hotels.csv against analysis_data/portfolio-sources/sources.json",
+      "Removed 1,992 non-commercial or anomalous rows (adr<=0, adr>1000, nights=0, guests=0)",
+      "Flagged 14,587 Non Refund rows (99.4% canceled, 92.9% duplicate PRT Groups and Offline TA/TO blocks)",
+      "Reproduced headline, Non Refund audit, segments, lead bands, split, and leakage counts in DuckDB SQL",
+      "Trained on resolved 2015-2016 No Deposit bookings and tested out-of-time on 2017 arrivals with bootstrap 95% CIs"
     ],
     "metricsFile": "/data/hotel-cancellations-metrics.json",
     "metricsSha256": "edf9ff18880f0d1677f72317574c3b343183f0b917e992a42e9465a40dd16557",
     "analysisHashes": {
-      "analyze.py": "975c6ee9fad35c65e4698b61483333cefe88fd6ef73f3d55b11bdea068a9910e",
-      "check.py": "fb1806390a5a73861afa27623c34dd2b52f2272b45e5d530ef4127a5cb09c5b7",
-      "check.sql": "777d2c0afccd4bae80e75206a7f48cf14c0df6cdebb5b278fdddd656d270558b",
-      "publish.py": "e865528b0b7353407491e07b0ac20e9a809912fc5c4359665297b1e4dd80cd1d",
-      "PLAN.md": "e4ede3c96af1d07f37b7eeca41fd5478144d76b79340614c3f5d3dfc89f73cbb"
+      "analyze.py": "4ae5d4bb25c99fe1a3719af9375cbec7b5a3f0d618e3f17da19ed758c362cba0",
+      "check.py": "f45a61166de04555ada68f457e4ca6663b879bd73c61c7a60eb63e383fcfd784",
+      "check.sql": "eed24227a4d69db9380bbdf9b312dfe7239d1e8ae4cd7a78de5d9b1246c3d7b5",
+      "publish.py": "74b0b008bc06af41ed6b35f2d599ac4a1dfe36702540d590ae1f3644ee4c30b1",
+      "PLAN.md": "414d058765651e6ca98bcf83ca037bf58864893d1792b4ef5cc038acc5c76754"
     }
   },
   "artifacts": [
@@ -41,9 +41,9 @@
     "/images/hotel-cancellations-backtest.png"
   ],
   "artifactHashes": {
-    "/images/hotel-cancellations-exposure.png": "e0aa3c1e81f0925edae7bf01ce9889e027abb15a266dc1d49974029f65956f9e",
-    "/images/hotel-cancellations-seasonality-leadtime.png": "3ed69e0a25e6f3682699678c710de042a171e06e450dc0ee23c67964af50aeff",
-    "/images/hotel-cancellations-backtest.png": "a6069e9a3d8f3d3999c0f989f21b5b5c0c0a1fbfc572f7e601009ad2b1c16476"
+    "/images/hotel-cancellations-exposure.png": "c6e14c804c9e7c817f984c118ab6b39752356d402a480fd1aa649d9316520912",
+    "/images/hotel-cancellations-seasonality-leadtime.png": "b36ddc58967812de84c1dcaa720854e983630ee7af911776364cf4a33f85c83b",
+    "/images/hotel-cancellations-backtest.png": "e60d99446ea21e600a8aa04941231ce298b738e918a156522cc06dce38b32a48"
   },
-  "evidenceBoundary": "Historical PMS booking logs for two Portuguese hotels (2015-07 to 2017-08). Omits checkout abandoners and room costs, so it cannot estimate causal price elasticity or realized net revenue lift without a controlled checkout experiment."
+  "evidenceBoundary": "Historical PMS booking logs for two Portuguese hotels (2015-07 to 2017-08). Logs omit checkout abandoners and room costs. This study cannot estimate causal price elasticity or net revenue lift without a live checkout test."
 }
