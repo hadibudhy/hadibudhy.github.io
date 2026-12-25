@@ -204,8 +204,9 @@ def seller_funnel(page, origin):
     for width in WIDTHS:
         page.set_viewport_size({"width":width,"height":900})
         page.goto(origin + "/projects/?domain=sales-revops", wait_until="networkidle")
-        expect(page.locator(".project-card")).to_have_count(1)
-        page.locator(".project-card a").click()
+        expect(page.locator(".project-card")).to_have_count(2)
+        expect(page.locator(".project-card a").nth(0)).to_have_attribute("href", "/projects/2026-12-25-bank-telemarketing-targeting/")
+        page.locator(".project-card a[href='/projects/2026-12-21-olist-revops/']").click()
         page.wait_for_url(origin + "/projects/2026-12-21-olist-revops/")
         page.locator('a[href="#seller-window"]').click()
         toggle = page.get_by_role("checkbox", name="Use the same monthly lead mix for every channel")
@@ -285,7 +286,7 @@ def hiring_paths(page, origin):
         page.set_viewport_size({"width": width, "height": 890})
         page.goto(origin + "/", wait_until="networkidle")
         assert page.locator(".project-card .section-kicker").all_text_contents() == [
-            "Data science", "Data science", "Data analytics", "Business intelligence", "Data analytics",
+            "Data science", "Data science", "Data science", "Data analytics", "Business intelligence", "Data analytics",
             "Data science", "Data engineering", "Data science", "Business intelligence", "Data analytics"
         ]
         assert "From data engineering to data science." == " ".join(page.locator("h1").inner_text().split())

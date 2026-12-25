@@ -1,0 +1,707 @@
+{
+  "source": {
+    "zipFile": "bank_marketing.zip",
+    "innerCsv": "bank-additional/bank-additional-full.csv",
+    "sha256": "e0bf5f5de5b846e2f18e9d90606637267d46dfa260e0f17bb12e605db5efbeb4",
+    "rawRows": 41188,
+    "exactDuplicateRows": 12,
+    "subscriptions": 4640,
+    "conversionRatePct": 11.27,
+    "pdaysSentinel999Rows": 39673,
+    "zeroDurationRows": 4,
+    "zeroDurationSubs": 0,
+    "activeMonths": 26,
+    "periodStart": "2008-05",
+    "periodEnd": "2010-11"
+  },
+  "yearlyRegime": [
+    {
+      "year": 2008,
+      "calls": 27690,
+      "callSharePct": 67.23,
+      "subscriptions": 1339,
+      "conversionRatePct": 4.84,
+      "avgEuribor3m": 4.817,
+      "avgNrEmployed": 5213.4,
+      "priorSuccessRows": 35,
+      "priorSuccessSharePct": 0.13,
+      "cellularSharePct": 50.47
+    },
+    {
+      "year": 2009,
+      "calls": 11440,
+      "callSharePct": 27.78,
+      "subscriptions": 2228,
+      "conversionRatePct": 19.48,
+      "avgEuribor3m": 1.232,
+      "avgNrEmployed": 5087.0,
+      "priorSuccessRows": 690,
+      "priorSuccessSharePct": 6.03,
+      "cellularSharePct": 91.77
+    },
+    {
+      "year": 2010,
+      "calls": 2058,
+      "callSharePct": 5.0,
+      "subscriptions": 1073,
+      "conversionRatePct": 52.14,
+      "avgEuribor3m": 0.813,
+      "avgNrEmployed": 4988.4,
+      "priorSuccessRows": 648,
+      "priorSuccessSharePct": 31.49,
+      "cellularSharePct": 81.15
+    }
+  ],
+  "monthlySeries": [
+    {
+      "ym": "2008-05",
+      "calls": 7763,
+      "subscriptions": 240,
+      "conversionRatePct": 3.09,
+      "avgEuribor3m": 4.858,
+      "avgNrEmployed": 5191.0
+    },
+    {
+      "ym": "2008-06",
+      "calls": 4374,
+      "subscriptions": 188,
+      "conversionRatePct": 4.3,
+      "avgEuribor3m": 4.932,
+      "avgNrEmployed": 5228.1
+    },
+    {
+      "ym": "2008-07",
+      "calls": 6685,
+      "subscriptions": 407,
+      "conversionRatePct": 6.09,
+      "avgEuribor3m": 4.962,
+      "avgNrEmployed": 5228.1
+    },
+    {
+      "ym": "2008-08",
+      "calls": 5175,
+      "subscriptions": 271,
+      "conversionRatePct": 5.24,
+      "avgEuribor3m": 4.965,
+      "avgNrEmployed": 5228.1
+    },
+    {
+      "ym": "2008-10",
+      "calls": 67,
+      "subscriptions": 42,
+      "conversionRatePct": 62.69,
+      "avgEuribor3m": 4.924,
+      "avgNrEmployed": 5195.8
+    },
+    {
+      "ym": "2008-11",
+      "calls": 3616,
+      "subscriptions": 190,
+      "conversionRatePct": 5.25,
+      "avgEuribor3m": 4.115,
+      "avgNrEmployed": 5195.8
+    },
+    {
+      "ym": "2008-12",
+      "calls": 10,
+      "subscriptions": 1,
+      "conversionRatePct": 10.0,
+      "avgEuribor3m": 3.493,
+      "avgNrEmployed": 5176.3
+    },
+    {
+      "ym": "2009-03",
+      "calls": 282,
+      "subscriptions": 126,
+      "conversionRatePct": 44.68,
+      "avgEuribor3m": 1.646,
+      "avgNrEmployed": 5099.1
+    },
+    {
+      "ym": "2009-04",
+      "calls": 2458,
+      "subscriptions": 442,
+      "conversionRatePct": 17.98,
+      "avgEuribor3m": 1.412,
+      "avgNrEmployed": 5099.1
+    },
+    {
+      "ym": "2009-05",
+      "calls": 5794,
+      "subscriptions": 524,
+      "conversionRatePct": 9.04,
+      "avgEuribor3m": 1.294,
+      "avgNrEmployed": 5099.1
+    },
+    {
+      "ym": "2009-06",
+      "calls": 715,
+      "subscriptions": 264,
+      "conversionRatePct": 36.92,
+      "avgEuribor3m": 1.258,
+      "avgNrEmployed": 5076.2
+    },
+    {
+      "ym": "2009-07",
+      "calls": 178,
+      "subscriptions": 66,
+      "conversionRatePct": 37.08,
+      "avgEuribor3m": 1.025,
+      "avgNrEmployed": 5076.2
+    },
+    {
+      "ym": "2009-08",
+      "calls": 770,
+      "subscriptions": 264,
+      "conversionRatePct": 34.29,
+      "avgEuribor3m": 0.866,
+      "avgNrEmployed": 5076.2
+    },
+    {
+      "ym": "2009-09",
+      "calls": 267,
+      "subscriptions": 106,
+      "conversionRatePct": 39.7,
+      "avgEuribor3m": 0.783,
+      "avgNrEmployed": 5017.5
+    },
+    {
+      "ym": "2009-10",
+      "calls": 447,
+      "subscriptions": 180,
+      "conversionRatePct": 40.27,
+      "avgEuribor3m": 0.735,
+      "avgNrEmployed": 5017.5
+    },
+    {
+      "ym": "2009-11",
+      "calls": 357,
+      "subscriptions": 168,
+      "conversionRatePct": 47.06,
+      "avgEuribor3m": 0.716,
+      "avgNrEmployed": 5017.5
+    },
+    {
+      "ym": "2009-12",
+      "calls": 172,
+      "subscriptions": 88,
+      "conversionRatePct": 51.16,
+      "avgEuribor3m": 0.713,
+      "avgNrEmployed": 5023.5
+    },
+    {
+      "ym": "2010-03",
+      "calls": 264,
+      "subscriptions": 150,
+      "conversionRatePct": 56.82,
+      "avgEuribor3m": 0.646,
+      "avgNrEmployed": 5008.7
+    },
+    {
+      "ym": "2010-04",
+      "calls": 174,
+      "subscriptions": 97,
+      "conversionRatePct": 55.75,
+      "avgEuribor3m": 0.646,
+      "avgNrEmployed": 5008.7
+    },
+    {
+      "ym": "2010-05",
+      "calls": 212,
+      "subscriptions": 122,
+      "conversionRatePct": 57.55,
+      "avgEuribor3m": 0.686,
+      "avgNrEmployed": 5008.7
+    },
+    {
+      "ym": "2010-06",
+      "calls": 229,
+      "subscriptions": 107,
+      "conversionRatePct": 46.72,
+      "avgEuribor3m": 0.733,
+      "avgNrEmployed": 4991.6
+    },
+    {
+      "ym": "2010-07",
+      "calls": 311,
+      "subscriptions": 176,
+      "conversionRatePct": 56.59,
+      "avgEuribor3m": 0.85,
+      "avgNrEmployed": 4991.6
+    },
+    {
+      "ym": "2010-08",
+      "calls": 233,
+      "subscriptions": 120,
+      "conversionRatePct": 51.5,
+      "avgEuribor3m": 0.899,
+      "avgNrEmployed": 4991.6
+    },
+    {
+      "ym": "2010-09",
+      "calls": 303,
+      "subscriptions": 150,
+      "conversionRatePct": 49.5,
+      "avgEuribor3m": 0.88,
+      "avgNrEmployed": 4963.6
+    },
+    {
+      "ym": "2010-10",
+      "calls": 204,
+      "subscriptions": 93,
+      "conversionRatePct": 45.59,
+      "avgEuribor3m": 0.995,
+      "avgNrEmployed": 4963.6
+    },
+    {
+      "ym": "2010-11",
+      "calls": 128,
+      "subscriptions": 58,
+      "conversionRatePct": 45.31,
+      "avgEuribor3m": 1.042,
+      "avgNrEmployed": 4963.6
+    }
+  ],
+  "campaignSimpson": {
+    "pooled": [
+      {
+        "campBand": "1",
+        "calls": 17642,
+        "subscriptions": 2300,
+        "conversionRatePct": 13.04
+      },
+      {
+        "campBand": "2",
+        "calls": 10570,
+        "subscriptions": 1211,
+        "conversionRatePct": 11.46
+      },
+      {
+        "campBand": "3",
+        "calls": 5341,
+        "subscriptions": 574,
+        "conversionRatePct": 10.75
+      },
+      {
+        "campBand": "4-5",
+        "calls": 4250,
+        "subscriptions": 369,
+        "conversionRatePct": 8.68
+      },
+      {
+        "campBand": "6+",
+        "calls": 3385,
+        "subscriptions": 186,
+        "conversionRatePct": 5.49
+      }
+    ],
+    "byYear": {
+      "2008": [
+        {
+          "campBand": "1",
+          "calls": 11059,
+          "subscriptions": 541,
+          "conversionRatePct": 4.89
+        },
+        {
+          "campBand": "2",
+          "calls": 7008,
+          "subscriptions": 343,
+          "conversionRatePct": 4.89
+        },
+        {
+          "campBand": "3",
+          "calls": 3828,
+          "subscriptions": 192,
+          "conversionRatePct": 5.02
+        },
+        {
+          "campBand": "4-5",
+          "calls": 3048,
+          "subscriptions": 143,
+          "conversionRatePct": 4.69
+        },
+        {
+          "campBand": "6+",
+          "calls": 2747,
+          "subscriptions": 120,
+          "conversionRatePct": 4.37
+        }
+      ],
+      "2009": [
+        {
+          "campBand": "1",
+          "calls": 5498,
+          "subscriptions": 1189,
+          "conversionRatePct": 21.63
+        },
+        {
+          "campBand": "2",
+          "calls": 3038,
+          "subscriptions": 590,
+          "conversionRatePct": 19.42
+        },
+        {
+          "campBand": "3",
+          "calls": 1277,
+          "subscriptions": 247,
+          "conversionRatePct": 19.34
+        },
+        {
+          "campBand": "4-5",
+          "calls": 1050,
+          "subscriptions": 157,
+          "conversionRatePct": 14.95
+        },
+        {
+          "campBand": "6+",
+          "calls": 577,
+          "subscriptions": 45,
+          "conversionRatePct": 7.8
+        }
+      ],
+      "2010": [
+        {
+          "campBand": "1",
+          "calls": 1085,
+          "subscriptions": 570,
+          "conversionRatePct": 52.53
+        },
+        {
+          "campBand": "2",
+          "calls": 524,
+          "subscriptions": 278,
+          "conversionRatePct": 53.05
+        },
+        {
+          "campBand": "3",
+          "calls": 236,
+          "subscriptions": 135,
+          "conversionRatePct": 57.2
+        },
+        {
+          "campBand": "4-5",
+          "calls": 152,
+          "subscriptions": 69,
+          "conversionRatePct": 45.39
+        },
+        {
+          "campBand": "6+",
+          "calls": 61,
+          "subscriptions": 21,
+          "conversionRatePct": 34.43
+        }
+      ]
+    },
+    "shareOfSixPlusCallsIn2008Pct": 81.15
+  },
+  "segmentBreakdown": {
+    "poutcome": [
+      {
+        "value": "failure",
+        "calls": 4252,
+        "subscriptions": 605,
+        "conversionRatePct": 14.23
+      },
+      {
+        "value": "nonexistent",
+        "calls": 35563,
+        "subscriptions": 3141,
+        "conversionRatePct": 8.83
+      },
+      {
+        "value": "success",
+        "calls": 1373,
+        "subscriptions": 894,
+        "conversionRatePct": 65.11
+      }
+    ],
+    "contact": [
+      {
+        "value": "cellular",
+        "calls": 26144,
+        "subscriptions": 3853,
+        "conversionRatePct": 14.74
+      },
+      {
+        "value": "telephone",
+        "calls": 15044,
+        "subscriptions": 787,
+        "conversionRatePct": 5.23
+      }
+    ],
+    "age_band": [
+      {
+        "value": "30-59",
+        "calls": 34326,
+        "subscriptions": 3246,
+        "conversionRatePct": 9.46
+      },
+      {
+        "value": "60+",
+        "calls": 1193,
+        "subscriptions": 472,
+        "conversionRatePct": 39.56
+      },
+      {
+        "value": "<30",
+        "calls": 5669,
+        "subscriptions": 922,
+        "conversionRatePct": 16.26
+      }
+    ]
+  },
+  "randomCvIllusion": {
+    "leakyDurationMacroHgb": {
+      "rocAuc": 0.9485,
+      "avgPrecision": 0.6619
+    },
+    "preCallMacroHgb": {
+      "rocAuc": 0.8018,
+      "avgPrecision": 0.4627
+    },
+    "clientOnlyHgb": {
+      "rocAuc": 0.7317,
+      "avgPrecision": 0.3655
+    }
+  },
+  "walkForwardBacktest": {
+    "evalMonths": 19,
+    "evalRows": 13498,
+    "evalSubscriptions": 3301,
+    "evalConversionRatePct": 24.46,
+    "models": {
+      "simpleRule": {
+        "pooledRocAuc": 0.7117,
+        "withinMonthRocAuc": 0.6179,
+        "avgPrecision": 0.4948,
+        "brierScore": 0.1762,
+        "meanPredictedPct": 12.19,
+        "calibrationGapPp": -12.27
+      },
+      "preDialLogistic": {
+        "pooledRocAuc": 0.7094,
+        "withinMonthRocAuc": 0.6062,
+        "avgPrecision": 0.4964,
+        "brierScore": 0.1731,
+        "meanPredictedPct": 13.41,
+        "calibrationGapPp": -11.05
+      },
+      "preDialHgb": {
+        "pooledRocAuc": 0.7093,
+        "withinMonthRocAuc": 0.6042,
+        "avgPrecision": 0.4999,
+        "brierScore": 0.1717,
+        "meanPredictedPct": 13.82,
+        "calibrationGapPp": -10.63
+      },
+      "preDialPlusCampaignHgb": {
+        "pooledRocAuc": 0.7163,
+        "withinMonthRocAuc": 0.6121,
+        "avgPrecision": 0.5053,
+        "brierScore": 0.1711,
+        "meanPredictedPct": 13.81,
+        "calibrationGapPp": -10.64
+      },
+      "preDialPlusMacroHgb": {
+        "pooledRocAuc": 0.6013,
+        "withinMonthRocAuc": 0.5864,
+        "avgPrecision": 0.4108,
+        "brierScore": 0.1949,
+        "meanPredictedPct": 34.96,
+        "calibrationGapPp": 10.51
+      },
+      "leakyDurationHgb": {
+        "pooledRocAuc": 0.7624,
+        "withinMonthRocAuc": 0.8048,
+        "avgPrecision": 0.5025,
+        "brierScore": 0.1756,
+        "meanPredictedPct": 33.74,
+        "calibrationGapPp": 9.28
+      }
+    },
+    "monthlyQueueCapture": {
+      "top10": {
+        "simpleRule": {
+          "dialedCalls": 1349,
+          "subscriptionsCaptured": 542,
+          "capturePct": 16.42,
+          "precisionPct": 40.18,
+          "liftVsRandom": 1.643
+        },
+        "preDialLogistic": {
+          "dialedCalls": 1349,
+          "subscriptionsCaptured": 527,
+          "capturePct": 15.96,
+          "precisionPct": 39.07,
+          "liftVsRandom": 1.597
+        },
+        "preDialHgb": {
+          "dialedCalls": 1349,
+          "subscriptionsCaptured": 555,
+          "capturePct": 16.81,
+          "precisionPct": 41.14,
+          "liftVsRandom": 1.682
+        },
+        "preDialPlusCampaignHgb": {
+          "dialedCalls": 1349,
+          "subscriptionsCaptured": 554,
+          "capturePct": 16.78,
+          "precisionPct": 41.07,
+          "liftVsRandom": 1.679
+        },
+        "preDialPlusMacroHgb": {
+          "dialedCalls": 1349,
+          "subscriptionsCaptured": 476,
+          "capturePct": 14.42,
+          "precisionPct": 35.29,
+          "liftVsRandom": 1.443
+        },
+        "leakyDurationHgb": {
+          "dialedCalls": 1349,
+          "subscriptionsCaptured": 695,
+          "capturePct": 21.05,
+          "precisionPct": 51.52,
+          "liftVsRandom": 2.107
+        }
+      },
+      "top20": {
+        "simpleRule": {
+          "dialedCalls": 2700,
+          "subscriptionsCaptured": 993,
+          "capturePct": 30.08,
+          "precisionPct": 36.78,
+          "liftVsRandom": 1.504
+        },
+        "preDialLogistic": {
+          "dialedCalls": 2700,
+          "subscriptionsCaptured": 960,
+          "capturePct": 29.08,
+          "precisionPct": 35.56,
+          "liftVsRandom": 1.454
+        },
+        "preDialHgb": {
+          "dialedCalls": 2700,
+          "subscriptionsCaptured": 963,
+          "capturePct": 29.17,
+          "precisionPct": 35.67,
+          "liftVsRandom": 1.458
+        },
+        "preDialPlusCampaignHgb": {
+          "dialedCalls": 2700,
+          "subscriptionsCaptured": 987,
+          "capturePct": 29.9,
+          "precisionPct": 36.56,
+          "liftVsRandom": 1.495
+        },
+        "preDialPlusMacroHgb": {
+          "dialedCalls": 2700,
+          "subscriptionsCaptured": 902,
+          "capturePct": 27.33,
+          "precisionPct": 33.41,
+          "liftVsRandom": 1.366
+        },
+        "leakyDurationHgb": {
+          "dialedCalls": 2700,
+          "subscriptionsCaptured": 1282,
+          "capturePct": 38.84,
+          "precisionPct": 47.48,
+          "liftVsRandom": 1.942
+        }
+      },
+      "top30": {
+        "simpleRule": {
+          "dialedCalls": 4048,
+          "subscriptionsCaptured": 1385,
+          "capturePct": 41.96,
+          "precisionPct": 34.21,
+          "liftVsRandom": 1.399
+        },
+        "preDialLogistic": {
+          "dialedCalls": 4048,
+          "subscriptionsCaptured": 1351,
+          "capturePct": 40.93,
+          "precisionPct": 33.37,
+          "liftVsRandom": 1.365
+        },
+        "preDialHgb": {
+          "dialedCalls": 4048,
+          "subscriptionsCaptured": 1341,
+          "capturePct": 40.62,
+          "precisionPct": 33.13,
+          "liftVsRandom": 1.355
+        },
+        "preDialPlusCampaignHgb": {
+          "dialedCalls": 4048,
+          "subscriptionsCaptured": 1351,
+          "capturePct": 40.93,
+          "precisionPct": 33.37,
+          "liftVsRandom": 1.365
+        },
+        "preDialPlusMacroHgb": {
+          "dialedCalls": 4048,
+          "subscriptionsCaptured": 1270,
+          "capturePct": 38.47,
+          "precisionPct": 31.37,
+          "liftVsRandom": 1.283
+        },
+        "leakyDurationHgb": {
+          "dialedCalls": 4048,
+          "subscriptionsCaptured": 1745,
+          "capturePct": 52.86,
+          "precisionPct": 43.11,
+          "liftVsRandom": 1.763
+        }
+      }
+    },
+    "bootstrap": {
+      "simpleRuleVsMacroHgb": {
+        "nBoot": 400,
+        "seed": 42,
+        "withinMonthAucDiff": {
+          "point": 0.0315,
+          "ciLow": 0.0151,
+          "ciHigh": 0.0447
+        },
+        "top20CaptureDiffPp": {
+          "point": 2.76,
+          "ciLow": 2.07,
+          "ciHigh": 4.59
+        }
+      },
+      "simpleRuleVsPreDialHgb": {
+        "nBoot": 400,
+        "seed": 42,
+        "withinMonthAucDiff": {
+          "point": 0.0137,
+          "ciLow": 0.0018,
+          "ciHigh": 0.0244
+        },
+        "top20CaptureDiffPp": {
+          "point": 0.91,
+          "ciLow": 0.42,
+          "ciHigh": 2.52
+        }
+      }
+    },
+    "exactDedupSensitivity": {
+      "dedupRawRows": 41176,
+      "evalRows": 13494,
+      "simpleRuleWithinMoAuc": 0.618,
+      "preDialHgbWithinMoAuc": 0.6025,
+      "macroHgbWithinMoAuc": 0.5836,
+      "simpleRuleTop20CapturePct": 30.06,
+      "macroHgbTop20CapturePct": 27.82
+    }
+  },
+  "pilotSizing": {
+    "alpha": 0.05,
+    "power": 0.8,
+    "baselineEvalRatePct": 24.46,
+    "liftTargetPp": 3.0,
+    "callsPerArmForLift3pp": 3351,
+    "assumedOptOutPct": 5.0,
+    "optOutGuardrailIncreasePp": 1.0,
+    "callsPerArmForOptOut1pp": 8158
+  }
+}

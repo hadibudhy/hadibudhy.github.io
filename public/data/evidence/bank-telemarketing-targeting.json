@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "caseId": "bank-telemarketing-targeting",
+  "status": "verified",
+  "source": {
+    "publisher": "UCI Machine Learning Repository (Moro, Cortez & Rita, 2014)",
+    "name": "Bank Marketing Dataset (bank-additional-full.csv)",
+    "url": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
+    "paperUrl": "https://doi.org/10.1016/j.dss.2014.03.001",
+    "license": "CC BY 4.0",
+    "sha256": "e0bf5f5de5b846e2f18e9d90606637267d46dfa260e0f17bb12e605db5efbeb4",
+    "rows": 41188,
+    "grain": "One row per outbound bank marketing phone call in chronological order (2008-05 to 2010-11).",
+    "analysisPeriod": [
+      "2008-05",
+      "2010-11"
+    ]
+  },
+  "validation": {
+    "checks": [
+      "Checked SHA-256 hash of bank_marketing.zip against analysis_data/inventory.json",
+      "Reconstructed 26 active calendar months from chronological month order (2008-05 to 2010-11)",
+      "Flagged 12 exact duplicate rows, 39,673 pdays=999 sentinels, and 4 zero-duration rows",
+      "Reproduced raw counts, yearly regime, poutcome, Simpson's paradox, and walk-forward window in DuckDB SQL",
+      "Compared random 5-fold CV against a 19-month expanding walk-forward test with month-stratified bootstrap CIs"
+    ],
+    "metricsFile": "/data/bank-telemarketing-metrics.json",
+    "metricsSha256": "78e749564c6da24f3f02065cbe745c48bd2ebe8c06c059843593bbab11e1bd00",
+    "analysisHashes": {
+      "analyze.py": "bc1fed565793dff924ee711ea251b6b348b3ba58f5346b1161fe89901a4774b0",
+      "check.py": "21ea0977b7e4ad9cdf8f7cfac33cd6d4bfd1049686860bd10fcf69004a65f43a",
+      "check.sql": "0bce389ff544e72f5ec9abcdb8e6902783da325c0a672184c65cd3e2c19d81ea",
+      "publish.py": "bf7582ad258616ae8dd4a118b63dbc25ee44cbfe18f17d4177d9158f5d50e443",
+      "PLAN.md": "eee7cf84488be8bbd8da927c96a2c2902276088cd41e4953b1b6238532c29099"
+    }
+  },
+  "artifacts": [
+    "/images/bank-telemarketing-regime.png",
+    "/images/bank-telemarketing-simpson-leakage.png",
+    "/images/bank-telemarketing-walkforward.png"
+  ],
+  "artifactHashes": {
+    "/images/bank-telemarketing-regime.png": "01d2af9b356919178af254586a5c5f67188545c01d03559f365667b2e89050cd",
+    "/images/bank-telemarketing-simpson-leakage.png": "b88c08b79956e872d01805e7707cf2f492aba7ea0402174e91c89c359c005882",
+    "/images/bank-telemarketing-walkforward.png": "d407ee48f300b0e32d231e59149da9d6eb027a3082e8f6045041d12471eab357"
+  },
+  "evidenceBoundary": "Historical outbound call logs from one Portuguese bank (2008-05 to 2010-11). Logs omit agent costs, deposit balances, opt-outs, and uncalled prospects. This study cannot estimate net deposit profit or causal lift without a live holdout test."
+}
