@@ -1,0 +1,655 @@
+{
+  "caseId": "nyc-mobility-lakehouse",
+  "generated_at_utc": "2026-12-25T02:37:33+00:00",
+  "source": {
+    "taxi_file": "nyc_taxi_january_2025.parquet",
+    "taxi_sha256": "9af277e4c0d3f9deb30644da822981e1e7df6af58313170fd3aa8a474485488a",
+    "taxi_size_mb": 56.42,
+    "zones_file": "nyc_taxi_zones.csv",
+    "zones_sha256": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+    "zone_count": 265
+  },
+  "data_quality": {
+    "bronze_rows": 3475226,
+    "silver_rows": 3474961,
+    "quarantine_rows": 265,
+    "row_conservation_exact": true,
+    "quarantine_rate_pct": 0.0076,
+    "quarantine_reasons": [
+      {
+        "reason": "negative_duration",
+        "rows": 124
+      },
+      {
+        "reason": "distance_over_200mi",
+        "rows": 121
+      },
+      {
+        "reason": "duration_over_24h",
+        "rows": 20
+      }
+    ],
+    "flex_fare_rows": 540149,
+    "flex_fare_pct": 15.54,
+    "delayed_upload_rows": 7646,
+    "out_of_month_rows": 22,
+    "negative_duration_rows": 124,
+    "over_24h_rows": 20,
+    "over_200mi_rows": 122,
+    "nonpositive_distance_rows": 90893,
+    "nonpositive_money_rows": 145548,
+    "unmapped_zone_rows": 0,
+    "natural_key_7col_collisions": 1,
+    "partition_count": 33
+  },
+  "vendor_reconciliation": {
+    "vendor1_metered_rows": 665456,
+    "vendor1_naive_mismatch": 605788,
+    "vendor1_norm_mismatch": 39,
+    "vendor1_naive_match_pct": 8.97,
+    "vendor1_norm_match_pct": 99.99,
+    "vendor1_overcount_prevented_usd": 1837256.0,
+    "vendor2_metered_rows": 2268379,
+    "vendor2_exact_match": 2237709,
+    "vendor2_exact_match_pct": 98.65,
+    "silver_total_revenue_usd": 88995466.55,
+    "reversal_revenue_usd": -1328968.71
+  },
+  "cbd_rollout": {
+    "launch_date": "2025-01-05",
+    "positive_rows": 2246495,
+    "reversal_rows": 6553,
+    "net_revenue_usd": 1679956.5,
+    "pre_launch_rows": 401,
+    "pre_launch_amount_usd": 300.75,
+    "daily": [
+      {
+        "date": "2024-12-31",
+        "total_trips": 21,
+        "positive_cbd_trips": 0,
+        "reversal_cbd_trips": 0,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 0.0
+      },
+      {
+        "date": "2025-01-01",
+        "total_trips": 90182,
+        "positive_cbd_trips": 0,
+        "reversal_cbd_trips": 0,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 0.0
+      },
+      {
+        "date": "2025-01-02",
+        "total_trips": 84825,
+        "positive_cbd_trips": 0,
+        "reversal_cbd_trips": 0,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 0.0
+      },
+      {
+        "date": "2025-01-03",
+        "total_trips": 91245,
+        "positive_cbd_trips": 0,
+        "reversal_cbd_trips": 0,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 0.0
+      },
+      {
+        "date": "2025-01-04",
+        "total_trips": 97804,
+        "positive_cbd_trips": 401,
+        "reversal_cbd_trips": 0,
+        "pre_launch_exception_trips": 401,
+        "net_cbd_fee": 300.75
+      },
+      {
+        "date": "2025-01-05",
+        "total_trips": 79622,
+        "positive_cbd_trips": 51509,
+        "reversal_cbd_trips": 25,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 38613.0
+      },
+      {
+        "date": "2025-01-06",
+        "total_trips": 80114,
+        "positive_cbd_trips": 51802,
+        "reversal_cbd_trips": 27,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 38831.25
+      },
+      {
+        "date": "2025-01-07",
+        "total_trips": 100634,
+        "positive_cbd_trips": 69424,
+        "reversal_cbd_trips": 22,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 52051.5
+      },
+      {
+        "date": "2025-01-08",
+        "total_trips": 113890,
+        "positive_cbd_trips": 81060,
+        "reversal_cbd_trips": 22,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 60778.5
+      },
+      {
+        "date": "2025-01-09",
+        "total_trips": 119275,
+        "positive_cbd_trips": 85150,
+        "reversal_cbd_trips": 25,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 63843.75
+      },
+      {
+        "date": "2025-01-10",
+        "total_trips": 111489,
+        "positive_cbd_trips": 78624,
+        "reversal_cbd_trips": 31,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 58944.75
+      },
+      {
+        "date": "2025-01-11",
+        "total_trips": 121956,
+        "positive_cbd_trips": 92553,
+        "reversal_cbd_trips": 34,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 69389.25
+      },
+      {
+        "date": "2025-01-12",
+        "total_trips": 102501,
+        "positive_cbd_trips": 76127,
+        "reversal_cbd_trips": 26,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 57075.75
+      },
+      {
+        "date": "2025-01-13",
+        "total_trips": 100481,
+        "positive_cbd_trips": 71170,
+        "reversal_cbd_trips": 21,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 53361.75
+      },
+      {
+        "date": "2025-01-14",
+        "total_trips": 121720,
+        "positive_cbd_trips": 89377,
+        "reversal_cbd_trips": 22,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 67016.25
+      },
+      {
+        "date": "2025-01-15",
+        "total_trips": 125342,
+        "positive_cbd_trips": 91704,
+        "reversal_cbd_trips": 21,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 68762.25
+      },
+      {
+        "date": "2025-01-16",
+        "total_trips": 138698,
+        "positive_cbd_trips": 102573,
+        "reversal_cbd_trips": 21,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 76914.0
+      },
+      {
+        "date": "2025-01-17",
+        "total_trips": 120984,
+        "positive_cbd_trips": 86658,
+        "reversal_cbd_trips": 21,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 64977.75
+      },
+      {
+        "date": "2025-01-18",
+        "total_trips": 119808,
+        "positive_cbd_trips": 90786,
+        "reversal_cbd_trips": 34,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 68064.0
+      },
+      {
+        "date": "2025-01-19",
+        "total_trips": 118227,
+        "positive_cbd_trips": 88290,
+        "reversal_cbd_trips": 20,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 66202.5
+      },
+      {
+        "date": "2025-01-20",
+        "total_trips": 90092,
+        "positive_cbd_trips": 59647,
+        "reversal_cbd_trips": 16,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 44723.25
+      },
+      {
+        "date": "2025-01-21",
+        "total_trips": 117582,
+        "positive_cbd_trips": 83025,
+        "reversal_cbd_trips": 24,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 62250.75
+      },
+      {
+        "date": "2025-01-22",
+        "total_trips": 127245,
+        "positive_cbd_trips": 93028,
+        "reversal_cbd_trips": 23,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 69753.75
+      },
+      {
+        "date": "2025-01-23",
+        "total_trips": 138124,
+        "positive_cbd_trips": 101804,
+        "reversal_cbd_trips": 24,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 76335.0
+      },
+      {
+        "date": "2025-01-24",
+        "total_trips": 129537,
+        "positive_cbd_trips": 92718,
+        "reversal_cbd_trips": 20,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 69523.5
+      },
+      {
+        "date": "2025-01-25",
+        "total_trips": 136810,
+        "positive_cbd_trips": 105585,
+        "reversal_cbd_trips": 25,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 79170.0
+      },
+      {
+        "date": "2025-01-26",
+        "total_trips": 102223,
+        "positive_cbd_trips": 75249,
+        "reversal_cbd_trips": 18,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 56423.25
+      },
+      {
+        "date": "2025-01-27",
+        "total_trips": 93056,
+        "positive_cbd_trips": 63860,
+        "reversal_cbd_trips": 1016,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 47133.0
+      },
+      {
+        "date": "2025-01-28",
+        "total_trips": 113991,
+        "positive_cbd_trips": 82022,
+        "reversal_cbd_trips": 1114,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 60681.0
+      },
+      {
+        "date": "2025-01-29",
+        "total_trips": 120657,
+        "positive_cbd_trips": 88175,
+        "reversal_cbd_trips": 1221,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 65215.5
+      },
+      {
+        "date": "2025-01-30",
+        "total_trips": 133255,
+        "positive_cbd_trips": 98224,
+        "reversal_cbd_trips": 1332,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 72669.0
+      },
+      {
+        "date": "2025-01-31",
+        "total_trips": 133570,
+        "positive_cbd_trips": 95876,
+        "reversal_cbd_trips": 1348,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 70896.0
+      },
+      {
+        "date": "2025-02-01",
+        "total_trips": 1,
+        "positive_cbd_trips": 1,
+        "reversal_cbd_trips": 0,
+        "pre_launch_exception_trips": 0,
+        "net_cbd_fee": 0.75
+      }
+    ]
+  },
+  "borough_summary": [
+    {
+      "borough": "Manhattan",
+      "trips": 3089133,
+      "revenue_usd": 67084659.48
+    },
+    {
+      "borough": "Queens",
+      "trips": 294936,
+      "revenue_usd": 19265504.82
+    },
+    {
+      "borough": "Brooklyn",
+      "trips": 66029,
+      "revenue_usd": 1790671.01
+    },
+    {
+      "borough": "Bronx",
+      "trips": 14714,
+      "revenue_usd": 461450.51
+    },
+    {
+      "borough": "Unknown",
+      "trips": 8141,
+      "revenue_usd": 225274.06
+    },
+    {
+      "borough": "N/A",
+      "trips": 1377,
+      "revenue_usd": 123114.26
+    },
+    {
+      "borough": "EWR",
+      "trips": 377,
+      "revenue_usd": 35565.38
+    },
+    {
+      "borough": "Staten Island",
+      "trips": 254,
+      "revenue_usd": 9227.03
+    }
+  ],
+  "dq_gate_results": [
+    {
+      "name": "silver_row_conservation",
+      "layer": "silver",
+      "passed": true,
+      "severity": "error",
+      "observed": 3475226,
+      "threshold": 3475226,
+      "message": "Bronze rows equal Silver plus Quarantine rows with zero silent loss."
+    },
+    {
+      "name": "silver_core_not_null",
+      "layer": "silver",
+      "passed": true,
+      "severity": "error",
+      "observed": 0,
+      "threshold": 0,
+      "message": "Zero nulls across all 9 strict core trip fields."
+    },
+    {
+      "name": "silver_metered_optional_contract",
+      "layer": "silver",
+      "passed": true,
+      "severity": "error",
+      "observed": 0,
+      "threshold": 0,
+      "message": "Zero unexpected nulls in metered-only fields for payment_type != 0."
+    },
+    {
+      "name": "silver_duration_non_negative",
+      "layer": "silver",
+      "passed": true,
+      "severity": "error",
+      "observed": 0,
+      "threshold": 0,
+      "message": "No negative-duration or >24h glitch trips in clean Silver."
+    },
+    {
+      "name": "silver_distance_bounds",
+      "layer": "silver",
+      "passed": true,
+      "severity": "error",
+      "observed": 0,
+      "threshold": 0,
+      "message": "No >200-mile meter spikes in clean Silver."
+    },
+    {
+      "name": "silver_zone_fk_integrity",
+      "layer": "silver",
+      "passed": true,
+      "severity": "error",
+      "observed": 0,
+      "threshold": 0,
+      "message": "100% of pickup and dropoff zones resolve in dim_zone."
+    },
+    {
+      "name": "silver_unique_trip_sk",
+      "layer": "silver",
+      "passed": true,
+      "severity": "error",
+      "observed": 0,
+      "threshold": 0,
+      "message": "Deterministic surrogate key trip_sk is unique across Silver."
+    },
+    {
+      "name": "silver_quarantine_rate_budget",
+      "layer": "silver",
+      "passed": true,
+      "severity": "warning",
+      "observed": 7.6e-05,
+      "threshold": 0.01,
+      "message": "Quarantine rate is 0.0076% of Bronze rows."
+    },
+    {
+      "name": "gold_fct_matches_silver_count",
+      "layer": "gold",
+      "passed": true,
+      "severity": "error",
+      "observed": 3474961,
+      "threshold": 3474961,
+      "message": "Gold fct_trips row count exactly matches clean Silver."
+    },
+    {
+      "name": "gold_revenue_mart_reconciles",
+      "layer": "gold",
+      "passed": true,
+      "severity": "error",
+      "observed": 0.0,
+      "threshold": 0.02,
+      "message": "mart_daily_zone_revenue reconciles to fct_trips within $0.00."
+    },
+    {
+      "name": "gold_cbd_mart_reconciles",
+      "layer": "gold",
+      "passed": true,
+      "severity": "error",
+      "observed": 0.0,
+      "threshold": 0.02,
+      "message": "mart_cbd_congestion_reconciliation reconciles to fct_trips within $0.00."
+    },
+    {
+      "name": "gold_freshness_sla",
+      "layer": "gold",
+      "passed": true,
+      "severity": "error",
+      "observed": 0,
+      "threshold": 2,
+      "message": "Latest partition 2025-02-01 has lag 0 day(s)."
+    },
+    {
+      "name": "gold_daily_volume_anomaly_monitor",
+      "layer": "gold",
+      "passed": true,
+      "severity": "info",
+      "observed": 0,
+      "threshold": 3.5,
+      "message": "Detected 0 in-month day(s) beyond robust MAD z=3.5."
+    }
+  ],
+  "benchmarks": {
+    "environment": {
+      "os": "Windows-10-10.0.26300-SP0",
+      "python": "3.11.9",
+      "duckdb": "1.5.4",
+      "note": "Local single-node benchmark; median of 3 runs after 1 warm-up."
+    },
+    "storage_formats": [
+      {
+        "format": "CSV (uncompressed)",
+        "size_mb": 348.13,
+        "compression_ratio_vs_csv": 1.0,
+        "write_seconds": 6.55,
+        "full_scan_ms": 731.66
+      },
+      {
+        "format": "Parquet (uncompressed)",
+        "size_mb": 96.14,
+        "compression_ratio_vs_csv": 3.62,
+        "write_seconds": 1.84,
+        "full_scan_ms": 21.43
+      },
+      {
+        "format": "Parquet (Snappy)",
+        "size_mb": 68.26,
+        "compression_ratio_vs_csv": 5.1,
+        "write_seconds": 1.82,
+        "full_scan_ms": 20.29
+      },
+      {
+        "format": "Parquet (ZSTD)",
+        "size_mb": 50.9,
+        "compression_ratio_vs_csv": 6.84,
+        "write_seconds": 1.96,
+        "full_scan_ms": 23.34
+      }
+    ],
+    "query_layouts": {
+      "target_day": "2025-01-15",
+      "unpartitioned_zstd_single_day_ms": 20.62,
+      "compacted_33_partitions_single_day_ms": 18.28,
+      "small_330_files_single_day_ms": 225.12,
+      "compacted_33_partitions_full_month_ms": 38.92,
+      "small_330_files_full_month_ms": 323.31,
+      "small_files_count": 667,
+      "single_day_bytes_mb": 1.85,
+      "bronze_month_bytes_mb": 52.2,
+      "silver_month_bytes_mb": 197.52,
+      "bytes_pruned_pct": 96.45,
+      "small_file_full_scan_penalty_x": 8.31
+    },
+    "modeled_cloud_12m_projection": {
+      "modeled_assumption": true,
+      "assumptions": {
+        "storage_rate_usd_per_gb_month": 0.023,
+        "scan_rate_usd_per_tb": 5.0,
+        "queries_per_year": 7300,
+        "pricing_basis": "Public AWS S3 Standard & Athena-class serverless SQL list rates (not a billed invoice)."
+      },
+      "scenarios": [
+        {
+          "scale_multiplier": 1,
+          "label": "1x (3.5M trips/mo)",
+          "csv_unpartitioned_storage_usd": 0.61,
+          "csv_unpartitioned_scan_usd": 12.12,
+          "csv_unpartitioned_total_usd": 12.73,
+          "zstd_partitioned_storage_usd": 0.09,
+          "zstd_partitioned_scan_usd": 0.06,
+          "zstd_partitioned_total_usd": 0.15
+        },
+        {
+          "scale_multiplier": 5,
+          "label": "5x (17.4M trips/mo)",
+          "csv_unpartitioned_storage_usd": 3.05,
+          "csv_unpartitioned_scan_usd": 60.59,
+          "csv_unpartitioned_total_usd": 63.64,
+          "zstd_partitioned_storage_usd": 0.45,
+          "zstd_partitioned_scan_usd": 0.32,
+          "zstd_partitioned_total_usd": 0.77
+        },
+        {
+          "scale_multiplier": 10,
+          "label": "10x (34.8M trips/mo)",
+          "csv_unpartitioned_storage_usd": 6.1,
+          "csv_unpartitioned_scan_usd": 121.18,
+          "csv_unpartitioned_total_usd": 127.28,
+          "zstd_partitioned_storage_usd": 0.89,
+          "zstd_partitioned_scan_usd": 0.65,
+          "zstd_partitioned_total_usd": 1.54
+        }
+      ]
+    },
+    "pipeline_refresh": {
+      "full_33_partition_seconds": 69.463,
+      "incremental_1_day_seconds": 3.88,
+      "speedup_x": 17.9,
+      "stage_ms": {
+        "ingest_bronze": 10813.19,
+        "build_silver": 39629.27,
+        "build_gold": 18020.6,
+        "run_dq_gates": 957.29
+      }
+    }
+  },
+  "fault_injection_suite": [
+    {
+      "id": "FI-01",
+      "scenario": "Schema drift (dropped fare_amount)",
+      "expected": "Fail fast at Bronze contract",
+      "observed": "Blocked before transform",
+      "passed": true,
+      "latency_ms": 72.52
+    },
+    {
+      "id": "FI-02",
+      "scenario": "Orphan zone key (PULocationID = 999)",
+      "expected": "Route to Quarantine; keep valid row",
+      "observed": "Quarantined 1, kept 1",
+      "passed": true,
+      "latency_ms": 370.27
+    },
+    {
+      "id": "FI-03",
+      "scenario": "Negative duration (dropoff < pickup)",
+      "expected": "Quarantine corrupt clock row",
+      "observed": "Quarantined 1; 0 in Silver",
+      "passed": true,
+      "latency_ms": 365.92
+    },
+    {
+      "id": "FI-04",
+      "scenario": "Duplicate replay + double ingestion",
+      "expected": "Deduplicate & keep idempotent counts",
+      "observed": "Silver=2, dup quarantined=1",
+      "passed": true,
+      "latency_ms": 682.86
+    },
+    {
+      "id": "FI-05",
+      "scenario": "Transient I/O error (fails 2x)",
+      "expected": "Retry with backoff; succeed try 3",
+      "observed": "Recovered on attempt 3",
+      "passed": true,
+      "latency_ms": 33.01
+    },
+    {
+      "id": "FI-06",
+      "scenario": "Crash before Gold stage",
+      "expected": "Resume skipping Bronze and Silver",
+      "observed": "Skipped 2 stages; Gold passed",
+      "passed": true,
+      "latency_ms": 396.39
+    },
+    {
+      "id": "FI-07",
+      "scenario": "Zone metadata rename (SCD Type 2)",
+      "expected": "Expire old row; insert new version",
+      "observed": "2 versions, 1 current",
+      "passed": true,
+      "latency_ms": 108.1
+    }
+  ]
+}

@@ -34,7 +34,7 @@ export default function Home() {
         </div>
         <p className="work-intro">Explore how I connect sales leads to orders, forecast stockouts and analyze emergency care using public data.</p>
         <div className="works">
-          {projects.filter(p => p.meta.featured).map(({ slug, meta }) => <ProjectCard key={slug} slug={slug} meta={meta} cover={["fresh-retail", "emergency-care", "olist-revops", "nhs-workforce-turnover", "zambia-pricing-experiment", "hotel-booking-cancellations", "bank-telemarketing-targeting"].includes(meta.caseId) ? meta.teaser : undefined} />)}
+          {projects.filter(p => p.meta.featured).map(({ slug, meta }) => <ProjectCard key={slug} slug={slug} meta={meta} cover={["fresh-retail", "emergency-care", "olist-revops", "nhs-workforce-turnover", "zambia-pricing-experiment", "hotel-booking-cancellations", "bank-telemarketing-targeting", "nyc-mobility-lakehouse"].includes(meta.caseId) ? meta.teaser : undefined} />)}
         </div>
       </section>
 

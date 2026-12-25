@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "caseId": "nyc-mobility-lakehouse",
+  "status": "verified",
+  "source": {
+    "name": "NYC TLC Yellow Taxi Trip Records (January 2025) & Taxi Zone Lookup",
+    "url": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+    "files": [
+      "nyc_taxi_january_2025.parquet",
+      "nyc_taxi_zones.csv"
+    ],
+    "sha256": {
+      "nyc_taxi_january_2025.parquet": "9af277e4c0d3f9deb30644da822981e1e7df6af58313170fd3aa8a474485488a",
+      "nyc_taxi_zones.csv": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed"
+    },
+    "rows": 3475226
+  },
+  "validation": {
+    "sqlCrossCheck": "projects/nyc-mobility-lakehouse/check.py (17 exact checks)",
+    "checks": [
+      "silver_row_conservation",
+      "silver_core_not_null",
+      "silver_metered_optional_contract",
+      "silver_duration_non_negative",
+      "silver_distance_bounds",
+      "silver_zone_fk_integrity",
+      "silver_unique_trip_sk",
+      "silver_quarantine_rate_budget",
+      "gold_fct_matches_silver_count",
+      "gold_revenue_mart_reconciles",
+      "gold_cbd_mart_reconciles",
+      "gold_freshness_sla",
+      "gold_daily_volume_anomaly_monitor"
+    ],
+    "faultInjectionPassed": 7,
+    "faultInjectionTotal": 7
+  },
+  "artifacts": [
+    "/images/nyc-mobility-architecture.png",
+    "/images/nyc-mobility-dq-reconciliation.png",
+    "/images/nyc-mobility-benchmarks.png",
+    "/images/nyc-mobility-fault-matrix.png"
+  ],
+  "artifactHashes": {
+    "/images/nyc-mobility-architecture.png": "dc4cd098c1692ee2e08fb7778608248779c8edeae7cc5b36ac144b6282c3c710",
+    "/images/nyc-mobility-dq-reconciliation.png": "a8afa04823e3a7d67ba934d81491bd7367daf67f6762b3fb657cc27c5c3041da",
+    "/images/nyc-mobility-benchmarks.png": "63ec64956e33a498844d0426513993fd34fcedc0c7a4e4433d2f7b4dd44a9f03",
+    "/images/nyc-mobility-fault-matrix.png": "c806d3b141402d7eca3a929c45faf5c1e6e062470639d90fc06aed2e9d6aa874"
+  },
+  "evidenceBoundary": "All data quality counts, vendor reconciliation figures, CBD congestion fee totals, storage/compression measurements, small-file penalties, and 7 fault-injection proofs are measured locally on the real 3,475,226-row NYC TLC January 2025 dataset using DuckDB 1.5.4 and ZSTD Parquet. Cloud 12-month dollar estimates are explicitly labeled modeled projections from public list pricing, not production invoices."
+}
